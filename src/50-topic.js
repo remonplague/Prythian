@@ -220,8 +220,15 @@
         '<span class="um-pa-crest" title="' + esc(corteName(c)) + '">' + (ck ? icon("star") : emblem()) + "</span></a>" +
       '<div class="um-pa-n"><a href="/?t=' + c.tid + '">' + esc(c.nome) + "</a><small>" + esc(corteName(c)) + (v ? " · " + esc(v.n) : "") + "</small></div>" +
       (c.titolo ? '<p class="um-pa-ti">' + esc(c.titolo) + "</p>" : "") +
-      '<div class="um-pa-at">' + ATTR.map(function (a) { return "<div><b>" + (c.attr[a.k] || 0) + "</b><small>" + a.n + "</small></div>"; }).join("") + "</div>" +
-      '<div class="um-pa-tn"><span>Tensione</span><b>' + tens + "/9</b>" + tensBar(tens) + "</div>" + hurt +
+      '<div class="um-pa-st">' + ATTR.map(function (a) {
+        return "<div><b>" + a.n + " <em>" + (c.attr[a.k] || 0) + "</em></b>" + a.acts.map(function (x) {
+          var v = c.act[x[0]] || 0, q = "";
+          for (var k = 0; k < 4; k++) q += '<i class="' + (k < v ? "on" : "") + '"></i>';
+          return '<span class="' + (v ? "has" : "") + '"><small>' + x[1] + "</small><span>" + q + "</span></span>";
+        }).join("") + "</div>";
+      }).join("") + "</div>" +
+      '<div class="um-pa-tn"><span>Tensione</span>' + tensBar(tens) + "<b>" + tens + "/9</b></div>" + hurt +
+      (v ? '<p class="um-pa-ab">' + (v.firma || []).map(function (f) { return f[0]; }).concat(c.ab || []).filter(function (x, i, A) { return x && A.indexOf(x) === i; }).slice(0, 3).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</p>" : "") +
       (p && (p.scandali.length || num(c.scandali && c.sc ? c.sc.length : 0)) ? '<p class="um-pa-sc">' + icon("mask") + (c.sc.length + p.scandali.length) + " Scandal" + (c.sc.length + p.scandali.length === 1 ? "o" : "i") + "</p>" : "") +
       accLine(post)
       :
@@ -295,8 +302,8 @@
     var title = h1 ? h1.textContent.trim() : d.title;
     var ds = $(".mback_center .desc, .mtitle .desc, .mback_center h2", t);
     var s = secOf(sec), cat = s ? CATOF[s.k] : null;
-    var hd = el("header", "um-th", '<div class="um-th-img" style="--img:url(\'' + (s ? s.img : CITTA.img) + '\')"><span class="um-k">' + esc(cat ? cat.n : "Prythian") + "</span></div>" +
-      '<div class="um-th-t"><a class="um-th-s" href="' + (s ? fHref(s.k) : "/") + '">' + (s && s.corte ? '<i class="um-dot"></i>' : icon(s ? s.ic : "home")) + esc(s ? s.n : "Prythian") + "</a>" +
+    var hd = el("header", "um-th", '<div class="um-th-img" style="--img:url(\'' + (s ? s.img : CITTA.img) + '\')"></div>' +
+      '<div class="um-th-t"><p class="um-crumbs"><a href="/">Prythian</a>' + (s ? '<i>◆</i><a href="' + fHref(s.k) + '">' + esc(s.n) + "</a>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>" +
       "<h1>" + esc(title) + "</h1>" + (ds && ds.textContent.trim() ? "<p>" + esc(ds.textContent.trim()) + "</p>" : "") + "</div>");
     if (s && s.col) hd.style.setProperty("--c", s.col);
     t.insertBefore(hd, t.firstChild);

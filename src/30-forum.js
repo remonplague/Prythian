@@ -5,19 +5,20 @@
   function proscenio(id, title, desc, small) {
     var s = secOf(id), c = s ? s.corte : null, cat = s ? CATOF[s.k] : null;
     var img = s ? s.img : CITTA.img, col = s && s.col ? s.col : "";
-    var crumbs = ["Prythian"];
-    if (cat) crumbs.push(cat.n);
+    title = title || (s ? s.n : "");
+    var crumbs = '<p class="um-crumbs"><a href="/">Prythian</a>' + (cat ? "<i>◆</i><span>" + esc(cat.n) + "</span>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>";
     var info = "";
-    if (c) {
-      info = '<p class="um-pros-m">« ' + esc(c.motto) + " »</p>" +
-        '<dl class="um-pros-d"><div><dt>Chi regna</dt><dd>' + esc(c.sig) + "</dd></div><div><dt>Forza</dt><dd>" + esc(c.forza) + " · " + esc(c.ft) + "</dd></div>" +
-        "<div><dt>La terra</dt><dd>" + esc(c.terra) + "</dd></div><div><dt>A Valcorona</dt><dd>" + esc(c.ala) + "</dd></div>" +
-        "<div><dt>Che cosa vuole</dt><dd>" + esc(c.vuole) + "</dd></div><div><dt>La magia</dt><dd>" + esc(c.magia) + "</dd></div></dl>";
+    if (c && !small) {
+      info = '<section class="um-info" style="--c:' + col + '"><header><b>■ ' + esc(c.n) + '</b><span class="um-k">' + esc(c.tipo === "sole" ? "Corte solare" : "Corte stagionale") + "</span></header>" +
+        '<div class="um-info-b"><div class="um-info-x"><p>' + esc(c.terra) + "</p><p>" + esc(c.magia) + "</p></div>" +
+        '<dl><div><dt>Chi regna</dt><dd>' + esc(c.sig) + "</dd></div><div><dt>Forza</dt><dd>" + esc(c.forza) + " · " + esc(c.ft) + "</dd></div>" +
+        "<div><dt>A Valcorona</dt><dd>" + esc(c.ala) + "</dd></div><div><dt>Che cosa vuole</dt><dd>" + esc(c.vuole) + "</dd></div></dl></div></section>";
     }
     return '<section class="um-pros' + (small ? " um-pros-s" : "") + (c ? " um-pros-corte" : "") + '"' + (col ? ' style="--c:' + col + '"' : "") + ">" +
-      '<div class="um-pros-img" style="--img:url(\'' + img + '\')"><i></i></div>' +
-      '<div class="um-pros-t"><p class="um-k">' + crumbs.map(esc).join(" <i>✦</i> ") + "</p><h1>" + esc(title || (s ? s.n : "")) + "</h1>" +
-      ((desc || (s && s.s)) ? '<p class="um-pros-p">' + esc(desc || s.s) + "</p>" : "") + info + "</div></section>";
+      '<div class="um-pros-img" style="--img:url(\'' + img + '\')"></div>' +
+      '<div class="um-pros-t">' + crumbs + "<h1>" + esc(title) + "</h1>" +
+      ((desc || (s && s.s)) ? '<p class="um-pros-p">' + esc(desc || s.s) + "</p>" : "") +
+      (c ? '<p class="um-pros-l">' + esc(c.forza) + " ◆ " + esc(c.ft) + "</p>" + '<p class="um-pros-q">« ' + esc(c.motto) + " »</p>" : "") + "</div></section>" + info;
   }
   function forumPage() {
     var fo = $(".forum");
@@ -29,8 +30,9 @@
     var cont = $(".container"), nav = $(".container > ul.nav");
     var t = $(".mback_center h1, .mtitle h1, .mback .mtitle", fo) || $("h1");
     var title = s ? s.n : t ? t.textContent.trim() : d.title;
-    var hero = el("div", "", proscenio(f, title, "", false)).firstChild;
-    cont.insertBefore(hero, nav ? nav.nextSibling : cont.firstChild);
+    var wrap = el("div", "", proscenio(f, title, "", false)), hero = wrap.firstChild, ref = nav ? nav.nextSibling : cont.firstChild;
+    while (wrap.firstChild) cont.insertBefore(wrap.firstChild, ref);
+    if (nav) nav.classList.add("um-nav-ff");
     $$("ol.big_list > li", fo).forEach(function (li, i) {
       var aa = $(".aa", li);
       if (aa) aa.setAttribute("data-n", ROMAN[i + 1] || String(i + 1));

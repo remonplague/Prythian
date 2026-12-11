@@ -29,15 +29,10 @@
 
   function frame() {
     var u = me(), now = new Date(), host = stagioneDi(now);
-    var nav = el("div", "um-nav",
-      '<button type="button" class="um-nav-i um-nav-carnet" data-um-open="carnet" title="Il Carnet: tutte le sale">' + icon("fan") + "<span>Carnet</span></button>" +
-      '<a class="um-nav-i" href="' + fHref("cerimoniale") + '" data-um-book="" title="Il manuale">' + icon("book") + "<span>Cerimoniale</span></a>" +
-      '<a class="um-nav-i" href="' + fHref("libro") + '" title="Le schede approvate">' + icon("crown") + "<span>Libro d'Oro</span></a>");
-    var logo = el("a", "um-logo", emblem() + "<span><b>Prythian</b><small>Valcorona, la città tra le montagne</small></span>");
+    var logo = el("a", "um-logo", "<b>Prythian</b>");
     logo.href = "/";
     logo.title = "La prima pagina";
-    var when = el("span", "um-when", "anno " + annoDi(now) + '<i style="color:' + host.col + '">✦</i>' + esc(host.b));
-    var find = el("button", "um-find", icon("search") + "<span>Cerca…</span><kbd>Ctrl K</kbd>");
+    var find = el("button", "um-find", "<span>Ricerca</span><kbd>Ctrl K</kbd>");
     find.type = "button";
     find.setAttribute("data-um-find", "");
     find.title = "Cerca una sala, un personaggio, un capitolo";
@@ -45,13 +40,33 @@
     if (mw) {
       mw.classList.add("um-mw");
       mw.insertBefore(logo, mw.firstChild);
-      mw.insertBefore(when, logo.nextSibling);
-      mw.insertBefore(nav, when.nextSibling);
       mw.appendChild(find);
       var th = el("button", "um-theme um-theme-mini", "");
       th.type = "button";
       mw.appendChild(th);
     }
+    /* la colonna di icone a sinistra (come in Oltre la Foschia e nelle Cronache) */
+    var f0 = param("f") || "", here = function (k) { return SEC[k] && SEC[k].id === f0 ? " on" : ""; };
+    var lr = el("nav", "", '<a class="um-lr-me" href="' + (u ? "/?act=Profile&amp;MID=" + u.id : "/?act=Login") + '" title="' + (u ? esc(u.nick) : "Entra") + '"><i></i></a><span class="um-lr-sep"></span>' +
+      '<a class="um-lr-i' + (H.classList.contains("um-p-home") || !location.search ? " on" : "") + '" href="/" title="La prima pagina">' + icon("home") + "</a>" +
+      '<a class="um-lr-i' + here("cerimoniale") + '" href="' + fHref("cerimoniale") + '" data-um-book="" title="Il Cerimoniale">' + icon("book") + "</a>" +
+      '<button type="button" class="um-lr-i" data-um-open="carnet" title="Il Carnet: tutte le sale">' + icon("fan") + "</button><span class=\"um-lr-sep\"></span>" +
+      '<a class="um-lr-i' + here("libro") + '" href="' + fHref("libro") + '" title="Il Libro d\'Oro">' + icon("crown") + "</a>" +
+      '<a class="um-lr-i' + here("attesa") + '" href="' + fHref("attesa") + '" title="Scrivi la scheda">' + icon("quill") + "</a>" +
+      '<a class="um-lr-i' + here("ritratti") + '" href="' + fHref("ritratti") + '" title="I Ritratti: prenota un volto">' + icon("mask") + "</a><span class=\"um-lr-sep\"></span>" +
+      '<a class="um-lr-i' + here("trono") + '" href="' + fHref("trono") + '" title="La Reggia">' + icon("pin") + "</a>" +
+      '<a class="um-lr-i' + here(host.k) + '" href="' + fHref(host.k) + '" title="La Corte ospite: ' + esc(host.n) + '">' + icon("star") + "</a>" +
+      '<a class="um-lr-i' + here("salotto") + '" href="' + fHref("salotto") + '" title="Il Salotto">' + icon("chat") + "</a>" +
+      '<span class="um-lr-fill"></span><button type="button" class="um-lr-i" data-um-top title="Torna su">' + icon("up") + "</button>" +
+      '<button type="button" class="um-lr-i um-theme" title="Cambia tema"></button>' +
+      '<button type="button" class="um-lr-i um-lr-dn" data-um-bottom title="In fondo">' + icon("up") + "</button>");
+    lr.id = "um-lr";
+    d.body.appendChild(lr);
+    var lrPic = $(".um-lr-me i", lr);
+    lr.addEventListener("click", function (e) {
+      if (e.target.closest("[data-um-top]")) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); }
+      else if (e.target.closest("[data-um-bottom]")) { e.preventDefault(); scrollTo({ top: d.documentElement.scrollHeight, behavior: "smooth" }); }
+    });
     $$(".menuwrap.um-mw > ul.left > li > a").forEach(function (a) {
       if ($(".nick", a) || /^user\d/.test(a.className)) { a.parentNode.classList.add("um-li-me"); return; }
       var t = a.textContent.trim(), k = /messenger|messaggi/i.test(t) ? "mail" : /discussion/i.test(t) ? "chat" : /notific/i.test(t) ? "bell" : /amministr|pannello/i.test(t) ? "key" : /moderaz/i.test(t) ? "seal" : "";
@@ -65,6 +80,7 @@
     var meA = $(".menuwrap.um-mw li.um-li-me > a");
     if (meA && u) {
       var av = $(".avatar img", meA), pic = el("span", "um-me-pic", av ? '<img src="' + esc(av.getAttribute("src")) + '" alt="">' : "");
+      if (av && lrPic) lrPic.innerHTML = '<img src="' + esc(av.getAttribute("src")) + '" alt="">';
       var tx = el("span", "um-me-t", "<small>Ospite</small><b>" + esc(u.nick) + "</b>");
       meA.insertBefore(tx, meA.firstChild);
       meA.insertBefore(pic, meA.firstChild);
@@ -76,7 +92,8 @@
         if (!c) return;
         $("small", tx).textContent = "Gioca come";
         $("b", tx).textContent = c.nome;
-        if (c.ritratto) pic.innerHTML = '<img src="' + esc(c.ritratto) + '" alt="">';
+        if (c.ritratto) { pic.innerHTML = '<img src="' + esc(c.ritratto) + '" alt="">'; if (lrPic) lrPic.innerHTML = pic.innerHTML; }
+        var me2 = $(".um-lr-me", lr); if (me2) { me2.href = "/?t=" + c.tid; me2.title = "Il mio personaggio: " + c.nome; }
       }).catch(function () {});
     }
     var up = el("a", "", icon("up"));
