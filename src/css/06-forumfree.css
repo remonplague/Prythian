@@ -1,0 +1,123 @@
+
+/* ============ 10. LE PAGINE DI FORUMFREE: moduli, editor, profilo, utenti, ricerca, messenger ============ */
+html.um-on input[type=text], html.um-on input[type=password], html.um-on input[type=email], html.um-on input[type=number], html.um-on input[type=url], html.um-on input.forminput, html.um-on select, html.um-on textarea{background:var(--bg2)!important;color:var(--hd)!important;border:1px solid var(--ln2)!important;border-radius:0!important;padding:8px 11px!important;font:400 14px/1.5 var(--f-ui)!important;box-shadow:none!important}
+html.um-on input:focus, html.um-on select:focus, html.um-on textarea:focus{outline:0;border-color:var(--or)!important}
+html.um-on input[type=submit], html.um-on input[type=button]:not(.codebuttons), html.um-on button.forminput, html.um-on .container :is(form,.darkbar,.navsub) button:not([class*=um-]):not(.codebuttons):not(.um-vt button){background:var(--gold)!important;background-size:200% 100%!important;color:var(--ink)!important;border:0!important;border-radius:0!important;padding:0 18px!important;height:38px;font:400 11px/1 var(--f-ui)!important;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background-position .5s}
+html.um-on input[type=submit]:hover, html.um-on input[type=button]:not(.codebuttons):hover{background-position:100% 0!important}
+html.um-on input[type=checkbox], html.um-on input[type=radio]{accent-color:var(--or)}
+html.um-on fieldset{border:1px solid var(--ln)!important;border-radius:0!important}
+html.um-on label{color:var(--tx)}
+html.um-on .darkbar{background:none!important;border:0!important;padding:16px 0!important}
+/* le schede in alto (profilo, pannello) */
+html.um-on ul.tabs{display:flex!important;flex-wrap:wrap;justify-content:center;gap:0 2px;list-style:none;margin:0 0 0!important;padding:0!important;background:none!important;border:0!important;border-bottom:1px solid var(--ln2)!important;float:none!important;width:auto!important;height:auto!important}
+html.um-on ul.tabs > li{float:none!important;display:block;margin:0!important;padding:0!important;background:none!important;border:0!important;width:auto!important;position:static!important}
+html.um-on ul.tabs > li h2{margin:0!important;padding:0!important;font:inherit!important;background:none!important;border:0!important}
+html.um-on ul.tabs > li a{display:block;padding:14px 16px 12px!important;background:none!important;border:0!important;border-radius:0!important;color:var(--tx2)!important;font:400 10.5px/1 var(--f-ui)!important;letter-spacing:.2em;text-transform:uppercase;box-shadow:inset 0 -2px 0 transparent}
+html.um-on ul.tabs > li a:hover{color:var(--hd)!important}
+html.um-on ul.tabs > li.current a{color:var(--hd)!important;box-shadow:inset 0 -2px 0 var(--or)}
+/* i riquadri */
+html.um-on :is(.cp,.profile,.send,.search,.members,.online,.msg,.group,.reg,.summary) > .skin_tbl{position:relative;background:var(--pan)!important;border:1px solid var(--ln2)!important;border-radius:0!important;box-shadow:inset 0 0 0 4px var(--pan),inset 0 0 0 5px var(--ln)!important;overflow:hidden;color:var(--tx)!important;padding:6px!important}
+html.um-on ul.main_list{list-style:none;margin:0!important;padding:0!important;background:none!important;border:0!important}
+html.um-on ul.main_list > li{background:none!important;border:0!important;padding:0!important;margin:0!important;float:none!important;width:auto!important}
+html.um-on .sunbar{display:flex!important;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;min-height:44px;margin:0!important;padding:12px 16px!important;background:none!important;border:0!important;border-bottom:1px solid var(--ln)!important;border-radius:0!important;color:var(--hd)!important;font:italic 400 20px/1.2 var(--f-ti)!important;text-align:center!important;float:none!important;text-transform:none}
+html.um-on .sunbar::before, html.um-on .sunbar::after{content:"";flex:0 1 70px;height:1px;background:linear-gradient(90deg,transparent,var(--ln3))}
+html.um-on .sunbar::after{background:linear-gradient(270deg,transparent,var(--ln3));order:9}
+html.um-on .sunbar h2{font:400 46px/1.05 var(--f-sc)!important;color:var(--hd)!important;margin:6px 0!important}
+html.um-on .sunbar > .Sub{float:none!important;width:auto!important;background:none!important;border:0!important;padding:0!important}
+html.um-on .sunbar select{height:34px}
+html.um-on ul.list > li:has(> div.Sub){display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px 24px!important;margin:0!important;border:0!important;border-bottom:1px solid var(--ln)!important;background:none!important;height:auto!important}
+html.um-on ul.list > li > div.Sub{float:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;min-height:0!important}
+html.um-on ul.list > li > div.Sub:first-child:not(:only-of-type){flex:0 0 220px;width:220px!important;font:400 10px/1.6 var(--f-ui)!important;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)!important;text-align:left!important}
+html.um-on ul.list > li > div.Sub:first-child:not(:only-of-type) b{font-weight:400;color:var(--hd)}
+html.um-on ul.list > li > div.Sub:first-child:not(:only-of-type) small{display:block;text-transform:none;letter-spacing:0;font:italic 400 13px/1.4 var(--f-tx);color:var(--mu)}
+html.um-on ul.list > li > div.Sub + div.Sub{flex:1 1 280px;width:auto!important;text-align:left!important;color:var(--tx)}
+html.um-on ul.list > li > div.Sub + div.Sub :is(input[type=text],input[type=password],textarea){width:100%!important;max-width:540px;box-sizing:border-box}
+/* l'editor: risposta, nuova discussione, messaggi privati */
+html.um-on .top-addons, html.um-on .bottom-addons{padding:12px 18px!important;background:var(--bg2)!important;border:0!important;border-bottom:1px solid var(--ln)!important}
+html.um-on .bottom-addons{border-bottom:0!important;border-top:1px solid var(--ln)!important}
+html.um-on .top-editor, html.um-on .bottom-editor{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:none!important;border:0!important;padding:0!important;margin:0!important;width:auto!important}
+html.um-on .top-editor > .Sub, html.um-on .bottom-editor > .Sub{float:none!important;width:auto!important;margin:0!important;padding:0!important;display:flex;flex-wrap:wrap;align-items:center;gap:4px;background:none!important;border:0!important}
+html.um-on .top-editor > .Sub > div{display:flex;flex-wrap:wrap;gap:4px;width:100%}
+html.um-on .top-editor .Break, html.um-on .bottom-editor .Break{display:none!important}
+html.um-on .codebuttons, html.um-on input.codebuttons, html.um-on button.codebuttons, html.um-on select.codebuttons{height:30px!important;min-width:30px;padding:0 9px!important;margin:0!important;background:var(--pan)!important;border:1px solid var(--ln2)!important;border-radius:0!important;color:var(--tx)!important;font:400 10.5px/1 var(--f-ui)!important;letter-spacing:.06em;box-shadow:none!important;cursor:pointer;vertical-align:middle}
+html.um-on .codebuttons:hover{color:var(--hd)!important;border-color:var(--or)!important}
+html.um-on .codebuttons img{filter:grayscale(1) invert(.8);max-height:14px}
+html.um-candele .codebuttons img{filter:grayscale(1)}
+html.um-on :is(.right-top-icons,.bottom-editor) img, html.um-on #emoticons, html.um-on #emoticons2, html.um-on img.upload-icon{filter:grayscale(1) brightness(1.3);opacity:.55;transition:opacity .2s,filter .2s;cursor:pointer}
+html.um-on :is(.right-top-icons,.bottom-editor) img:hover, html.um-on img.upload-icon:hover{filter:none;opacity:1}
+html.um-on textarea#Post, html.um-on textarea#post, html.um-on textarea[name=Post], html.um-on #Post.textinput{display:block;width:100%!important;box-sizing:border-box;min-height:300px;margin:0!important;padding:22px 24px!important;border:1px solid var(--ln2)!important;background:var(--bg2)!important;color:var(--hd)!important;font:400 17px/1.75 var(--f-tx)!important;resize:vertical}
+html.um-on li.Item:has(> textarea){padding:0!important;background:none!important;border:0!important}
+html.um-on .send .darkbar, html.um-on .cp .darkbar, html.um-on .search .darkbar, html.um-on .msg .darkbar{display:flex!important;justify-content:center;gap:10px;flex-wrap:wrap;padding:18px!important;border-top:1px solid var(--ln)!important}
+html.um-on .send .mback .mtitle span{display:block;font:400 10px/1 var(--f-ui)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--tx2);margin-bottom:8px}
+html.um-on #loading #preview, html.um-on #ajaxObject{background:var(--pan)!important;color:var(--tx)!important;border:1px solid var(--ln)!important}
+/* la risposta rapida */
+html.um-on form[name=REPLIER]{margin:30px 0 0}
+html.um-on form[name=REPLIER] .skin_tbl{position:relative;padding:18px!important;background:var(--pan)!important;border:1px solid var(--ln2)!important}
+/* il profilo */
+html.um-on .profile > .skin_tbl{display:grid!important;grid-template-columns:300px minmax(0,1fr);align-items:stretch}
+html.um-on .profile > .skin_tbl > .left, html.um-on .profile > .skin_tbl > .right{float:none!important;width:auto!important;margin:0!important;padding:32px 30px!important;background:none!important;border:0!important;text-align:left!important}
+html.um-on .profile > .skin_tbl > .left{border-right:1px solid var(--ln)!important;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center!important;background:linear-gradient(180deg,var(--pan2),var(--pan))!important}
+html.um-on .profile .left h2{display:flex;flex-direction:column;align-items:center;gap:18px;margin:0!important;padding:0!important;background:none!important;border:0!important}
+html.um-on .profile .avatar img{display:block;width:200px!important;max-width:100%;aspect-ratio:4/5;height:auto!important;object-fit:cover;border-radius:50%;padding:5px;background:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.45)}
+html.um-on .profile .left .nick{display:block;font:400 48px/1 var(--f-sc)!important;color:var(--hd)!important;text-transform:none!important;letter-spacing:0}
+html.um-on .profile .u_status{display:flex;gap:6px;justify-content:center;margin:0!important;font:400 10px/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)}
+html.um-on .profile .u_status dt, html.um-on .profile .u_status dd{margin:0;float:none;color:inherit}
+html.um-on .box_online .profile .u_status dd{color:var(--ora)}
+html.um-on .profile .left > br{display:none}
+html.um-on .profile .mini_buttons{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+html.um-on .profile .mini_buttons a{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid var(--ln3);color:var(--hd)!important;font:400 10px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase}
+html.um-on .profile .mini_buttons a:hover{background:var(--gold);color:var(--ink)!important;border-color:transparent}
+html.um-on .profile .mini_buttons img{display:none}
+html.um-on .profile .right dl{display:grid!important;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:baseline;margin:0!important;padding:13px 0!important;border:0!important;border-bottom:1px solid var(--ln)!important;background:none!important}
+html.um-on .profile .right dl:last-child{border-bottom:0!important}
+html.um-on .profile .right dt{float:none!important;width:auto!important;margin:0!important;padding:0!important;text-align:left!important;font:400 10px/1.6 var(--f-ui)!important;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)!important;background:none!important;border:0!important}
+html.um-on .profile .right dd{float:none!important;width:auto!important;margin:0!important;padding:0!important;text-align:left!important;font:400 15px/1.6 var(--f-tx)!important;color:var(--hd)!important;background:none!important;border:0!important}
+html.um-on .profile .right .signature{display:block!important;font:400 15px/1.7 var(--f-tx);color:var(--tx)}
+@media (max-width:820px){ html.um-on .profile > .skin_tbl{grid-template-columns:1fr} html.um-on .profile .right dl{grid-template-columns:1fr} }
+/* utenti, chi c'e', gruppi */
+html.um-on :is(.members,.online,.group) .title.top{display:none!important}
+html.um-on :is(.members,.online,.group) .big_list{display:grid;gap:8px;margin:14px!important}
+html.um-on :is(.members,.online,.group) .big_list > li{display:flex!important;align-items:center;gap:18px;padding:12px 18px!important;margin:0!important;border:1px solid var(--ln)!important;background:var(--pan2)!important;height:auto!important;min-height:0!important}
+html.um-on :is(.members,.online,.group) .big_list > li > div{float:none!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;text-align:left!important;flex:none}
+html.um-on :is(.members,.online,.group) .big_list .aa img{display:block;width:48px!important;height:48px!important;object-fit:cover;border-radius:50%;border:1px solid var(--ln3);filter:grayscale(1);transition:filter .4s}
+html.um-on :is(.members,.online,.group) .big_list > li:hover .aa img{filter:none}
+html.um-on :is(.members,.online,.group) .big_list > li > .bb{flex:1 1 auto;min-width:0}
+html.um-on :is(.members,.online,.group) .nick{margin:0!important;font:italic 400 20px/1.15 var(--f-ti)!important}
+html.um-on :is(.members,.online,.group) .nick a{color:var(--hd)!important}
+html.um-on :is(.members,.online,.group) .bb > div{margin-top:3px;font:400 10px/1.4 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)!important}
+html.um-on :is(.members,.online,.group) .big_list > li > .cc{display:none!important}
+html.um-on :is(.members,.online,.group) .big_list > li > :is(.xx,.yy){font:400 10px/1.5 var(--f-ui)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)!important;padding:0 14px!important;border-left:1px solid var(--ln)!important}
+html.um-on .online .big_list .what{margin:0;font:italic 400 14px/1.4 var(--f-tx);color:var(--tx);text-transform:none;letter-spacing:0}
+html.um-on :is(.members,.online,.group) .zz a{display:inline-flex;align-items:center;height:26px;padding:0 9px;border:1px solid var(--ln2);color:var(--tx)!important;font:400 9.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase}
+html.um-on :is(.members,.online,.group) .zz img{max-height:13px;filter:grayscale(1) brightness(1.4)}
+html.um-on :is(.members,.online,.group) .title.bottom{display:flex!important;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:14px!important;padding:12px!important;border:1px solid var(--ln)!important;background:var(--bg2)!important}
+/* la ricerca */
+html.um-on .search > .skin_tbl ul.list > li{padding:26px 24px!important;text-align:center!important;border:0!important}
+html.um-on .search > .skin_tbl ul.list form > input[type=text]{width:min(560px,80vw)!important;height:48px;font:italic 400 18px var(--f-tx)!important;text-align:center}
+/* il messenger e il pannello */
+html.um-on .cp ul.list > li.Item:has(> .info){display:flex!important;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;padding:16px 24px!important;border-bottom:1px solid var(--ln)!important;font:400 14px/1.55 var(--f-tx);color:var(--tx)}
+html.um-on .cp .info b{color:var(--hd)}
+html.um-on .cp .title.top{display:none!important}
+html.um-on .cp .big_list > li{display:flex!important;align-items:center;gap:14px;padding:12px 16px!important;margin:0 0 6px!important;border:1px solid var(--ln)!important;background:var(--pan2)!important;height:auto!important}
+html.um-on .cp .big_list > li > div{float:none!important;width:auto!important;border:0!important;background:none!important;padding:0!important;margin:0!important}
+html.um-on .cp .big_list > li > .bb{flex:1}
+html.um-on .cp .big_list h3 a{font:italic 400 18px/1.2 var(--f-ti);color:var(--hd)!important}
+/* messaggi di sistema e pagine d'errore */
+html.um-on body.error .container, html.um-on .msg{min-height:calc(100vh - var(--bar) - 120px);display:grid;align-content:center}
+html.um-on .msg > .skin_tbl, html.um-on body.error .skin_tbl{max-width:640px;margin:0 auto!important;text-align:center}
+html.um-on .msg .mtitle, html.um-on body.error .mtitle{text-align:center!important}
+html.um-on #board.error .ui-tabs, html.um-on .ff_related, html.um-on #ff-related{margin-top:60px}
+html.um-on .popup, html.um-on .ff-modal .modal-content{background:var(--pan)!important;color:var(--tx)!important;border:1px solid var(--ln2)!important;border-radius:0!important}
+html.um-on div.tag{background:none!important;border:0!important}
+html.um-on div.tag .skin_tbl, html.um-on div.tag .mainbg{background:var(--pan)!important;border:1px solid var(--ln)!important}
+/* "Ti potrebbero interessare" di ForumFree: resta, ma vestito come il resto */
+html.um-on #ffAdStart .container, html.um-on .container.skin_tbl_width{max-width:var(--col)!important;margin:40px auto 0!important;padding:0 24px!important;background:none!important;border:0!important;box-shadow:none!important}
+html.um-on #FFA-box{margin:0!important}
+html.um-on #FFA-box .FFA-head{margin:0 0 14px!important;text-align:left;border-bottom:1px solid var(--ln2);padding:0 0 10px}
+html.um-on #FFA-box .FFA-head span{font:400 10px/1.4 var(--f-ui)!important;letter-spacing:.28em;text-transform:uppercase;color:var(--tx2)!important}
+html.um-on #FFA-box .FFA-row-elements{gap:16px}
+html.um-on #FFA-box .FFA-element{background:var(--pan)!important;border:1px solid var(--ln)!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}
+html.um-on #FFA-box .FFA-image img{filter:grayscale(1) brightness(.8);transition:filter .5s}
+html.um-on #FFA-box .FFA-element:hover .FFA-image img{filter:none}
+html.um-on #FFA-box .FFA-title, html.um-on #FFA-box .FFA-title a{font:italic 400 18px/1.25 var(--f-ti)!important;letter-spacing:0!important;text-transform:none!important;color:var(--hd)!important}
+html.um-on #FFA-box .FFA-desc, html.um-on #FFA-box .FFA-desc *{font:400 13px/1.5 var(--f-tx)!important;letter-spacing:0!important;text-transform:none!important;color:var(--tx2)!important}

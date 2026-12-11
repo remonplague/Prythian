@@ -1,0 +1,125 @@
+/* PRYTHIAN - la corte sotto la Montagna (prythianprovegdr.forumfree.it). Codice di Skylark.
+   Ossidiana e oro: la Galleria degli Specchi sotto la montagna. Tema scuro "Ossidiana", tema chiaro "Candele".
+   Le cornici dorate, il lampadario e le stelle a otto punte sono disegnati qui (nessuna immagine da scaricare). */
+
+/* ============ 1. COLORI, CARATTERI, ORE ============ */
+html.um-on{
+  --f-sc:"Monsieur La Doulaise",cursive; --f-ti:"Bodoni Moda",Didot,"Bodoni 72",serif; --f-tx:"Newsreader",Georgia,serif; --f-ui:"Tenor Sans","Gill Sans",sans-serif;
+  --col:1180px; --bar:54px; --ease:cubic-bezier(.2,.8,.2,1);
+  __ANGOLI__
+}
+html.um-ossidiana{
+  --bg:#09080a; --bg2:#0e0c0f; --pan:#121013; --pan2:#18151a; --pan3:#201c22;
+  --ln:rgba(217,183,112,.13); --ln2:rgba(217,183,112,.26); --ln3:rgba(217,183,112,.52);
+  --tx:#cfc7ba; --tx2:#9b9285; --mu:#6c655c; --hd:#f2e9d9; --or:#d9b770; --or2:#f3dfa6; --or3:#9e7c3d; --ink:#0b0a0c;
+  --glass:rgba(11,10,12,.82); --shade:0 30px 70px rgba(0,0,0,.55); --img-f:grayscale(1) contrast(1.08) brightness(.78);
+  --gold:linear-gradient(100deg,#8a6a2f 0%,#e8cd8b 30%,#fff1c7 46%,#c9a55d 62%,#8a6a2f 100%);
+  color-scheme:dark;
+}
+html.um-candele{
+  --bg:#ebe5d9; --bg2:#e2dacb; --pan:#f6f2e9; --pan2:#fdfaf3; --pan3:#eee7d8;
+  --ln:rgba(120,88,36,.17); --ln2:rgba(120,88,36,.3); --ln3:rgba(120,88,36,.56);
+  --tx:#3a332a; --tx2:#6d6355; --mu:#988c7a; --hd:#1c1711; --or:#9a7330; --or2:#6f4f19; --or3:#c7a25a; --ink:#fffaf0;
+  --glass:rgba(246,242,233,.88); --shade:0 24px 60px rgba(84,62,24,.16); --img-f:grayscale(1) contrast(1.02) brightness(1.02);
+  --gold:linear-gradient(100deg,#7a5a20 0%,#b98d3f 30%,#e2c27c 46%,#a57c34 62%,#7a5a20 100%);
+  color-scheme:light;
+}
+html[data-ora=alba]{--ora:#f2a497} html[data-ora=giorno]{--ora:#f0cd70} html[data-ora=crepuscolo]{--ora:#bd96ea} html[data-ora=notte]{--ora:#a8bcf2}
+html.um-candele[data-ora=alba]{--ora:#bf5f53} html.um-candele[data-ora=giorno]{--ora:#a1781a} html.um-candele[data-ora=crepuscolo]{--ora:#7a50ad} html.um-candele[data-ora=notte]{--ora:#4f64a6}
+
+/* ============ 2. BASE ============ */
+html.um-on, html.um-on body{background:var(--bg)!important}
+html.um-on body{margin:0!important;padding:var(--bar) 0 0!important;color:var(--tx);font:400 14px/1.6 var(--f-ui);-webkit-font-smoothing:antialiased;text-align:left;min-height:100vh}
+html.um-on body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(90% 60% at 50% -10%,color-mix(in srgb,var(--ora) 9%,transparent),transparent 60%),
+  radial-gradient(120% 80% at 50% 120%,rgba(0,0,0,.35),transparent 60%)}
+html.um-candele body::before{background:radial-gradient(90% 60% at 50% -10%,color-mix(in srgb,var(--ora) 12%,transparent),transparent 60%)}
+:where(html.um-on body)>:where(:not(.um-carnet,#um-up,#um-bookov,.menuwrap)){position:relative;z-index:1}
+html.um-on ::selection{background:var(--or);color:var(--ink)}
+html.um-on a{color:var(--hd);text-decoration:none;transition:color .25s,opacity .25s,background-color .25s,border-color .25s}
+html.um-on a:hover{color:var(--or2)}
+html.um-on img{max-width:100%}
+html.um-on h1,html.um-on h2,html.um-on h3,html.um-on h4,html.um-on h5{font-weight:400;margin:0}
+html.um-on ::-webkit-scrollbar{width:10px;height:10px}
+html.um-on ::-webkit-scrollbar-thumb{background:var(--ln2);border:3px solid var(--bg)}
+html.um-on ::-webkit-scrollbar-track{background:var(--bg)}
+/* ForumFree centra ogni div con margin:0 auto: per i nostri li azzeriamo */
+:where(html.um-on) div:where([class*="um-"]){margin-left:0;margin-right:0}
+.um-i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.um-i polygon{fill:currentColor;stroke:none}
+.um-emb{width:44px;height:44px;flex:none}
+.um-emb .um-emb-l{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.um-emb .um-emb-s polygon{fill:currentColor}
+.um-emb .um-emb-d{fill:var(--bg)}
+.um-k{display:block;margin:0;font:400 10.5px/1.5 var(--f-ui);letter-spacing:.28em;text-transform:uppercase;color:var(--or)}
+.um-k i{font-style:normal;opacity:.6;margin:0 .4em}
+.um-dot{display:inline-block;width:8px;height:8px;flex:none;border-radius:50%;background:var(--c,var(--or));box-shadow:0 0 10px color-mix(in srgb,var(--c,var(--or)) 70%,transparent)}
+.um-empty{margin:0;font:italic 400 15px/1.5 var(--f-tx);color:var(--tx2)}
+
+/* il filo dorato con la stella: i titoli delle parti */
+.um-rule{display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"n h l s" ". sub sub sub";align-items:center;gap:0 14px;margin:0 0 22px}
+.um-rule-n{grid-area:n;font:italic 400 15px/1 var(--f-ti);color:var(--or)}
+.um-rule h2{grid-area:h;font:italic 400 34px/1.05 var(--f-ti);color:var(--hd);letter-spacing:-.01em}
+.um-rule small{grid-area:sub;margin-top:5px;font:400 10.5px/1.4 var(--f-ui);letter-spacing:.26em;text-transform:uppercase;color:var(--tx2)}
+.um-rule-l{grid-area:l;height:1px;background:linear-gradient(90deg,var(--ln3),transparent 92%)}
+.um-rule .um-rule-s{grid-area:s;width:12px;height:12px;color:var(--or)}
+.um-rule .um-rule-s~.um-rule-l{display:none}
+
+/* bottoni: lamina d'oro */
+.um-btn, html.um-on .um-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 16px;border:1px solid var(--ln3);background:transparent;color:var(--hd)!important;font:400 10.5px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .35s,color .35s,border-color .35s}
+.um-btn:hover, .um-btn-o{background:var(--gold)!important;background-size:200% 100%!important;color:var(--ink)!important;border-color:transparent}
+.um-btn-o:hover{background-position:100% 0!important}
+.um-btn .um-i{width:15px;height:15px}
+.um-x{position:absolute;top:14px;right:14px;z-index:3;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--ln2);background:var(--pan);color:var(--hd);cursor:pointer;transition:border-color .3s,transform .4s var(--ease)}
+.um-x:hover{border-color:var(--or);transform:rotate(90deg)}
+
+/* la cornice dorata: due fili e quattro angoli a ricciolo (maschere, cosi' seguono il colore del tema) */
+:is(.um-frame,.um-alm,.um-gaz,.um-pros,.um-gp,.um-book,.um-cn-card,.um-state,.um-vt,.um-osp-c,.um-bookov-in)::after{
+  content:"";position:absolute;inset:5px;pointer-events:none;z-index:2;background:var(--or);opacity:.75;
+  -webkit-mask:var(--k-tl) top left/26px 26px no-repeat,var(--k-tr) top right/26px 26px no-repeat,var(--k-bl) bottom left/26px 26px no-repeat,var(--k-br) bottom right/26px 26px no-repeat;
+  mask:var(--k-tl) top left/26px 26px no-repeat,var(--k-tr) top right/26px 26px no-repeat,var(--k-bl) bottom left/26px 26px no-repeat,var(--k-br) bottom right/26px 26px no-repeat}
+:is(.um-frame,.um-alm,.um-gaz,.um-pros,.um-gp,.um-book,.um-cn-card,.um-state,.um-vt,.um-osp-c,.um-bookov-in){position:relative;border:1px solid var(--ln2);background:var(--pan);box-shadow:inset 0 0 0 4px var(--pan),inset 0 0 0 5px var(--ln)}
+
+/* il ritratto ovale nella cornice d'oro (le miniature di corte) */
+.um-oval{position:relative;display:block;width:120px;aspect-ratio:4/5;flex:none;border-radius:50%;padding:5px;background:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.um-oval::before{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(0,0,0,.35)}
+.um-oval img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;background:var(--bg2);filter:saturate(.88)}
+.um-oval-0{display:grid;place-items:center}
+.um-oval-0 b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--pan3),var(--bg2));font:400 52px/1 var(--f-sc);color:var(--c,var(--or))}
+.um-oval-xl{width:190px}
+.um-oval-m{width:112px}
+.um-oval-s{width:46px;padding:3px;box-shadow:none}
+.um-oval-s b{font-size:24px}
+
+/* i puntini delle azioni: perle */
+.um-dots{display:inline-flex;gap:5px}
+.um-dots i{width:9px;height:9px;border-radius:50%;border:1px solid var(--ln3);background:transparent}
+.um-dots i.on{background:var(--c,var(--or));border-color:var(--c,var(--or));box-shadow:0 0 8px color-mix(in srgb,var(--c,var(--or)) 60%,transparent)}
+/* la Tensione: nove candele */
+.um-tens{display:inline-flex;gap:3px}
+.um-tens i{width:7px;height:13px;border-radius:3px 3px 1px 1px;background:var(--ln2)}
+.um-tens i.on{background:linear-gradient(#fff3d0,var(--ora) 45%,#b4542e);box-shadow:0 -2px 8px color-mix(in srgb,var(--ora) 70%,transparent)}
+.um-tens i:nth-child(n+7).on{background:linear-gradient(#ffd9c9,#e0644a);box-shadow:0 -2px 8px rgba(224,100,74,.7)}
+/* gli orologi */
+.um-clock{width:40px;height:40px;flex:none}
+.um-clock path{fill:none;stroke:var(--ln2);stroke-width:4}
+.um-clock path.on{stroke:var(--c,var(--or))}
+.um-oro{display:inline-flex;align-items:center;gap:10px;margin:4px 6px 4px 0;padding:6px 12px 6px 6px;border:1px solid var(--ln2);background:var(--pan2);vertical-align:middle}
+.um-oro span{display:flex;flex-direction:column;line-height:1.25}
+.um-oro b{font:400 14px/1.2 var(--f-ti);color:var(--hd)}
+.um-oro small{font:400 10px/1.4 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)}
+/* le etichette */
+.um-chips{display:flex;flex-wrap:wrap;gap:6px}
+.um-chips span{display:inline-flex;flex-direction:column;padding:6px 12px;border:1px solid var(--ln2);background:var(--pan2);font:400 14px/1.25 var(--f-ti);color:var(--hd)}
+.um-chips small{font:400 9.5px/1.4 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--tx2)}
+.um-tags{display:flex;flex-wrap:wrap;gap:6px 14px}
+.um-tags em{font:400 10px/1.4 var(--f-ui);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)}
+.um-cnt{display:block;font:400 10.5px/1.5 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
+.um-cnt b{font:500 15px/1 var(--f-ti);letter-spacing:0;color:var(--hd);margin-right:2px}
+.um-cnt > span{white-space:nowrap}
+.um-cnt i{font-style:normal;margin:0 4px;color:var(--or)}
+.um-last{margin:8px 0 0;font:400 13px/1.45 var(--f-tx);color:var(--tx2)}
+.um-last-t{display:block;font:italic 400 16px/1.3 var(--f-ti);color:var(--hd)!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.um-last span{font:400 10px/1.6 var(--f-ui);letter-spacing:.14em;text-transform:uppercase}
+.um-last span a{color:var(--or)!important}
+.um-last-0{font-style:italic}

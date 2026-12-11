@@ -1,0 +1,100 @@
+
+/* ============ 3. LA BARRA: la balconata sopra la sala ============ */
+html.um-on .menuwrap.Ghost{display:none!important}
+html.um-on .Fixed{position:static!important;display:block!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important}
+html.um-on .menuwrap.um-mw{position:fixed!important;top:0!important;left:0!important;right:0!important;max-width:none!important;min-width:0!important;z-index:1000;display:flex!important;align-items:center;gap:6px;height:var(--bar)!important;min-height:0!important;margin:0!important;padding:0 18px!important;
+  background:var(--glass)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:0!important;border-bottom:1px solid var(--ln2)!important;box-shadow:0 10px 30px rgba(0,0,0,.25)!important;width:auto!important;font:400 11px/1 var(--f-ui)!important;text-align:left}
+html.um-on .menuwrap.um-mw::before{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ora) 55%,transparent),transparent);opacity:.55;pointer-events:none}
+html.um-on .menuwrap.um-mw > ul{display:flex!important;align-items:center;gap:2px;float:none!important;margin:0!important;padding:0!important;height:100%;background:none!important;border:0!important;list-style:none;width:auto!important}
+html.um-on .menuwrap.um-mw > ul.left{order:3;margin-left:auto!important}
+html.um-on .menuwrap.um-mw > ul.right{order:4}
+html.um-on .menuwrap.um-mw > .um-theme-mini{order:5}
+html.um-on .menuwrap.um-mw > ul > li{position:relative;float:none!important;display:flex;align-items:center;height:100%;margin:0!important;padding:0!important;background:none!important;border:0!important}
+html.um-on .menuwrap.um-mw > ul > li > a{display:flex!important;align-items:center;gap:8px;height:34px;padding:0 10px!important;margin:0!important;background:none!important;border:0!important;color:var(--tx2)!important;font:400 10.5px/1 var(--f-ui)!important;letter-spacing:.2em!important;text-transform:uppercase;text-shadow:none!important}
+html.um-on .menuwrap.um-mw > ul > li:hover > a, html.um-on .menuwrap.um-mw > ul > li > a:hover{color:var(--hd)!important}
+html.um-on .menuwrap.um-mw .avatar img{width:28px!important;height:28px!important;object-fit:cover;border-radius:50%;border:1px solid var(--ln3);vertical-align:middle}
+html.um-on .menuwrap.um-mw > ul > li > a > .nick{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.um-on .menuwrap.um-mw li ul .nick{position:static;color:var(--hd)!important;font:italic 400 15px/1 var(--f-ti)!important}
+html.um-on .menuwrap.um-mw li.icon > a > span{filter:grayscale(1) brightness(1.4);opacity:.7}
+html.um-candele .menuwrap.um-mw li.icon > a > span{filter:grayscale(1) brightness(.5)}
+html.um-on .menuwrap.um-mw li.icon > a:hover > span{opacity:1}
+html.um-on .menuwrap.um-mw li ul{top:calc(100% - 4px)!important;min-width:220px;padding:8px!important;background:var(--glass)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--ln2)!important;border-radius:0!important;box-shadow:var(--shade)!important}
+html.um-on .menuwrap.um-mw li ul li, html.um-on .menuwrap.um-mw li ul li a{background:none!important;border:0!important;float:none!important;width:auto!important}
+html.um-on .menuwrap.um-mw li ul li a{display:block;padding:9px 12px!important;color:var(--tx)!important;font:400 13px/1.35 var(--f-tx)!important;letter-spacing:0!important;text-transform:none!important}
+html.um-on .menuwrap.um-mw li ul li a:hover{color:var(--hd)!important;background:color-mix(in srgb,var(--or) 10%,transparent)!important}
+html.um-on .menuwrap.um-mw .right form{display:flex;align-items:center}
+html.um-on .menuwrap.um-mw .right form input[type=text]{width:120px;height:30px;padding:0 10px!important;border:1px solid var(--ln2)!important;background:transparent!important;color:var(--hd)!important;font:400 12px var(--f-ui)!important;border-radius:0!important}
+html.um-on .menuwrap.um-mw .right form input[type=submit], html.um-on .menuwrap.um-mw .right form input[type=image]{display:none}
+
+html.um-on .menuwrap.um-mw .um-ffi .um-fft{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html.um-on .menuwrap.um-mw .um-ffi .um-i{width:18px;height:18px;color:var(--tx2);transition:color .25s}
+html.um-on .menuwrap.um-mw .um-ffi:hover .um-i{color:var(--or)}
+/* la nostra navigazione (dentro la barra di ForumFree: serve la stessa forza delle sue regole) */
+html.um-on .menuwrap.um-mw .um-nav{display:flex!important;align-items:center;gap:2px;order:1;height:100%;margin:0!important;padding:0!important}
+html.um-on .menuwrap.um-mw .um-nav-i{display:inline-flex!important;align-items:center;gap:9px;height:36px!important;padding:0 11px!important;margin:0!important;border:0;background:none!important;color:var(--tx2)!important;font:400 10.5px/1 var(--f-ui)!important;letter-spacing:.22em!important;text-transform:uppercase;cursor:pointer;transition:color .25s;float:none!important;width:auto!important}
+html.um-on .menuwrap.um-mw .um-nav-i span{display:inline!important}
+html.um-on .menuwrap.um-mw .um-nav-i:hover{color:var(--hd)!important}
+html.um-on .menuwrap.um-mw .um-nav-i .um-i{width:17px;height:17px;color:var(--or)}
+html.um-on .menuwrap.um-mw .um-nav-carnet{border:1px solid var(--ln2)!important;margin-right:8px!important;color:var(--hd)!important}
+html.um-on .menuwrap.um-mw .um-nav-carnet:hover{border-color:var(--or)!important}
+.um-nav-carnet .um-i{transition:transform .6s var(--ease);transform-origin:50% 83%}
+.um-nav-carnet:hover .um-i, html.um-carnet-on .um-nav-carnet .um-i{transform:rotate(-12deg) scale(1.1)}
+html.um-on .menuwrap.um-mw .um-logo{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:max-content!important;height:100%!important;margin:0 auto!important;padding:0!important;transform:none!important;display:flex!important;align-items:center;gap:10px;color:var(--hd)!important;background:none!important;border:0!important;float:none!important;pointer-events:auto}
+html.um-on .menuwrap.um-mw .um-logo .um-emb{width:30px;height:30px;color:var(--or)}
+html.um-on .menuwrap.um-mw .um-logo span{display:flex!important;flex-direction:column;align-items:flex-start;line-height:1!important}
+html.um-on .menuwrap.um-mw .um-logo b{display:block!important;font:400 30px/1 var(--f-sc)!important;letter-spacing:0!important;white-space:nowrap;color:var(--hd)!important;margin:0!important;padding:0!important}
+html.um-on .menuwrap.um-mw .um-logo small{display:block!important;margin-top:1px!important;font:400 8px/1 var(--f-ui)!important;letter-spacing:.32em!important;text-transform:uppercase;color:var(--or)!important}
+html.um-on .menuwrap.um-mw .um-theme-mini{display:inline-flex!important;width:auto!important;height:34px!important;margin:0 0 0 6px!important}
+.um-theme{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font:400 10px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:color .25s,border-color .25s}
+.um-theme:hover{color:var(--hd);border-color:var(--or)}
+.um-theme .um-i{width:16px;height:16px;color:var(--or)}
+.um-theme-mini span{display:none}
+@media (max-width:1380px){ html.um-on .menuwrap.um-mw .um-nav-i:not(.um-nav-carnet) span{display:none!important} }
+@media (max-width:1100px){ html.um-on .menuwrap.um-mw .um-logo small{display:none!important} html.um-on .menuwrap.um-mw > ul.left > li.menu:not(:first-child){display:none!important} }
+@media (max-width:760px){ html.um-on .menuwrap.um-mw .um-logo{display:none!important} html.um-on .menuwrap.um-mw .um-nav-i:not(.um-nav-carnet){padding:0 8px!important} html.um-on .menuwrap.um-mw > ul.right{display:none!important} }
+
+/* torna su */
+#um-up{position:fixed;right:22px;bottom:22px;z-index:900;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--ln3);background:var(--glass);color:var(--or)!important;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s var(--ease),border-color .3s}
+html.um-scrolled #um-up{opacity:1;transform:none}
+#um-up:hover{border-color:var(--or)}
+
+/* ============ 4. IL CARNET: tutte le sale, come i balli di una sera ============ */
+.um-carnet{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:28px;background:rgba(5,4,6,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+html.um-candele .um-carnet{background:rgba(60,48,30,.35)}
+html.um-carnet-on .um-carnet{opacity:1;visibility:visible;transition:opacity .4s}
+html.um-carnet-on{overflow:hidden}
+.um-cn-card{width:min(1080px,100%);max-height:calc(100vh - 56px);overflow:auto;padding:40px 46px 30px;background:var(--pan)!important;box-shadow:inset 0 0 0 5px var(--pan),inset 0 0 0 6px var(--ln),var(--shade)!important;
+  transform:perspective(900px) rotateX(8deg) scale(.96);transform-origin:50% 0;transition:transform .6s var(--ease)}
+html.um-carnet-on .um-cn-card{transform:none}
+.um-cn-h{text-align:center;margin:0 0 22px}
+.um-cn-h .um-emb{width:46px;height:46px;color:var(--or)}
+.um-cn-h h2{font:400 66px/1 var(--f-sc);color:var(--hd);margin-top:6px}
+.um-cn-h .um-k{margin-top:8px}
+.um-cn-s{display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto 28px;padding:0 14px;border:1px solid var(--ln2);background:var(--bg2)}
+.um-cn-s .um-i{color:var(--or)}
+.um-cn-s input{flex:1;height:44px;border:0!important;background:transparent!important;color:var(--hd)!important;font:italic 400 16px var(--f-tx)!important;outline:0;box-shadow:none!important;padding:0!important}
+.um-cn-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 34px}
+.um-cn-g h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;padding:0 0 10px;margin:0 0 6px;border-bottom:1px solid var(--ln2);font:italic 400 22px/1.1 var(--f-ti);color:var(--hd)}
+.um-cn-g h3 span{font:400 12px/1 var(--f-ti);color:var(--or);letter-spacing:.1em}
+.um-cn-g h3 small{flex-basis:100%;font:400 9.5px/1.3 var(--f-ui);font-style:normal;letter-spacing:.24em;text-transform:uppercase;color:var(--tx2)}
+.um-cn-g ul{list-style:none;margin:0;padding:0}
+.um-cn-g li a{display:flex;align-items:center;gap:10px;padding:7px 4px;color:var(--tx)!important;font:400 15.5px/1.3 var(--f-tx);border-bottom:1px dashed var(--ln);transition:padding .3s var(--ease),color .25s}
+.um-cn-g li a:hover{padding-left:12px;color:var(--hd)!important}
+.um-cn-g li .um-i{width:15px;height:15px;color:var(--or)}
+.um-cn-g li .um-dot{margin:0 3px}
+.um-cn-f{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:28px;padding-top:20px;border-top:1px solid var(--ln2)}
+.um-cn-f a{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--ln);color:var(--tx)!important;font:400 10.5px/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase}
+.um-cn-f a:hover{border-color:var(--or);color:var(--hd)!important}
+.um-cn-f .um-i{width:15px;height:15px;color:var(--or)}
+@media (max-width:900px){ .um-cn-l{grid-template-columns:1fr 1fr} .um-cn-card{padding:34px 22px 22px} }
+@media (max-width:560px){ .um-cn-l{grid-template-columns:1fr} .um-cn-h h2{font-size:52px} }
+
+/* il piede */
+.um-foot{max-width:var(--col);margin:70px auto 0!important;padding:34px 24px 40px;text-align:center;border-top:1px solid var(--ln2);color:var(--tx2)}
+.um-foot .um-emb{width:40px;height:40px;color:var(--or)}
+.um-foot p{margin:10px auto 0;max-width:720px;font:400 11px/1.6 var(--f-ui);letter-spacing:.14em;text-transform:uppercase}
+.um-foot p b{font:400 26px/1 var(--f-sc);letter-spacing:0;text-transform:none;color:var(--hd);margin-right:6px}
+.um-foot .um-foot-s{font:italic 400 13px/1.6 var(--f-tx);letter-spacing:0;text-transform:none}
+.um-foot .um-theme{margin-top:18px}
+html.um-on .footer{background:none!important;border:0!important;color:var(--mu)!important;font:400 10px/1.6 var(--f-ui)!important;letter-spacing:.12em;text-transform:uppercase;padding:0 0 30px!important;text-align:center}
+html.um-on .footer a{color:var(--tx2)!important}
