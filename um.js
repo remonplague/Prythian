@@ -1,4 +1,4 @@
-/* PRYTHIAN - la corte sotto la Montagna. Motore del forum (prythianprovegdr.forumfree.it).
+/* PRYTHIAN - Valcorona, la città tra le montagne. Motore del forum (prythianprovegdr.forumfree.it).
    Codice di Skylark. Gioco amatoriale e non ufficiale ispirato ad A Court of Thorns and Roses (Sarah J. Maas),
    sistema adattato da Court of Blades (A Couple of Drakes), un gioco Forged in the Dark (Blades in the Dark, John Harper).
    Con localStorage "um:dev" = "1" il motore si ferma: serve per provare una copia nuova. */
@@ -85,37 +85,43 @@
     autunno: PIN + "8a/b1/19/8ab11993f58f32e3d84113e8cdb660f2.jpg",
     inverno: PIN + "2c/28/74/2c28749a89b3e3dcc2a6efdfe1147a34.jpg"
   };
+  /* Valcorona, la città tra le montagne: foto Unsplash (licenza Unsplash) */
+  function ufoto(id, w) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + (w || 900) + "&q=70"; }
+  var CITY = {
+    valle: ufoto("1641053433241-9b5426db84db", 2000), reggia: ufoto("1546617605-31567bc8c7d3", 1200),
+    alta: ufoto("1702049723113-e384e7054ff9", 1200), bassa: ufoto("1729834998191-06806c5def31", 900), lago: ufoto("1734941932467-825ef7cc4096", 900)
+  };
 
   var CORTI = [
     { k: "primavera", n: "Corte della Primavera", b: "Primavera", tipo: "stagione", col: "#e4a3b1", forza: "Favore", ft: "feste, alleanze, il cuore della gente",
       sig: "Alta Signora Briallen, la Giardiniera", motto: "Tutto ciò che è sepolto rifiorisce.",
       terra: "Colline in fiore e boschi dove è sempre aprile. Confina con le Terre Mortali: per secoli è stata la Corte più vicina agli umani, e la più ferita dalla guerra.",
       magia: "Far crescere ciò che vive, guarire le piante e le bestie, prendere la forma di un animale.",
-      ala: "Il Roseto: l'unica serra della Montagna con un frammento di luce vera.",
+      ala: "Il Palazzo del Roseto, sulla terrazza più soleggiata della Città Alta: le sue serre fioriscono anche a gennaio.",
       vuole: "Ultima nella Precedenza dopo le nozze mancate di tre Stagioni fa, vuole tornare al centro della sala. A qualunque prezzo." },
     { k: "estate", n: "Corte dell'Estate", b: "Estate", tipo: "stagione", col: "#63c3bd", forza: "Ricchezza", ft: "porti, perle, commerci, la flotta",
       sig: "Alto Signore Mareth, il Principe delle Maree", motto: "Ogni marea torna a riva.",
       terra: "Isole bianche, città sul mare, scogliere calde. Adriata, la capitale, ha più navi che strade.",
       magia: "L'acqua e le maree, il calore del sole sul mare, il respiro sott'acqua.",
-      ala: "Le Fontane, con il Banco delle Maree: metà delle Corti gli devono dei soldi.",
+      ala: "Il Palazzo delle Fontane, sul Lungofiume, con il Banco delle Maree: metà delle Corti gli devono dei soldi.",
       vuole: "Farsi restituire i prestiti, uno alla volta, nel momento peggiore per chi li ha presi." },
     { k: "autunno", n: "Corte dell'Autunno", b: "Autunno", tipo: "stagione", col: "#d8743f", forza: "Armi", ft: "cacciatori, guerrieri, duellanti",
       sig: "Alto Signore Corvan, il Cacciatore Rosso", motto: "La preda migliore è quella che crede di cacciare.",
       terra: "Foreste rosse e oro, castelli di pietra scura, cacce che durano giorni. Corvan ha sette figli e nessuno si fida degli altri sei.",
       magia: "Il fuoco, la caccia, il fiuto di una bestia.",
-      ala: "La Fucina: armerie, canili e la sala d'armi dove si preparano i duelli d'onore.",
+      ala: "La Fucina, ai piedi della Reggia: armerie, canili e la sala d'armi dove si preparano i duelli d'onore.",
       vuole: "Un posto nel consiglio della Guardia d'Ossidiana. E il nome di chi ha ucciso il suo quinto figlio in duello." },
     { k: "inverno", n: "Corte dell'Inverno", b: "Inverno", tipo: "stagione", col: "#a7cbe0", forza: "Scorte", ft: "ghiaccio, grano, la pazienza di chi resiste",
       sig: "Alta Signora Ilsabet, la Paziente", motto: "L'inverno aspetta sempre.",
       terra: "Neve, pinete senza fine, cervi bianchi, fiumi gelati che cantano. Si vive a lungo, e si dimentica poco.",
       magia: "Il gelo, la neve, il silenzio che ferma il cuore.",
-      ala: "Le Dispense di Ghiaccio: dentro c'è il cibo di tutta la Montagna. Se l'Inverno se ne va, la corte ha fame.",
+      ala: "Le Dispense di Ghiaccio, scavate nella roccia sopra il fiume: dentro c'è il grano di mezza Valcorona. Se l'Inverno se ne va, la città ha fame.",
       vuole: "Un'alleanza di sangue con la Notte. La Signora sa aspettare, ma non per sempre." },
     { k: "alba", n: "Corte dell'Alba", b: "Alba", tipo: "sole", col: "#efb08c", forza: "Ingegno", ft: "guaritori, inventori, orologiai",
       sig: "Alto Signore Orren, l'Orologiaio", motto: "Nulla è rotto per sempre.",
       terra: "Scogliere a oriente, città di vetro e ottone che prendono la prima luce. I suoi guaritori sono i migliori di Prythian.",
       magia: "La guarigione, la luce rosa del mattino, le cose che ricominciano.",
-      ala: "Gli Ingranaggi: le scale mobili, le lampade e il grande Orologio delle Ore sono opera loro.",
+      ala: "Gli Ingranaggi: le funicolari che salgono alla Reggia, i lampioni della città e il grande Orologio delle Ore sono opera loro.",
       vuole: "Il segreto di una macchina dei Daglan murata nelle viscere della Montagna." },
     { k: "giorno", n: "Corte del Giorno", b: "Giorno", tipo: "sole", col: "#e9c868", forza: "Sapere", ft: "biblioteche, archivi, verità",
       sig: "Alta Signora Aurenne, la Lettrice", motto: "Nessun segreto sopravvive al mezzogiorno.",
@@ -123,28 +129,28 @@
       magia: "La luce, il fuoco del sole, la verità: spezzare incanti, sentire le menzogne.",
       ala: "La Biblioteca del Sole, che custodisce anche i libri dei Daglan. Quasi tutti.",
       vuole: "La chiave della Biblioteca Sigillata, che il Trono tiene chiusa da quattro secoli." },
-    { k: "crepuscolo", n: "Corte del Crepuscolo", b: "Crepuscolo", tipo: "sole", col: "#b997dc", forza: "Passaggi", ft: "strade, soglie, messaggeri, porte segrete",
+    { k: "crepuscolo", n: "Corte del Crepuscolo", b: "Crepuscolo", tipo: "sole", col: "#c97a6d", forza: "Passaggi", ft: "strade, soglie, messaggeri, porte segrete",
       sig: "Alto Signore Vesper, il Traghettatore", motto: "Tra il giorno e la notte c'è sempre una porta.",
-      terra: "Canyon profondi e valli di nebbia viola, fiumi che corrono nell'ombra. Nata con il Patto, è la più giovane delle Corti.",
+      terra: "Canyon profondi e valli di nebbia color brace, fiumi che corrono nell'ombra. Nata con il Patto, è la più giovane delle Corti.",
       magia: "Le ombre lunghe, le soglie, le illusioni, il passare da un luogo all'altro in un battito.",
-      ala: "I Corridoi Viola: il Crepuscolo custodisce le porte e i passaggi interni della Montagna.",
+      ala: "La Torre delle Soglie: il Crepuscolo custodisce le porte di Valcorona e le scale che scendono nei Sottopassi.",
       vuole: "Essere trattato come un pari dalle sette Corti antiche. Prima con le buone." },
-    { k: "notte", n: "Corte della Notte", b: "Notte", tipo: "sole", col: "#97a9ea", forza: "Segreti", ft: "spie, sussurri, sogni",
+    { k: "notte", n: "Corte della Notte", b: "Notte", tipo: "sole", col: "#89a3dc", forza: "Segreti", ft: "spie, sussurri, sogni",
       sig: "Alta Signora Morvane, la Tessitrice di Sogni", motto: "Ascolta. La notte parla per prima.",
       terra: "Montagne sotto le stelle, una città di pietra scavata nella roccia e, dicono, una città di luce che nessuno straniero ha mai visto.",
       magia: "L'oscurità, i sogni, la mente: chi è nato qui a volte legge i pensieri.",
-      ala: "Le Gallerie dei Sussurri, dove l'eco porta ogni parola a chi sa ascoltare.",
+      ala: "Le Logge dei Sussurri, un palazzo di loggiati dove l'eco porta ogni parola a chi sa ascoltare.",
       vuole: "Restare prima nella Precedenza. È lì da undici Stagioni e non ha intenzione di scendere." }
   ];
   var CK = {};
   CORTI.forEach(function (c, i) { c.i = i; c.img = IMG[c.k]; CK[c.k] = c; });
-  var MONTAGNA = { k: "montagna", n: "Sotto la Montagna", b: "Montagna", col: "#d9b770", img: IMG.montagna };
+  var CITTA = { k: "citta", n: "Valcorona", b: "Valcorona", col: "#d2ae72", img: CITY.valle };
 
-  /* le ore della Montagna: le battono le Corti del sole */
+  /* le ore di Valcorona: le battono le campane della Reggia, per le Corti del sole */
   var ORE = [
     { k: "alba", da: 5, a: 10, n: "l'ora dell'Alba", luce: "rosa" },
     { k: "giorno", da: 10, a: 17, n: "l'ora del Giorno", luce: "oro" },
-    { k: "crepuscolo", da: 17, a: 21, n: "l'ora del Crepuscolo", luce: "viola" },
+    { k: "crepuscolo", da: 17, a: 21, n: "l'ora del Crepuscolo", luce: "ambra" },
     { k: "notte", da: 21, a: 29, n: "l'ora della Notte", luce: "argento" }
   ];
   function oraDi(d) {
@@ -157,7 +163,7 @@
     var m = d.getMonth();
     return CK[m === 11 || m < 2 ? "inverno" : m < 5 ? "primavera" : m < 8 ? "estate" : "autunno"];
   }
-  /* l'anno del gioco: 2026 = anno 487 della Montagna */
+  /* l'anno del gioco: 2026 = anno 487 del Patto */
   function annoDi(d) { return d.getFullYear() - 1539; }
   var FESTE = [
     [12, 21, "Il Solstizio d'Inverno", "inverno"], [3, 20, "Nynsar, la festa della semina", "primavera"], [4, 30, "Calanmai", "primavera"],
@@ -228,7 +234,7 @@
       px: "quando affronti una sfida con la fuga o con lo scompiglio", punti: [["manovrare", 1], ["frequentare", 1], ["spezzare", 1]],
       arm: "per resistere a una conseguenza mentre scappi", vizi: "il gioco, la compagnia, il furto",
       ab: [["Fortuna sfacciata", "Una volta per giocata ritiri tutti i dadi di un tiro."],
-        ["Gente di sotto", "+1 dado a Frequentare tra servitù, fate minori e popolo dei Sottopassi."],
+        ["Gente di sotto", "+1 dado a Frequentare tra servitù, fate minori e popolo della Città Bassa."],
         ["Scompiglio", "Quando crei il caos (una rissa, un incendio, un brindisi sbagliato) il tuo Seguito ha +1 dado nell'azione successiva."],
         ["Svelto di mano", "Rubi, scambi e fai sparire piccoli oggetti senza tirare, se nessuno ti sta guardando."],
         ["Cadere in piedi", "Le conseguenze di una caduta o di una fuga scendono di un livello."]] },
@@ -255,7 +261,7 @@
         ["Il debito degli Otto", "Ogni Alto Signore tiene un filo su di te. Una volta per Stagione lo staff può chiederti un favore a nome di una Corte: se rifiuti, prendi uno Scandalo."]],
       ab: [["Ricordo mortale", "Ricordi cosa vuol dire essere umani: +1 dado con gli umani, e i piccoli glamour non ti ingannano."],
         ["Imparare in fretta", "Se vedi usare la magia di una Corte, puoi copiarne un effetto semplice in posizione rischiosa anche se la scintilla dorme."],
-        ["Ospite di ogni Ala", "In ogni Ala della Montagna sei ospite d'onore: puoi entrare dove gli altri aspettano fuori."],
+        ["Ospite di ogni Ala", "In ogni Ala di Valcorona sei ospite d'onore: puoi entrare dove gli altri aspettano fuori."],
         ["Controllo", "+1 dado per resistere a chi vuole leggerti, comandarti o possederti."],
         ["Tutto insieme", "Una volta per giocata usi due scintille nella stessa azione: il tuo effetto sale di un grado."]] },
     { k: "cauldronmade", n: "Cauldron-Made", it: "Nata dal Calderone", cob: "Curse", adv: true, g: "Umana gettata nel Calderone di Hybern: ne è uscita fata, e qualcos'altro. Il Calderone la sente ancora.",
@@ -303,7 +309,7 @@
     "Pregi, difetti, paure, desideri.",
     "",
     "Storia:",
-    "Da dove viene, perché è sotto la Montagna, che cosa vuole.",
+    "Da dove viene, perché è a Valcorona, che cosa vuole.",
     "",
     "Legami:",
     "Persone importanti, alleati, nemici."
@@ -319,7 +325,7 @@
   /* foto: Unsplash (licenza Unsplash), in bianco e nero e tinte dal CSS */
   function unsplash(id, w) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + (w || 900) + "&q=70"; }
   var PH = {
-    trono: unsplash("1790501028651-b62b529c4e1d"), gallerie: unsplash("1742071447179-dcb3f51c0ab5"), sottopassi: unsplash("1786465089454-2c0d9092dbcf"),
+    trono: CITY.reggia, gallerie: CITY.alta, sottopassi: CITY.bassa, sala: unsplash("1790501028651-b62b529c4e1d"),
     mortali: unsplash("1671172260943-6e746f0111b3"), nessuno: unsplash("1509010008-a77006ce0b63"), hybern: unsplash("1509711575058-3967b95ff004"),
     bacheca: unsplash("1642069526127-75907e007187", 600), cerimoniale: unsplash("1419640303358-44f0d27f48e7", 600), anticamera: unsplash("1706372053737-aba2f9488b41", 600),
     alleanze: unsplash("1774891937497-96df6a794bd9", 600), attesa: unsplash("1590966237968-8ef11924362d", 600), libro: unsplash("1472173148041-00294f0814a2", 600),
@@ -339,16 +345,16 @@
     ["ritratti", "I Ritratti", "I prestavolti prenotati.", "mask"],
     ["legami", "Legami e cuori", "Relazioni, ricerche, cercasi.", "heart"],
     ["seguiti", "I Seguiti", "Le compagnie al servizio delle Corti, e i loro incarichi.", "users"],
-    ["trono", "La Sala del Trono", "Udienze, processi e balli davanti al Trono d'Ossidiana.", "crown"],
-    ["gallerie", "Gallerie e giardini", "La Galleria degli Specchi, i Giardini di Pietra, il Teatro, le Otto Ali.", "mirror"],
-    ["sottopassi", "Cucine e sottopassi", "Il mondo di sotto: servitù, contrabbando, le Vecchie Prigioni.", "key"],
+    ["trono", "La Reggia", "La corte dell'Alto Trono: la Sala del Trono, la Galleria degli Specchi, i Giardini di Pietra.", "crown"],
+    ["gallerie", "La Città Alta", "Le Otto Ali delle Corti, i salotti, il Teatro, il Mercato dei Fiori, le terrazze sulla valle.", "mirror"],
+    ["sottopassi", "La Città Bassa", "Il fiume, i mercati, le locande, la Porta Mortale. E sotto, i Sottopassi.", "key"],
     ["primavera", "Corte della Primavera", "Colline in fiore e una corte che vuole tornare a contare.", "star"],
     ["estate", "Corte dell'Estate", "Adriata, le isole bianche e il Banco delle Maree.", "star"],
     ["autunno", "Corte dell'Autunno", "Foreste rosse, cacce lunghe, sette figli e un trono.", "star"],
     ["inverno", "Corte dell'Inverno", "Neve, silenzio e la pazienza di chi resiste.", "star"],
     ["alba", "Corte dell'Alba", "Scogliere d'oriente, guaritori e orologiai.", "star"],
     ["giorno", "Corte del Giorno", "Città bianche, biblioteche e verità a mezzogiorno.", "star"],
-    ["crepuscolo", "Corte del Crepuscolo", "Canyon di nebbia viola e porte tra i luoghi.", "star"],
+    ["crepuscolo", "Corte del Crepuscolo", "Canyon di nebbia color brace e porte tra i luoghi.", "star"],
     ["notte", "Corte della Notte", "Montagne di stelle, città di pietra e sogni.", "star"],
     ["mortali", "Le Terre Mortali", "Villaggi, città e strade del sud, dove la magia arriva come un'eco lontana.", "candle"],
     ["nessuno", "Terre di nessuno", "Rovine, isole, santuari: luoghi che non appartengono a nessuna Corte.", "key"],
@@ -364,7 +370,7 @@
   var CATS = [
     { k: "vestibolo", n: "Il Vestibolo", sub: "per chi arriva", ids: ["bacheca", "cerimoniale", "anticamera", "alleanze"] },
     { k: "libro", n: "Il Libro d'Oro", sub: "chi è presentato a corte", ids: ["attesa", "libro", "ritratti", "legami", "seguiti"] },
-    { k: "montagna", n: "Sotto la Montagna", sub: "la corte dell'Alto Trono", ids: ["trono", "gallerie", "sottopassi"] },
+    { k: "citta", n: "Valcorona", sub: "la città tra le montagne", ids: ["trono", "gallerie", "sottopassi"] },
     { k: "corti", n: "Le Otto Corti", sub: "quattro stagioni, quattro ore", ids: ["primavera", "estate", "autunno", "inverno", "alba", "giorno", "crepuscolo", "notte"] },
     { k: "oltre", n: "Oltre Prythian", sub: "dove il Patto arriva a fatica", ids: ["mortali", "nessuno", "hybern"] },
     { k: "fuori", n: "Fuori dalla corte", sub: "dietro le quinte", ids: ["tempi", "salotto", "archivio"] }
@@ -400,11 +406,22 @@
     bell: '<path d="M6 16.5V11c0-3.6 2.4-6 6-6s6 2.4 6 6v5.5l1.8 1.8H4.2Z"/><path d="M10 20.5c.8 1 3.2 1 4 0"/>',
     mirror: '<path d="M6 21V9a6 6 0 0 1 12 0v12Z"/><path d="M9.5 9.5 13 6M9.5 13l5-5"/>',
     sword: '<path d="M5 19 18.5 5.5M15 4h5v5M3.5 16.5l4 4M3 21l2-2"/>',
+    pin: '<path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.3"/>',
+    calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',
+    moon2: '<path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5Z"/>',
+    cloud: '<path d="M7 18.5h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 7 18.5Z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+    snow: '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
+    bolt: '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8Z"/>',
+    rain: '<path d="M7 15.5h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.3 3.3 0 0 0 7 15.5ZM9 18l-1 3M13 18l-1 3M17 18l-1 3"/>',
+    fog: '<path d="M4 9h16M2.5 13h19M5 17h14"/>',
+    wind: '<path d="M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3M3 12h8"/>',
     star: star8(12, 12, 9.5, 3.8),
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
     moon: '<path d="M20 14.6A8.2 8.2 0 1 1 9.4 4a6.6 6.6 0 0 0 10.6 10.6Z"/>',
     search: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 6 6"/>',
     up: '<path d="m6 15 6-6 6 6"/>',
+    right: '<path d="M5 12h14M13 6l6 6-6 6"/>',
     down: '<path d="m6 9 6 6 6-6"/>',
     x: '<path d="M6 6l12 12M18 6 6 18"/>',
     arrow: '<path d="M4.5 12h15M13.5 6l6 6-6 6"/>',
@@ -418,12 +435,12 @@
     feather: '<path d="M20 4c-6 0-11 5-12 12l-3 4M8 16c4 0 8-2 10-6"/>'
   };
   function icon(k, cls) { return '<svg class="um-i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true">' + (IC[k] || "") + "</svg>"; }
-  /* l'emblema: la stella delle otto Corti sopra la Montagna */
+  /* l'emblema: la stella delle otto Corti sopra Valcorona, la città tra due montagne */
   function emblem(cls) {
     return '<svg class="um-emb' + (cls ? " " + cls : "") + '" viewBox="0 0 100 100" aria-hidden="true">' +
-      '<g class="um-emb-s">' + star8(50, 30, 17, 5.5) + "</g>" +
-      '<path class="um-emb-l" d="M10 86 50 44 90 86M27 86 50 62 73 86M6 90h88M50 4v6M50 50v4"/>' +
-      '<circle class="um-emb-d" cx="50" cy="30" r="2.2"/></svg>';
+      '<g class="um-emb-s">' + star8(50, 22, 14, 4.6) + "</g>" +
+      '<path class="um-emb-l" d="M4 90 28 50 44 74M96 90 72 50 56 74M40 90V78h5v-5h4v-6h2v6h4v5h5v12M4 90h92"/>' +
+      '<circle class="um-emb-d" cx="50" cy="22" r="1.9"/></svg>';
   }
   /* il lampadario: bracci, candele e gocce di cristallo */
   function chandelier() {
@@ -455,7 +472,7 @@
   }
 
   /* ======================================================================
-     LA CORNICE: barra, Carnet, tema, ora della Montagna
+     LA CORNICE: barra, Carnet, ricerca, tema, ora di Valcorona
      ====================================================================== */
   function me() {
     var a = $('.menuwrap a[class^="user"]');
@@ -483,32 +500,57 @@
   }
 
   function frame() {
-    var u = me();
+    var u = me(), now = new Date(), host = stagioneDi(now);
     var nav = el("div", "um-nav",
       '<button type="button" class="um-nav-i um-nav-carnet" data-um-open="carnet" title="Il Carnet: tutte le sale">' + icon("fan") + "<span>Carnet</span></button>" +
-      '<a class="um-nav-i" href="/" title="La prima pagina">' + icon("home") + "<span>La Montagna</span></a>" +
       '<a class="um-nav-i" href="' + fHref("cerimoniale") + '" data-um-book="" title="Il manuale">' + icon("book") + "<span>Cerimoniale</span></a>" +
       '<a class="um-nav-i" href="' + fHref("libro") + '" title="Le schede approvate">' + icon("crown") + "<span>Libro d'Oro</span></a>");
-    var logo = el("a", "um-logo", emblem() + "<span><b>Prythian</b><small>la corte sotto la Montagna</small></span>");
+    var logo = el("a", "um-logo", emblem() + "<span><b>Prythian</b><small>Valcorona, la città tra le montagne</small></span>");
     logo.href = "/";
+    logo.title = "La prima pagina";
+    var when = el("span", "um-when", "anno " + annoDi(now) + '<i style="color:' + host.col + '">✦</i>' + esc(host.b));
+    var find = el("button", "um-find", icon("search") + "<span>Cerca…</span><kbd>Ctrl K</kbd>");
+    find.type = "button";
+    find.setAttribute("data-um-find", "");
+    find.title = "Cerca una sala, un personaggio, un capitolo";
     var mw = $(".menuwrap:not(.Ghost)");
     if (mw) {
       mw.classList.add("um-mw");
-      mw.insertBefore(nav, mw.firstChild);
-      mw.appendChild(logo);
+      mw.insertBefore(logo, mw.firstChild);
+      mw.insertBefore(when, logo.nextSibling);
+      mw.insertBefore(nav, when.nextSibling);
+      mw.appendChild(find);
       var th = el("button", "um-theme um-theme-mini", "");
       th.type = "button";
       mw.appendChild(th);
     }
     $$(".menuwrap.um-mw > ul.left > li > a").forEach(function (a) {
-      if ($(".nick", a)) return;
-      var t = a.textContent.trim(), k = /messenger|messaggi/i.test(t) ? "mail" : /discussion/i.test(t) ? "chat" : /notific/i.test(t) ? "bell" : /amministr|pannello/i.test(t) ? "key" : "";
+      if ($(".nick", a) || /^user\d/.test(a.className)) { a.parentNode.classList.add("um-li-me"); return; }
+      var t = a.textContent.trim(), k = /messenger|messaggi/i.test(t) ? "mail" : /discussion/i.test(t) ? "chat" : /notific/i.test(t) ? "bell" : /amministr|pannello/i.test(t) ? "key" : /moderaz/i.test(t) ? "seal" : "";
       if (!k) return;
-      a.title = t;
+      a.title = t.replace(/\d+/g, "").trim();
       a.classList.add("um-ffi");
       Array.prototype.slice.call(a.childNodes).forEach(function (n) { if (n.nodeType === 3 && n.nodeValue.trim()) { var sp = el("span", "um-fft", esc(n.nodeValue.trim())); n.replaceWith(sp); } });
       a.insertAdjacentHTML("afterbegin", icon(k));
     });
+    /* chi gioca: il ritratto del primo personaggio nel Libro d'Oro, altrimenti l'avatar */
+    var meA = $(".menuwrap.um-mw li.um-li-me > a");
+    if (meA && u) {
+      var av = $(".avatar img", meA), pic = el("span", "um-me-pic", av ? '<img src="' + esc(av.getAttribute("src")) + '" alt="">' : "");
+      var tx = el("span", "um-me-t", "<small>Ospite</small><b>" + esc(u.nick) + "</b>");
+      meA.insertBefore(tx, meA.firstChild);
+      meA.insertBefore(pic, meA.firstChild);
+      registry().then(function (reg) {
+        var mine = reg.byUser[u.id] || reg.byNick[norm(u.nick)] || [];
+        if (!mine.length) return null;
+        return sheet(mine[0].tid);
+      }).then(function (c) {
+        if (!c) return;
+        $("small", tx).textContent = "Gioca come";
+        $("b", tx).textContent = c.nome;
+        if (c.ritratto) pic.innerHTML = '<img src="' + esc(c.ritratto) + '" alt="">';
+      }).catch(function () {});
+    }
     var up = el("a", "", icon("up"));
     up.id = "um-up"; up.href = "#"; up.title = "Torna su";
     up.onclick = function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); };
@@ -529,27 +571,55 @@
     c.innerHTML = '<div class="um-cn-card"><button type="button" class="um-x" data-um-close title="Chiudi">' + icon("x") + "</button>" +
       '<header class="um-cn-h">' + emblem() + '<p class="um-k">ogni ballo ha il suo ordine</p><h2>Il Carnet</h2></header>' +
       '<form class="um-cn-s" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">' + icon("search") +
-      '<input type="search" name="q" placeholder="Cerca un nome, una sala, un segreto…" aria-label="Cerca nel forum"><input type="hidden" name="as_sitesearch" value="' + esc(location.hostname) + '"></form>' +
+      '<input type="search" name="q" placeholder="Cerca una sala, un personaggio, un capitolo…" aria-label="Cerca nel forum" autocomplete="off"><input type="hidden" name="as_sitesearch" value="' + esc(location.hostname) + '"><kbd>Invio: cerca nei messaggi</kbd></form>' +
+      '<div class="um-cn-r" hidden></div>' +
       '<div class="um-cn-l">' + groups + "</div>" +
-      '<footer class="um-cn-f"><a href="/">' + icon("home") + "La Montagna</a>" +
+      '<footer class="um-cn-f"><a href="/">' + icon("home") + "La prima pagina</a>" +
       '<a href="' + fHref("cerimoniale") + '" data-um-book="">' + icon("book") + "Il Cerimoniale</a>" +
       '<a href="/?act=Members">' + icon("users") + "Gli iscritti</a>" +
       '<a href="/?act=Online">' + icon("eye") + "Chi c'è</a>" +
       (u ? '<a href="/?act=Msg&amp;CODE=01">' + icon("feather") + "Messaggi</a>" : '<a href="/?act=Login">' + icon("key") + "Entra</a>") +
       '<button type="button" class="um-theme"></button></footer></div>';
     d.body.appendChild(c);
+    /* la ricerca nel Carnet: sale, personaggi e capitoli, mentre scrivi */
+    var qIn = $(".um-cn-s input[name=q]", c), res = $(".um-cn-r", c), lst = $(".um-cn-l", c), REG = null;
+    function find(q) {
+      q = norm(q);
+      if (!q) { res.hidden = true; lst.hidden = false; return; }
+      if (!REG) { REG = []; registry().then(function (r) { REG = r.list || []; find(qIn.value); }).catch(function () {}); }
+      var hits = [];
+      Object.keys(SEC).forEach(function (k) { var s = SEC[k]; if (s.id && (norm(s.n).indexOf(q) >= 0 || norm(s.s).indexOf(q) >= 0)) hits.push(['<a href="' + fHref(k) + '"' + (s.col ? ' style="--c:' + s.col + '"' : "") + ">" + (s.corte ? '<i class="um-dot"></i>' : icon(s.ic)) + "<span>" + esc(s.n) + "<small>" + esc(s.s) + "</small></span></a>", "Sale"]); });
+      (REG || []).forEach(function (x) { if (norm(x.title).indexOf(q) >= 0 || norm(x.desc).indexOf(q) >= 0) hits.push(['<a href="/?t=' + x.tid + '">' + icon("crown") + "<span>" + esc(x.title) + "<small>" + esc(x.desc || "dal Libro d'Oro") + "</small></span></a>", "Personaggi"]); });
+      LIBRO.forEach(function (ch) { if (norm(ch.t + " " + ch.sub).indexOf(q) >= 0) hits.push(['<a href="' + fHref("cerimoniale") + "#c-" + ch.id + '" data-um-book="' + ch.id + '">' + icon("book") + "<span>" + esc(ch.num + ". " + ch.t) + "<small>" + esc(ch.sub) + "</small></span></a>", "Nel Cerimoniale"]); });
+      var by = {};
+      hits.forEach(function (h) { (by[h[1]] = by[h[1]] || []).push(h[0]); });
+      res.innerHTML = Object.keys(by).map(function (g) { return '<section><h3 class="um-k">' + g + "</h3>" + by[g].slice(0, 8).join("") + "</section>"; }).join("") +
+        '<p class="um-cn-g2">' + (hits.length ? "" : "Nessuna sala, nessun nome. ") + "Premi <b>Invio</b> per cercare «" + esc(qIn.value) + "» in tutti i messaggi.</p>";
+      res.hidden = false; lst.hidden = true;
+    }
+    qIn.addEventListener("input", function () { find(qIn.value); });
+    function openCarnet(focus) {
+      H.classList.add("um-carnet-on");
+      if (focus) setTimeout(function () { qIn.focus({ preventScroll: true }); qIn.select(); }, 200);
+    }
 
     function close() { H.classList.remove("um-carnet-on"); }
     d.addEventListener("click", function (e) {
       var o = e.target.closest("[data-um-open]");
-      if (o) { e.preventDefault(); H.classList.toggle("um-carnet-on"); if (H.classList.contains("um-carnet-on")) setTimeout(function () { var i = $(".um-cn-s input", c); if (i && innerWidth > 800) i.focus({ preventScroll: true }); }, 250); return; }
+      if (o) { e.preventDefault(); if (H.classList.contains("um-carnet-on")) close(); else openCarnet(innerWidth > 800); return; }
+      if (e.target.closest("[data-um-find]")) { e.preventDefault(); openCarnet(true); return; }
       if (e.target.closest("[data-um-close]") || e.target === c) { close(); return; }
       var bk = e.target.closest("[data-um-book]");
       if (bk && param("f") !== S.cerimoniale) { e.preventDefault(); close(); openBook(bk.getAttribute("data-um-book")); return; }
       var th = e.target.closest(".um-theme");
       if (th) { theme(H.classList.contains("um-candele") ? "ossidiana" : "candele"); }
     });
-    d.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); closeBook(); } });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { close(); closeBook(); return; }
+      var typing = /input|textarea|select/i.test((e.target && e.target.tagName) || "") || (e.target && e.target.isContentEditable);
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "k" || e.key === "K")) { e.preventDefault(); if (H.classList.contains("um-carnet-on")) close(); else openCarnet(true); }
+      else if (e.key === "/" && !typing && !H.classList.contains("um-carnet-on")) { e.preventDefault(); openCarnet(true); }
+    });
     theme();
     setOra();
     setInterval(setOra, 60000);
@@ -557,8 +627,8 @@
   }
 
   /* ======================================================================
-     LA PRIMA PAGINA: la Galleria degli Specchi, l'almanacco, la gazzetta,
-     la Precedenza, le sale, gli ospiti
+     LA PRIMA PAGINA: la galleria degli specchi delle Corti con Valcorona al centro,
+     l'almanacco, la gazzetta, la Precedenza, le sale, gli ospiti
      ====================================================================== */
   function boardData() {
     var F = {};
@@ -651,6 +721,26 @@
   }
   function giorni(n) { return n <= 0 ? "stasera" : n === 1 ? "domani" : "fra " + n + " giorni"; }
 
+  /* il cielo sopra Valcorona: cambia ogni sei ore, uguale per tutti */
+  var CIELO = {
+    inverno: [["snow", "Neve leggera", -3, 1], ["sun", "Cielo terso e gelo", -8, -2], ["fog", "Nebbia nella valle", -2, 2], ["wind", "Vento dai passi", -5, 0], ["snow", "Neve fitta", -6, -1]],
+    primavera: [["rain", "Pioggia sottile", 8, 13], ["sun", "Sole tra le nuvole", 12, 18], ["cloud", "Nuvole basse", 9, 14], ["wind", "Vento di fiori", 11, 16], ["fog", "Foschia al mattino", 7, 12]],
+    estate: [["sun", "Sole pieno", 24, 31], ["bolt", "Temporale sui monti", 19, 25], ["sun", "Afa nella valle", 26, 33], ["cloud", "Cielo velato", 21, 27], ["wind", "Brezza dal fiume", 20, 26]],
+    autunno: [["rain", "Pioggia", 7, 12], ["fog", "Nebbia sul fiume", 5, 10], ["wind", "Vento di foglie", 8, 14], ["cloud", "Grigio e quieto", 6, 11], ["sun", "Sole basso e oro", 10, 16]]
+  };
+  function cielo(now, host) {
+    var r = seeded("cielo" + now.toDateString() + Math.floor(now.getHours() / 6)), list = CIELO[host.k] || CIELO.inverno;
+    var w = list[Math.floor(r() * list.length)], t = Math.round(w[2] + r() * (w[3] - w[2]));
+    return { ic: w[0], n: w[1], t: t };
+  }
+  function luna(now) {
+    var syn = 29.530588853, ph = ((now - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 % syn + syn) % syn / syn;
+    var names = ["Luna nuova", "Falce crescente", "Primo quarto", "Gibbosa crescente", "Luna piena", "Gibbosa calante", "Ultimo quarto", "Falce calante"];
+    return { n: names[Math.round(ph * 8) % 8], p: Math.round((1 - Math.cos(2 * Math.PI * ph)) / 2 * 100) };
+  }
+  function hhmm(d) { return d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
+  var GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+
   function homePage() {
     if (!/(^|\s)board(\s|$)/.test(d.body.id + " " + d.body.className) && !$("ul.board")) return;
     if (location.search && !/^\?(?:$|act=idx)/.test(location.search)) return;
@@ -673,24 +763,24 @@
         '<span class="um-mir-f"><i class="um-mir-img"></i><i class="um-mir-sh"></i></span></a>';
     }
     var seasons = CORTI.filter(function (c) { return c.tipo === "stagione"; }), suns = CORTI.filter(function (c) { return c.tipo === "sole"; });
-    var hero = '<section class="um-hero"><div class="um-hero-bg" style="--img:url(\'' + MONTAGNA.img + '\')"></div><div class="um-dust" aria-hidden="true"></div>' + chandelier() +
-      '<div class="um-hero-t"><p class="um-k">La corte sotto la Montagna <i>✦</i> anno ' + anno + "</p>" +
+    var hero = '<section class="um-hero"><div class="um-hero-bg" style="--img:url(\'' + CITTA.img + '\')"></div><div class="um-dust" aria-hidden="true"></div>' + chandelier() +
+      '<div class="um-hero-t"><p class="um-k">Valcorona, la città tra le montagne <i>✦</i> anno ' + anno + "</p>" +
       '<h1><span class="um-sc">la corte di</span><b>Prythian</b></h1>' +
-      '<p class="um-hero-q">Era la reggia dei tiranni. Ora è la sala da ballo più bella del mondo.</p>' +
+      '<p class="um-hero-q">Otto Corti, un Trono, e una città che non dorme mai.</p>' +
       '<p class="um-hero-st"><span style="--c:' + host.col + '">Stagione ' + (host.k === "inverno" ? "d'" : host.k === "autunno" ? "d'" : host.k === "estate" ? "d'" : "di ") + esc(host.b) + "</span><i>✦</i><span>" + esc(ora.n) + "</span><i>✦</i><span>" + esc(festa.n) + " " + giorni(dd) + "</span></p></div>" +
       '<nav class="um-gal" aria-label="Le otto Corti">' + seasons.map(mirror).join("") +
-      '<a class="um-mir um-mir-c" href="' + fHref("trono") + '" style="--c:' + MONTAGNA.col + ";--img:url('" + MONTAGNA.img + "')\"><span class=\"um-mir-n\"><small>l'Alto Trono</small>La Montagna</span>" +
+      '<a class="um-mir um-mir-c" href="#um-citta" style="--c:' + CITTA.col + ";--img:url('" + CITY.alta + "')\"><span class=\"um-mir-n\"><small>la città tra le montagne</small>Valcorona</span>" +
       '<span class="um-mir-f"><i class="um-mir-img"></i><i class="um-mir-sh"></i></span></a>' +
       suns.map(mirror).join("") + "</nav>" +
       '<a class="um-enter" href="#um-alm">Entra' + icon("down") + "</a></section>";
 
     /* --- l'almanacco --- */
-    var nextBell = ORE[(ORE.indexOf(ora) + 1) % ORE.length];
+    var nextBell = ORE[(ORE.indexOf(ora) + 1) % ORE.length], sky = cielo(now, host), moon = luna(now);
     var endSeason = { inverno: "fine febbraio", primavera: "fine maggio", estate: "fine agosto", autunno: "fine novembre" }[host.k];
     var alm = '<section class="um-alm" id="um-alm">' +
-      '<div class="um-alm-c"><small class="um-k">Oggi a corte</small><b>' + now.getDate() + " " + MESI[now.getMonth()] + "</b><span>anno " + anno + " della Montagna</span></div>" +
+      '<div class="um-alm-c um-alm-now"><small class="um-k">Oggi a Valcorona</small><b><span data-um-now>' + hhmm(now) + "</span> · " + now.getDate() + " " + MESI[now.getMonth()] + "</b><span>" + icon(sky.ic) + esc(sky.n) + ", " + sky.t + "° · " + moon.n.toLowerCase() + "</span></div>" +
       '<a class="um-alm-c" href="' + fHref(host.k) + '" style="--c:' + host.col + '"><small class="um-k">La Stagione</small><b>' + esc(host.n) + "</b><span>ospita la corte fino a " + endSeason + "</span></a>" +
-      '<a class="um-alm-c" href="' + fHref(ora.k) + '" style="--c:' + CK[ora.k].col + '"><small class="um-k">Le campane</small><b>' + esc(ora.n.replace(/^l'ora /, "L'ora ")) + "</b><span>i lampadari sono " + ora.luce + " · " + esc(nextBell.n.replace("l'ora ", "")) + " alle " + (nextBell.da % 24) + "</span></a>" +
+      '<a class="um-alm-c" href="' + fHref(ora.k) + '" style="--c:' + CK[ora.k].col + '"><small class="um-k">Le campane</small><b>' + esc(ora.n.replace(/^l'ora /, "L'ora ")) + "</b><span>le lanterne sono " + ora.luce + " · " + esc(nextBell.n.replace("l'ora ", "")) + " alle " + (nextBell.da % 24) + "</span></a>" +
       '<' + (festa.href ? 'a href="' + esc(festa.href) + '"' : "div") + ' class="um-alm-c"' + (festa.c ? ' style="--c:' + festa.c.col + '"' : "") + '><small class="um-k">Il prossimo ballo</small><b>' + esc(festa.n) + "</b><span>" + giorni(dd) + (festa.c ? ", ospita " + esc(festa.c.n.replace("Corte ", "la Corte ").replace("la Corte della", "la Corte della")) : "") + "</span></" + (festa.href ? "a" : "div") + ">" +
       "</section>";
 
@@ -710,7 +800,7 @@
       '<div class="um-gaz-c"><h3>' + icon("feather") + "Ultimi sussurri</h3>" +
       (latest.length ? '<ol class="um-lat">' + latest.map(function (o) {
         var s = secOf(o.id);
-        return '<li style="--c:' + (s && s.col ? s.col : "var(--or)") + '"><a class="um-lat-t" href="' + esc(o.last.href) + '">' + esc(o.last.t) + '</a><span><a href="' + o.href + '">' + esc(s ? s.n : o.n) + "</a> · " + esc(o.last.who) + " · " + esc(short(o.last.when)) + "</span></li>";
+        return '<li style="--c:' + (s && s.col ? s.col : "var(--or)") + ";--img:url('" + esc(s ? s.img : CITTA.img) + "')\"><i class=\"um-lat-i\"></i><a class=\"um-lat-t\" href=\"" + esc(o.last.href) + '">' + esc(o.last.t) + '</a><span><a href="' + o.href + '">' + esc(s ? s.n : o.n) + "</a> · " + esc(o.last.who) + " · " + esc(short(o.last.when)) + "</span></li>";
       }).join("") + "</ol>" : '<p class="um-empty">La sala è ancora silenziosa.</p>') + "</div></section>";
 
     /* --- la Precedenza --- */
@@ -748,20 +838,20 @@
         (vis[0].length ? '<div>' + rule(CATS[0].n, CATS[0].sub, "I") + vis[0].map(row).join("") + "</div>" : "") +
         (vis[1].length ? '<div>' + rule(CATS[1].n, CATS[1].sub, "II") + vis[1].map(row).join("") + "</div>" : "") + "</section>";
     }
-    if (vis[2].length) blocks += '<section class="um-cat um-cat-mount">' + rule(CATS[2].n, CATS[2].sub, "III") + '<div class="um-pics">' + vis[2].map(function (k, i) { return pic(k, i === 0); }).join("") + "</div></section>";
+    if (vis[2].length) blocks += '<section class="um-cat um-cat-mount" id="um-citta">' + rule(CATS[2].n, CATS[2].sub, "III") + '<div class="um-pics">' + vis[2].map(function (k, i) { return pic(k, i === 0); }).join("") + "</div></section>";
     if (vis[3].length) blocks += '<section class="um-cat um-cat-corti">' + rule(CATS[3].n, CATS[3].sub, "IV") + '<div class="um-pors">' + vis[3].map(portrait).join("") + "</div></section>";
     if (vis[4].length) blocks += '<section class="um-cat um-cat-oltre">' + rule(CATS[4].n, CATS[4].sub, "V") + '<div class="um-pics um-pics-3">' + vis[4].map(function (k) { return pic(k); }).join("") + "</div></section>";
     if (vis[5].length) blocks += '<section class="um-cat um-cat-fuori">' + rule(CATS[5].n, CATS[5].sub, "VI") + '<div class="um-rows3">' + vis[5].map(row).join("") + "</div></section>";
-    if (!vis[2].length && !vis[3].length) blocks += '<section class="um-closed">' + emblem() + "<h3>Le sale sono chiuse</h3><p>La corte si sta preparando. Le porte della Montagna si apriranno presto: torna a trovarci.</p></section>";
+    if (!vis[2].length && !vis[3].length) blocks += '<section class="um-closed">' + emblem() + "<h3>Le sale sono chiuse</h3><p>La città si sta preparando. Le porte di Valcorona si apriranno presto: torna a trovarci.</p></section>";
 
     /* --- gli ospiti --- */
     var nums = ST.nums.map(function (x) { return '<div class="um-num"><b>' + esc(x[1]) + "</b><span>" + esc(x[0]) + "</span></div>"; }).join("");
-    var osp = '<section class="um-osp">' + rule("Gli ospiti", "chi è sotto la Montagna stanotte") + '<div class="um-osp-g">' +
+    var osp = '<section class="um-osp">' + rule("Gli ospiti", "chi è a Valcorona stanotte") + '<div class="um-osp-g">' +
       '<div class="um-osp-c um-osp-n">' + (nums || '<p class="um-empty">I registri sono chiusi.</p>') + "</div>" +
       '<div class="um-osp-c um-osp-o"><h3>' + icon("candle") + "Al ballo, adesso</h3>" +
-      (ST.online.length ? '<p class="um-guests">' + ST.online.map(function (u) { return '<a href="' + esc(u.href) + '">' + esc(u.n) + "</a>"; }).join("<i>✦</i>") + "</p>" : '<p class="um-empty">Nessun nome sul carnet.</p>') +
+      (ST.online.length ? '<p class="um-guests">' + ST.online.map(function (u) { return '<a href="' + esc(u.href) + '"><i class="um-live"></i>' + esc(u.n) + "</a>"; }).join("") + "</p>" : '<p class="um-empty">Nessun nome sul carnet.</p>') +
       (ST.legend.length ? '<p class="um-legend">' + ST.legend.map(function (l) { return "<b>" + esc(l[0]) + "</b> " + esc(l[1]); }).join(" · ") + "</p>" : "") + "</div>" +
-      '<div class="um-osp-c"><h3>' + icon("seal") + "Ultimo presentato a corte</h3>" + (ST.last ? '<a class="um-osp-last" href="' + esc(ST.last.href) + '">' + esc(ST.last.n) + "</a>" : "<p class=\"um-empty\">Nessuno, per ora.</p>") +
+      '<div class="um-osp-c"><h3>' + icon("seal") + "Ultimi presentati a corte</h3><div class=\"um-arr-l\"><p class=\"um-empty\">Apro il Libro d'Oro…</p></div>" +
       '<a class="um-btn" href="/?act=Online">' + icon("eye") + "Tutti gli ospiti</a></div></div></section>";
 
     home.innerHTML = hero + '<div class="um-col">' + alm + gaz + precH + blocks + osp + "</div>";
@@ -770,6 +860,23 @@
     var tag = $(".container > div.tag");
     if (tag) { var slot = el("section", "um-tagslot", rule("Il Salotto delle voci", "la chiacchiera di sala")); slot.appendChild(tag); $(".um-col", home).insertBefore(slot, $(".um-osp", home)); }
     $(".um-enter", home).addEventListener("click", function (e) { e.preventDefault(); $("#um-alm").scrollIntoView({ behavior: "smooth" }); });
+    var cm = $(".um-mir-c", home);
+    if (cm) cm.addEventListener("click", function (e) { var t = $("#um-citta"); if (t) { e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 80, behavior: "smooth" }); } });
+    var clk = $("[data-um-now]", home);
+    if (clk) setInterval(function () { clk.textContent = hhmm(new Date()); }, 20000);
+    /* gli ultimi presentati a corte, con il ritratto (dal Libro d'Oro) */
+    registry().then(function (reg) {
+      var last = reg.list.slice().sort(function (a, b) { return +b.tid - +a.tid; }).slice(0, 3), box = $(".um-arr-l", home);
+      if (!box) return;
+      if (!last.length) { box.innerHTML = '<p class="um-empty">Nessuno, per ora.</p>'; return; }
+      return Promise.all(last.map(function (x) { return sheet(x.tid); })).then(function (cs) {
+        box.innerHTML = cs.map(function (c, i) {
+          var x = last[i], v = c ? VK[c.vk] : null;
+          return '<a class="um-arr-p" href="/?t=' + x.tid + '"' + (c ? ' style="--c:' + charCol(c) + '"' : "") + '><span class="um-arr-pic">' + (c && c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "") + "</span>" +
+            "<span><b>" + esc(c ? c.nome : x.title) + "</b><small>" + esc(c ? corteName(c) + (v ? " · " + v.n : "") : x.desc) + "</small></span></a>";
+        }).join("");
+      });
+    }).catch(function () { var b = $(".um-arr-l", home); if (b) b.innerHTML = '<p class="um-empty">Nessuno, per ora.</p>'; });
   }
 
   /* ======================================================================
@@ -777,14 +884,14 @@
      ====================================================================== */
   function proscenio(id, title, desc, small) {
     var s = secOf(id), c = s ? s.corte : null, cat = s ? CATOF[s.k] : null;
-    var img = s ? s.img : MONTAGNA.img, col = s && s.col ? s.col : "";
+    var img = s ? s.img : CITTA.img, col = s && s.col ? s.col : "";
     var crumbs = ["Prythian"];
     if (cat) crumbs.push(cat.n);
     var info = "";
     if (c) {
       info = '<p class="um-pros-m">« ' + esc(c.motto) + " »</p>" +
         '<dl class="um-pros-d"><div><dt>Chi regna</dt><dd>' + esc(c.sig) + "</dd></div><div><dt>Forza</dt><dd>" + esc(c.forza) + " · " + esc(c.ft) + "</dd></div>" +
-        "<div><dt>La terra</dt><dd>" + esc(c.terra) + "</dd></div><div><dt>Sotto la Montagna</dt><dd>" + esc(c.ala) + "</dd></div>" +
+        "<div><dt>La terra</dt><dd>" + esc(c.terra) + "</dd></div><div><dt>A Valcorona</dt><dd>" + esc(c.ala) + "</dd></div>" +
         "<div><dt>Che cosa vuole</dt><dd>" + esc(c.vuole) + "</dd></div><div><dt>La magia</dt><dd>" + esc(c.magia) + "</dd></div></dl>";
     }
     return '<section class="um-pros' + (small ? " um-pros-s" : "") + (c ? " um-pros-corte" : "") + '"' + (col ? ' style="--c:' + col + '"' : "") + ">" +
@@ -876,9 +983,9 @@
     return null;
   }
   function findVoc(t) {
-    var n = norm(t).replace(/\s/g, "");
+    var n = norm(t).replace(/[\s-]/g, "");
     if (!n) return null;
-    if (/highmade|plasmat|dono degli otto/.test(n)) return VK.highmade;
+    if (/highmade|plasmat|donodegliotto/.test(n)) return VK.highmade;
     if (/cauldron|calderone/.test(n)) return VK.cauldronmade;
     for (var i = 0; i < VOC.length; i++) { var k = VOC[i].k; if (n.indexOf(k) >= 0 || n.indexOf(norm(VOC[i].cob)) >= 0) return VOC[i]; }
     return null;
@@ -936,7 +1043,7 @@
   var regP = null;
   function registry(force) {
     if (!S.libro) return Promise.resolve({ byUser: {}, byNick: {}, list: [] });
-    if (!force) { var r = store.get("reg", 6e5); if (r) return Promise.resolve(r); }
+    if (!force) { var r = store.get("reg2", 6e5); if (r) return Promise.resolve(r); }
     if (regP && !force) return regP;
     regP = getDoc("/?f=" + S.libro).then(function (doc) {
       var reg = { byUser: {}, byNick: {}, list: [] };
@@ -952,19 +1059,19 @@
       var steps = [];
       $$('a[href*="st="]', doc).forEach(function (a) { var s = +param("st", a.getAttribute("href")); if (s && steps.indexOf(s) < 0) steps.push(s); });
       return Promise.all(steps.slice(0, 8).map(function (s) { return getDoc("/?f=" + S.libro + "&st=" + s).catch(function () { return null; }); }))
-        .then(function (docs) { docs.forEach(function (x) { if (x) add(topicRows(x)); }); store.set("reg", reg); return reg; });
+        .then(function (docs) { docs.forEach(function (x) { if (x) add(topicRows(x)); }); store.set("reg2", reg); return reg; });
     }).catch(function () { return { byUser: {}, byNick: {}, list: [] }; });
     return regP;
   }
   var shP = {};
   function sheet(tid, force) {
-    if (!force) { var s = store.get("sh:" + tid, 6e5); if (s) return Promise.resolve(s); }
+    if (!force) { var s = store.get("s2:" + tid, 6e5); if (s) return Promise.resolve(s); }
     if (shP[tid] && !force) return shP[tid];
     shP[tid] = getDoc("/?t=" + tid).then(function (doc) {
       var p = $("li.post", doc), h1 = $(".mback_center h1", doc) || $(".mtitle h1", doc);
       var c = p ? parseSheet(postBody(p), h1 ? h1.textContent.trim() : "") : finish({ nome: "?", act: {}, text: {} });
       c.tid = tid;
-      store.set("sh:" + tid, c);
+      store.set("s2:" + tid, c);
       return c;
     }).catch(function () { return null; });
     return shP[tid];
@@ -1176,7 +1283,7 @@
     }
     if (kind === "scintilla") {
       var ck = findCorte(args);
-      return '<span class="um-chip um-chip-s"' + (ck ? ' style="--c:' + ck.col + '"' : "") + ">" + icon("star") + "Scintilla " + (ck ? (ck.tipo === "sole" ? "del" : "della") + " " + esc(ck.b) : esc(args.trim())) + "</span>";
+      return '<span class="um-chip um-chip-s"' + (ck ? ' style="--c:' + ck.col + '"' : "") + ">" + icon("star") + "Scintilla " + (ck ? esc(ck.n.replace(/^Corte /, "")) : esc(args.trim())) + "</span>";
     }
     if (kind === "richiamo") {
       m = args.match(/([+-]?\d+)/);
@@ -1220,37 +1327,80 @@
       nick: nk ? nk.textContent.trim() : "", userHref: nk ? nk.getAttribute("href") : "",
       avatar: av ? av.getAttribute("src") : "", group: (($(".u_group dd", li) || {}).textContent || "").trim(),
       posts: (($(".u_posts dd", li) || {}).textContent || "").trim(),
-      when: (($(".when", li) || {}).textContent || "").replace(/Inviato il/i, "").trim(), tools: $(".mini_buttons.rt", li) || $(".mini_buttons", li)
+      when: (($(".when", li) || {}).textContent || "").replace(/Inviato il/i, "").trim(), tools: $(".mini_buttons.rt", li) || $(".mini_buttons", li),
+      len: ((postBody(li) || {}).textContent || "").replace(TAG, "").replace(/\s+/g, " ").trim().length
     };
   }
-  function cardShell(post, cls, html) {
-    var w = el("div", "um-pc " + cls, html);
-    var tb = $(".um-pc-tools", w);
-    if (tb && post.tools) tb.appendChild(post.tools);
-    var tbl = $(":scope > table", post.li);
-    post.li.insertBefore(w, tbl);
-    post.li.classList.add("um-post");
-    return w;
+  /* il messaggio come in Avatar ed Excelsior: la testata, il personaggio a sinistra, il racconto a destra */
+  function cardShell(post, cls, aside, label) {
+    var li = post.li, tbl = $(":scope > table", li);
+    var head = el("div", "um-ph", '<span class="um-ph-w">' + (label ? label + " <i>✦</i> " : "Inviato il ") + esc(post.when) + "</span>" +
+      '<span class="um-ph-r"><span class="um-pc-tools"></span></span>');
+    if (post.tools) $(".um-pc-tools", head).appendChild(post.tools);
+    li.insertBefore(head, tbl);
+    if (aside) { var w = el("aside", "um-pa " + cls, aside); li.insertBefore(w, tbl); }
+    li.classList.add("um-post");
+    if (!aside) li.classList.add("um-post-wide");
+    return head;
+  }
+  function staffOf(post) { return /amministr|moderat|staff/i.test(post.group || "") ? '<em>' + esc(/moderat/i.test(post.group) ? "Mod" : "Staff") + "</em>" : ""; }
+  function accLine(post) {
+    return '<a class="um-pa-acc" href="' + esc(post.userHref) + '">' + (post.avatar ? '<img src="' + esc(post.avatar) + '" alt="">' : "") +
+      "<span>Interpretato da <b>" + esc(post.nick) + "</b></span>" + staffOf(post) + "</a>";
   }
   function accountCard(post) {
-    cardShell(post, "um-pc-acc",
-      '<a class="um-pc-av" href="' + esc(post.userHref) + '">' + (post.avatar ? '<img src="' + esc(post.avatar) + '" alt="">' : "<b>" + esc(post.nick.charAt(0)) + "</b>") + "</a>" +
-      '<div class="um-pc-d"><a class="um-pc-nk" href="' + esc(post.userHref) + '">' + esc(post.nick) + '</a><span class="um-tags"><em>' + esc(post.group || "Ospite") + "</em><em>" + esc(post.posts || "0") + " messaggi</em><em>" + esc(post.when) + "</em></span></div>" +
-      '<div class="um-pc-tools"></div>');
+    cardShell(post, "um-pa-acc-only",
+      '<a class="um-pa-pic um-pa-sq" href="' + esc(post.userHref) + '">' + (post.avatar ? '<img src="' + esc(post.avatar) + '" alt="" loading="lazy">' : "<b>" + esc(post.nick.charAt(0)) + "</b>") + "</a>" +
+      '<div class="um-pa-n"><a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a><small>" + esc(post.group || "Ospite") + "</small></div>" +
+      '<p class="um-pa-m">' + esc(post.posts || "0") + " messaggi" + staffOf(post) + "</p>");
   }
   function slimCard(post, what) {
-    cardShell(post, "um-pc-slim", '<span class="um-k">' + esc(what || "Scritto da") + ' <a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a> <i>✦</i> " + esc(post.when) + '</span><div class="um-pc-tools"></div>');
+    cardShell(post, "", "", esc(what || "Scritto da") + ' <a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a>");
   }
-  function gameCard(post) {
-    var c = post.c, p = post.p, v = c ? VK[c.vk] : null;
-    var hurt = p && p.ferite.length ? '<div class="um-pc-hurt">' + p.ferite.slice(-3).map(function (f) { return '<span class="um-f' + f.l + '">' + ["", "lieve", "seria", "grave", "mortale"][f.l] + (f.t ? ": " + esc(f.t) : "") + "</span>"; }).join("") + "</div>" : "";
-    cardShell(post, "um-pc-game",
-      '<a class="um-pc-art" href="' + (c ? "/?t=" + c.tid : esc(post.userHref)) + '">' + (c ? oval(c, "um-oval-m") : '<span class="um-oval um-oval-m um-oval-0"><b>' + esc(post.nick.charAt(0)) + "</b></span>") + "</a>" +
-      '<div class="um-pc-n"><b>' + esc(c ? c.nome : post.nick) + "</b><small>" + esc(c ? (c.titolo || corteName(c)) : "nessuna scheda nel Libro d'Oro") + "</small>" +
-      (c ? '<span class="um-pc-c" style="--c:' + charCol(c) + '"><i class="um-dot"></i>' + esc(corteName(c)) + (v ? " · " + esc(v.n) : "") + "</span>" : "") + "</div>" +
-      (c ? '<div class="um-pc-st"><span class="um-k">Tensione</span>' + tensPips(post.after ? post.after.tens : p.tens) + hurt + "</div>" : "") +
-      '<div class="um-pc-f"><span>interpretato da <a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a></span><span>" + esc(post.when) + '</span><div class="um-pc-tools"></div></div>');
-    if (c) post.li.style.setProperty("--c", charCol(c));
+  function tensBar(n) {
+    var s = "";
+    for (var i = 0; i < 9; i++) s += '<i class="' + (i < n ? "on" : "") + (i >= 6 ? " hot" : "") + '"></i>';
+    return '<span class="um-bar9" title="Tensione ' + n + '/9">' + s + "</span>";
+  }
+  function gameCard(post, idx, place) {
+    var c = post.c, p = post.p, v = c ? VK[c.vk] : null, tens = post.after ? post.after.tens : p ? p.tens : 0, col = c ? charCol(c) : "";
+    var ck = c ? CK[c.ck] : null;
+    var hurt = p && p.ferite.length ? '<p class="um-pa-hurt">' + p.ferite.slice(-2).map(function (f) { return '<span class="um-f' + f.l + '">' + icon("sword") + ["", "lieve", "seria", "grave", "mortale"][f.l] + (f.t ? ": " + esc(f.t) : "") + "</span>"; }).join("") + "</p>" : "";
+    var aside = c ?
+      '<a class="um-pa-pic" href="/?t=' + c.tid + '">' + (c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "<b>" + esc(c.nome.charAt(0)) + "</b>") +
+        '<span class="um-pa-crest" title="' + esc(corteName(c)) + '">' + (ck ? icon("star") : emblem()) + "</span></a>" +
+      '<div class="um-pa-n"><a href="/?t=' + c.tid + '">' + esc(c.nome) + "</a><small>" + esc(corteName(c)) + (v ? " · " + esc(v.n) : "") + "</small></div>" +
+      (c.titolo ? '<p class="um-pa-ti">' + esc(c.titolo) + "</p>" : "") +
+      '<div class="um-pa-at">' + ATTR.map(function (a) { return "<div><b>" + (c.attr[a.k] || 0) + "</b><small>" + a.n + "</small></div>"; }).join("") + "</div>" +
+      '<div class="um-pa-tn"><span>Tensione</span><b>' + tens + "/9</b>" + tensBar(tens) + "</div>" + hurt +
+      (p && (p.scandali.length || num(c.scandali && c.sc ? c.sc.length : 0)) ? '<p class="um-pa-sc">' + icon("mask") + (c.sc.length + p.scandali.length) + " Scandal" + (c.sc.length + p.scandali.length === 1 ? "o" : "i") + "</p>" : "") +
+      accLine(post)
+      :
+      '<a class="um-pa-pic" href="' + esc(post.userHref) + '">' + (post.avatar ? '<img src="' + esc(post.avatar) + '" alt="" loading="lazy">' : "<b>" + esc(post.nick.charAt(0)) + "</b>") + "</a>" +
+      '<div class="um-pa-n"><a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a><small>Nessuna scheda nel Libro d'Oro</small></div>" + accLine(post);
+    cardShell(post, "um-pa-game", aside);
+    if (col) post.li.style.setProperty("--c", col);
+    /* il piede del racconto: il numero e il luogo */
+    var tc = post.td && post.td.closest("table.color");
+    if (tc) {
+      post.td.classList.add("um-narr");
+      tc.parentNode.insertBefore(el("div", "um-pf", '<span class="um-pf-n">N° <b>' + idx + "</b></span><i></i>" + (place ? '<span class="um-pf-l">' + icon("pin") + esc(place) + "</span>" : "")), tc.nextSibling);
+    }
+  }
+  /* le battute tra «caporali» o “virgolette” in grassetto chiaro, come nei romanzi */
+  function voices(td) {
+    if (!td) return;
+    var w = d.createTreeWalker(td, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = w.nextNode())) if (/[«“"]/.test(n.nodeValue)) nodes.push(n);
+    nodes.forEach(function (t) {
+      var par = t.parentNode;
+      if (!par || par.closest(".um-roll,.um-chip,.um-oro,a,code,pre,.quote,.code,.um-say")) return;
+      var html = esc(t.nodeValue).replace(/(«[^»]{1,900}»|“[^”]{1,900}”|&quot;[^&\n]{1,900}?&quot;)/g, '<span class="um-say">$1</span>');
+      if (html.indexOf("um-say") < 0) return;
+      var sp = el("span", "", html);
+      while (sp.firstChild) par.insertBefore(sp.firstChild, t);
+      par.removeChild(t);
+    });
   }
   function charOf(post, reg) {
     var list = reg.byUser[post.uid] || reg.byNick[norm(post.nick)] || [];
@@ -1272,26 +1422,33 @@
     for (var x = 0; x < st; x += step) list.push(x);
     return Promise.all(list.map(function (s) { return getDoc("/?t=" + tid + "&st=" + s).catch(function () { return null; }); }));
   }
-  function statePanel(t, g) {
+  function statePanel(t, g, info) {
     var list = g.order.map(function (k) { return g.pg[k]; }).filter(function (p) { return p.known; });
     var clocks = Object.keys(g.clocks);
-    if (!list.length && !clocks.length) return;
-    var box = el("section", "um-state", '<header><span class="um-k">lo stato della scena</span><small>La Tensione parte da quella della scheda e cambia con i tag dei messaggi.</small></header>' +
-      '<div class="um-state-l">' + list.map(function (p) {
-        return '<a class="um-state-p" href="/?t=' + p.c.tid + '" style="--c:' + charCol(p.c) + '">' + oval(p.c, "um-oval-s") + "<div><b>" + esc(p.name) + "</b>" + tensPips(p.tens) +
+    var facts = [["pin", "Luogo", info.place || "—"], ["calendar", "Iniziata", info.first || "—"], ["feather", "Messaggi", String(info.count || 0)], ["clock", "Ultimo", info.last || "—"]];
+    var box = el("section", "um-sum", '<header class="um-sum-h"><span class="um-badge">Riepilogo</span><h3>La scena</h3><small>La Tensione parte da quella della scheda e cambia con i tag dei messaggi.</small></header>' +
+      '<div class="um-sum-f">' + facts.map(function (f) { return "<div>" + icon(f[0]) + "<span>" + f[1] + "</span><b>" + esc(f[2]) + "</b></div>"; }).join("") + "</div>" +
+      (list.length ? '<div class="um-sum-who">' + list.map(function (p) {
+        var v = VK[p.c.vk];
+        return '<a class="um-sum-p" href="/?t=' + p.c.tid + '" style="--c:' + charCol(p.c) + '"><span class="um-sum-pic">' + (p.c.ritratto ? '<img src="' + esc(p.c.ritratto) + '" alt="" loading="lazy">' : "") + "</span>" +
+          '<span class="um-sum-id"><b>' + esc(p.name) + "</b><small>" + esc(corteName(p.c)) + (v ? " · " + esc(v.n) : "") + "</small>" +
+          "<em>" + (info.per[p.key] || 0) + " " + ((info.per[p.key] || 0) === 1 ? "messaggio" : "messaggi") + "</em></span>" +
+          '<span class="um-sum-st"><span>Tensione ' + p.tens + "/9</span>" + tensBar(p.tens) +
           (p.ferite.length ? '<small class="um-f' + p.ferite[p.ferite.length - 1].l + '">' + p.ferite.length + (p.ferite.length === 1 ? " ferita" : " ferite") + "</small>" : "") +
-          (p.ardore ? "<small>Ardore " + p.ardore + "</small>" : "") + (p.scandali.length ? "<small>+" + p.scandali.length + " Scandalo</small>" : "") + "</div></a>";
-      }).join("") + "</div>" + (clocks.length ? '<div class="um-state-c">' + clocks.map(function (k) { return clockHTML(k, g.clocks[k].v, g.clocks[k].m); }).join("") + "</div>" : ""));
-    var hd = $(".um-th", t);
-    t.insertBefore(box, hd ? hd.nextSibling : t.firstChild);
+          (p.ardore ? "<small>Ardore " + p.ardore + "</small>" : "") + (p.scandali.length ? "<small>+" + p.scandali.length + " Scandalo</small>" : "") + "</span></a>";
+      }).join("") + "</div>" : "") +
+      (clocks.length ? '<div class="um-sum-c"><span class="um-k">Gli orologi</span>' + clocks.map(function (k) { return clockHTML(k, g.clocks[k].v, g.clocks[k].m); }).join("") + "</div>" : ""));
+    var list0 = $("ol.List, ol.list", t), host = list0 ? list0.closest(".skin_tbl") || list0 : null;
+    if (host && host.parentNode) host.parentNode.insertBefore(box, host.nextSibling); else t.appendChild(box);
   }
   function topicHead(t, sec) {
     var h1 = $(".mback_center h1", t) || $(".mtitle h1", t);
     var title = h1 ? h1.textContent.trim() : d.title;
     var ds = $(".mback_center .desc, .mtitle .desc, .mback_center h2", t);
-    var s = secOf(sec);
-    var hd = el("header", "um-th", "");
-    hd.innerHTML = proscenio(sec, title, ds && ds.textContent.trim() ? ds.textContent.trim() : "", true).replace(/^<section/, "<div").replace(/<\/section>$/, "</div>");
+    var s = secOf(sec), cat = s ? CATOF[s.k] : null;
+    var hd = el("header", "um-th", '<div class="um-th-img" style="--img:url(\'' + (s ? s.img : CITTA.img) + '\')"><span class="um-k">' + esc(cat ? cat.n : "Prythian") + "</span></div>" +
+      '<div class="um-th-t"><a class="um-th-s" href="' + (s ? fHref(s.k) : "/") + '">' + (s && s.corte ? '<i class="um-dot"></i>' : icon(s ? s.ic : "home")) + esc(s ? s.n : "Prythian") + "</a>" +
+      "<h1>" + esc(title) + "</h1>" + (ds && ds.textContent.trim() ? "<p>" + esc(ds.textContent.trim()) + "</p>" : "") + "</div>");
     if (s && s.col) hd.style.setProperty("--c", s.col);
     t.insertBefore(hd, t.firstChild);
   }
@@ -1322,7 +1479,7 @@
           var h1 = $(".mback_center h1", t) || $(".mtitle h1", t);
           var c = parseSheet(p.td, h1 ? h1.textContent.trim() : "");
           c.tid = param("t");
-          if (sec === S.libro) store.set("sh:" + c.tid, c);
+          if (sec === S.libro) store.set("s2:" + c.tid, c);
           var raw = el("div", "um-raw");
           raw.hidden = true;
           while (p.td.firstChild) raw.appendChild(p.td.firstChild);
@@ -1340,7 +1497,7 @@
     gameTopic(t, posts, st);
   }
   function gameTopic(t, posts, st) {
-    var g = new Giocata();
+    var g = new Giocata(), SEC0 = secOf(topicSection()), INFO = { place: SEC0 ? SEC0.n : "", per: {}, count: posts.length, first: "", last: "" };
     t.classList.add("um-loading");
     registry().then(function (reg) {
       return (st > 0 ? prevPages(st) : Promise.resolve([])).then(function (docs) {
@@ -1349,7 +1506,12 @@
         var everyone = older.concat(posts);
         return Promise.all(everyone.map(function (p) { return charOf(p, reg).then(function (c) { p.c = c; }); })).then(function () {
           older.forEach(function (p) { runPost(p, g, false); });
-          posts.forEach(function (p) { runPost(p, g, true); gameCard(p); });
+          var place = SEC0 ? SEC0.n : "";
+          posts.forEach(function (p, i) { runPost(p, g, true); voices(p.td); gameCard(p, st + i + 1, place); });
+          everyone.forEach(function (p) { if (p.p) INFO.per[p.p.key] = (INFO.per[p.p.key] || 0) + 1; });
+          INFO.count = everyone.length;
+          INFO.first = everyone.length && st === 0 ? short(everyone[0].when) : older.length ? short(older[0].when) : "";
+          INFO.last = everyone.length ? short(everyone[everyone.length - 1].when) : "";
         });
       });
     }).catch(function (e) {
@@ -1357,7 +1519,7 @@
       posts.forEach(function (p) { if (!p.li.classList.contains("um-post")) accountCard(p); });
     }).then(function () {
       t.classList.remove("um-loading");
-      statePanel(t, g);
+      statePanel(t, g, INFO);
       ventaglio(g);
     });
   }
@@ -1430,14 +1592,14 @@
   /* ======================================================================
      IL CERIMONIALE: il manuale come un libro (testi in content/cerimoniale.md)
      ====================================================================== */
-  var LIBRO = [{"id": "invito", "num": "I", "t": "L'invito", "sub": "Che cos'è Prythian, e come si entra", "html": "<blockquote>Era la sala del trono dei tiranni. Adesso è la sala da ballo più bella del mondo. Le pareti ricordano entrambe le cose.</blockquote><p><b>Prythian</b> è un gioco di ruolo play by forum ambientato in un universo alternativo del mondo fatato di <i>A Court of Thorns and Roses</i>. Non ci sono personaggi canonici e nessun evento dei libri è già accaduto: Prythian è nostra, e la storia la scriviamo noi.</p><p>Il cuore del mondo è la Montagna. Un tempo era la reggia dei Daglan, i tiranni che regnavano su fate e umani. Quando furono cacciati, i vincitori non la abbatterono: la riempirono di musica. Oggi sotto la Montagna vive la corte più splendida di Prythian, quella dell'Alto Re e dell'Alta Regina, e tutte le Corti sono obbligate a tenerci una delegazione. Fate, umani, emissari, servitori, spie e amanti: tutti, prima o poi, scendono le scale d'ossidiana.</p><h3>Che cosa si gioca</h3><ul><li><b>Intrigo di corte.</b> Balli, udienze, duelli d'onore, matrimoni combinati, debiti, ricatti, voci che rovinano un nome in una sera.</li><li><b>Romanticismo.</b> Amori proibiti, legami tra compagni, cuori spezzati tra un valzer e l'altro.</li><li><b>Pericolo.</b> Sotto la seta ci sono le lame: la Montagna ha corridoi che nessuno ricorda, e Hybern guarda dal mare.</li></ul><p>Il tono è quello di una <i>romantasy</i> adulta: passione, tensione e violenza ci sono, ma raccontate con gusto. I contenuti più espliciti si chiudono dietro una porta o dentro uno spoiler.</p><h3>Il sistema in una riga</h3><p>Usiamo <b>Court of Blades</b>, il gioco Forged in the Dark di intrighi e duelli, adattato a Prythian: dodici azioni, dadi a sei facce, Tensione e Scandali, e due vocazioni speciali riscritte per questo mondo, <b>High-Made</b> e <b>Cauldron-Made</b>. Il forum tira i dadi da solo, dentro i messaggi.</p><h3>Come si entra, in quattro passi</h3><ol><li><b>Leggi il Cerimoniale.</b> Questo libro: il mondo, le regole, il sistema.</li><li><b>Prenota un volto</b> nei Ritratti, se usi un prestavolto.</li><li><b>Scrivi la scheda</b> con il modello del capitolo XI e pubblicala in <i>In attesa d'udienza</i>.</li><li><b>Ricevi il sigillo.</b> Quando lo staff approva, la scheda entra nel <i>Libro d'Oro</i> e il tuo personaggio può scendere sotto la Montagna.</li></ol><div class=\"um-note\"><h5>Un account, un personaggio</h5><p>Su ForumFree ogni personaggio ha il suo account. Se ne hai più di uno, scrivilo nella scheda alla voce <i>Giocatore</i>: così lo staff sa che siete la stessa persona.</p></div>"}, {"id": "prythian", "num": "II", "t": "Prythian, anno 487", "sub": "La storia che i bardi raccontano, e quella che tacciono", "html": "<blockquote>Non abbiamo ucciso i Daglan. Li abbiamo solo convinti ad andarsene. È diverso.</blockquote><h3>I Daglan</h3><p>Per tremila anni Prythian ebbe dei padroni. I Daglan venivano da un altro cielo: alti, bellissimi, freddi come la luce delle stelle. Non regnavano con le armi ma con la fame: si nutrivano del potere dei loro sudditi, fate e umani, come si beve da una fonte. Chi aveva molta magia viveva in catene dorate; chi ne aveva poca serviva.</p><p>Il loro trono era scavato nel cuore di una montagna al centro del mondo. Lì sotto si decidevano le sorti di ogni Corte.</p><h3>La Sollevazione</h3><p>Quattrocentottantasette anni fa le Corti e gli umani si sollevarono insieme. Fu una guerra lunga e sporca, e nessuno la vinse davvero. I Daglan non si possono uccidere come si uccide una fata: si possono solo respingere. Alla fine si ritirarono oltre il mare, sull'isola di <b>Hybern</b>, portando con sé il <b>Calderone</b>, il vaso da cui, dicono, nacque il mondo.</p><p>Fu firmata una tregua che regge ancora: i Daglan restano a Hybern, Prythian non attraversa il mare.</p><h3>Il Patto della Montagna</h3><p>Rimaste sole, le Corti stavano per sbranarsi a vicenda. Le salvò il <b>Patto della Montagna</b>. Gli Alti Signori elessero un Alto Re e un'Alta Regina, li misero sul trono dei Daglan e giurarono tre cose:</p><ul><li><b>Nessuna guerra tra le Corti.</b> Le dispute si risolvono sotto la Montagna, davanti al Trono: con la parola, con un duello d'onore, con un matrimonio.</li><li><b>Ogni Corte tiene un'Ala sotto la Montagna</b> e vi passa la Stagione, con i suoi nobili migliori. Chi manca, perde la voce.</li><li><b>Gli umani sono ospiti.</b> Le Terre Mortali non sono più servitù: i loro ambasciatori siedono a corte e la Porta Mortale non si chiude mai.</li></ul><p>Da allora le Corti non si fanno la guerra. Si fanno qualcosa di peggio: si fanno la corte.</p><h3>Il Gioco della Precedenza</h3><p>A ogni ballo le Corti entrano nella Sala del Trono in un ordine preciso: la <b>Precedenza</b>. Essere primi significa parlare per primi, sedere più vicini al Trono, avere l'orecchio della Regina. Essere ultimi significa essere dimenticati.</p><p>La Precedenza cambia di Stagione in Stagione, a seconda di chi ha servito meglio il Trono e di chi è caduto nello scandalo. Per salire servono favori, alleanze, segreti, e persone fidate che sappiano usare il coltello e il ventaglio. Servono <b>voi</b>.</p><h3>Oggi</h3><p>È l'anno <b>487 della Montagna</b>. Il Patto ha retto per quasi cinque secoli, ma qualcosa scricchiola:</p><ul><li>Dieci anni fa il Trono ha ripreso un rito dimenticato, il <b>Dono degli Otto</b>: gli Alti Signori insieme possono trasformare un umano in fata. Ogni Corte vuole decidere chi.</li><li>Da Hybern arrivano sempre più spesso fuggiaschi strani: umani che il Calderone ha cambiato. Li chiamano <b>Nati dal Calderone</b>, e nessuno sa di chi siano davvero.</li><li>L'Emissario di Hybern siede a corte da tre Stagioni. Sorride molto.</li></ul>"}, {"id": "montagna", "num": "III", "t": "Sotto la Montagna", "sub": "La corte, i suoi luoghi e il suo cerimoniale", "html": "<blockquote>La Montagna non ha cielo. Le ore le suonano le campane, e la luce la decidono i lampadari.</blockquote><h3>L'Alto Trono</h3><p><b>L'Alto Re Caedan, detto Mano d'Oro</b>, e <b>l'Alta Regina Ysolde, detta l'Insonne</b>, regnano dal giorno del Patto. Non appartengono a nessuna Corte: il loro potere viene dai giuramenti degli Alti Signori, legati alla <b>Corona d'Ossidiana</b> che portano a turno. Caedan è generoso in pubblico e implacabile in privato. Ysolde non dorme, dicono, da quattro secoli: ascolta.</p><p>Il Trono tiene le Corti vicine come si tiene un mazzo di carte: tutte in mano, nessuna troppo in alto. Sono personaggi dello staff.</p><h3>La Casa del Trono</h3><ul><li><b>La Guardia d'Ossidiana.</b> Soldati mascherati di nero, legati al Trono e a nessuna Corte. Non parlano mai durante il servizio.</li><li><b>Il Gran Ciambellano.</b> Decide chi entra, dove siede e quando parla. Conosce la Precedenza meglio di chiunque.</li><li><b>La Voce del Trono.</b> L'araldo: legge i decreti e annuncia gli ospiti.</li><li><b>L'Archivista del Libro d'Oro.</b> Registra ogni nome presentato a corte. Chi non è nel Libro, sotto la Montagna non esiste.</li></ul><h3>I luoghi</h3><ul><li><b>La Sala del Trono.</b> Pavimenti d'ossidiana lucida come acqua nera, colonne d'oro, otto lampadari, uno per Corte. Qui si tengono udienze, processi e balli.</li><li><b>La Galleria degli Specchi.</b> Trecento specchi di vetro scuro. Dicono che di notte mostrino chi eri prima di arrivare.</li><li><b>I Giardini di Pietra.</b> Serre sotterranee illuminate da luci fatate e da un frammento di sole che la Corte del Giorno regalò al Trono.</li><li><b>Le Otto Ali.</b> Ogni Corte ha la sua ala, con appartamenti, saloni e segreti. Entrarci senza invito è un'offesa.</li><li><b>Il Teatro e la Cappella della Madre.</b> Spettacoli, matrimoni e funerali.</li><li><b>Le Cucine e i Sottopassi.</b> Il mondo di sotto: servitù, fate minori, umani, contrabbandieri. Chi conosce i corridoi di servizio arriva ovunque.</li><li><b>Le Vecchie Prigioni.</b> Le celle dei Daglan, murate dopo la Sollevazione. Ufficialmente.</li></ul><h3>Il Cerimoniale</h3><p>La vita sotto la Montagna segue regole antiche. Infrangerle non è un crimine: è peggio, è uno <b>scandalo</b>.</p><ul><li><b>Le ore.</b> La Montagna non vede il sole: le ore sono delle Corti solari. Le campane dell'<b>Alba</b>, del <b>Giorno</b>, del <b>Crepuscolo</b> e della <b>Notte</b> cambiano il colore dei lampadari: rosa, oro, viola, argento.</li><li><b>La Stagione.</b> Ogni stagione dell'anno ha una Corte ospite, quella del suo nome: l'Inverno da dicembre a febbraio, la Primavera fino a maggio, l'Estate fino ad agosto, l'Autunno fino a novembre. La Corte ospite apre e chiude la Stagione con un ballo.</li><li><b>Le maschere.</b> Ai balli in maschera nessuno ha un nome. Ciò che si dice dietro una maschera non si può riportare. In teoria.</li><li><b>I colori.</b> Si veste il colore della propria Corte. Vestire quello di un'altra è una dichiarazione: d'amore, di alleanza o di guerra.</li><li><b>Il duello d'onore.</b> È l'unica violenza ammessa sotto la Montagna, davanti a testimoni e con il permesso del Ciambellano. Il primo sangue chiude la questione. Quasi sempre.</li><li><b>Gli ospiti.</b> Gli umani e i fuggiaschi di Hybern sono ospiti del Trono. Torcergli un capello è offendere la Regina.</li></ul>"}, {"id": "corti", "num": "IV", "t": "Le otto Corti", "sub": "Quattro stagioni, quattro ore del giorno", "html": "<blockquote>Primavera, Estate, Autunno, Inverno: le Corti delle stagioni. Alba, Giorno, Crepuscolo, Notte: le Corti del sole. E in mezzo, la Montagna.</blockquote><p>Prythian è divisa in otto Corti. Ognuna ha un Alto Signore o un'Alta Signora, una terra, una magia e una <b>Forza</b>: ciò che sa fare meglio delle altre e che porta al Trono. I personaggi possono nascere in una Corte, servirne un'altra, o non appartenere a nessuna.</p><p>Gli Alti Signori sono personaggi dello staff. I loro figli, consiglieri, emissari e rivali sono tutti giocabili.</p>[[corti]]<div class=\"um-note\"><h5>La Corte del Crepuscolo</h5><p>È la più giovane. Prima della Sollevazione non esisteva: nacque con il Patto, come ricompensa per le fate che aprirono ai ribelli le vie segrete della Montagna. Le Corti antiche non l'hanno mai trattata come una pari.</p></div><h3>Il Trono e i senza Corte</h3><p>Chi non serve una Corte può servire il <b>Trono</b>: guardie, dame della Regina, funzionari, spie del Ciambellano. Oppure nessuno: mercenari, artisti, umani in cerca di fortuna, fuggiaschi di Hybern. Sotto la Montagna c'è posto per tutti, finché qualcuno paga.</p>"}, {"id": "popoli", "num": "V", "t": "Popoli e nascite", "sub": "Chi siete, e da dove venite", "html": "<blockquote>Nato fata, fatto fata, o rimasto umano: sotto la Montagna lo chiedono sempre per primo.</blockquote><h3>Alti Fae</h3><p>La nobiltà di Prythian. Immortali o quasi, bellissimi, forti, con orecchie a punta e una magia legata alla loro Corte. Molti possono <b>trasportarsi</b>: sparire in un punto e ricomparire in un altro, in un battito.</p><h3>Fae minori</h3><p>Spiriti delle acque e dei boschi, creature con ali, corna, squame, pelle di corteccia. Alcuni servono, altri tramano, molti sono più antichi delle Corti. Sotto la Montagna lavorano nelle cucine e nei teatri, e sanno tutto.</p><h3>Illiriani</h3><p>Guerrieri alati delle montagne della Notte. Clan fieri e duri, poca magia, ali come lame. Pochi arrivano a corte, e chi ci arriva non si fa dimenticare.</p><h3>Mezzosangue</h3><p>Figli di una fata e di un umano. Vivono più a lungo degli umani e meno delle fate, e nessuna delle due parti li vuole del tutto.</p><h3>Umani</h3><p>Vengono dalle <b>Terre Mortali</b>, a sud. Il Patto li ha resi ospiti e non più servi, ma la memoria è lunga: per molte fate restano fragili, brevi, un po' ridicoli. Per altri sono la cosa più interessante della Montagna. Gli umani non hanno magia, ma hanno fretta, e la fretta a corte è un'arma.</p><h3>High-Made, i Plasmati dagli Otto</h3><p>Umani trasformati in fate dal <b>Dono degli Otto</b>: un rito in cui tutti gli Alti Signori, insieme, versano una scintilla del loro potere in un corpo mortale. Ne esce un Alto Fae nuovo, con un po' della magia di ogni Corte. Il rito era perduto da secoli; il Trono l'ha ripreso dieci anni fa. È un premio, una promessa e un guinzaglio: un High-Made deve qualcosa a tutte e otto le Corti.</p><h3>Cauldron-Made, i Nati dal Calderone</h3><p>Umani gettati nel <b>Calderone</b> dai Daglan di Hybern. Il Calderone prende sempre qualcosa e dà sempre qualcosa: chi ne esce vivo è una fata, e qualcos'altro. Morte, visioni, mani che danno vita agli oggetti, una fame che beve la magia altrui. Quelli che arrivano a Prythian sono fuggiaschi, o così dicono. Il Calderone li sente ancora.</p><h3>Il legame tra compagni</h3><p>Raramente due anime si riconoscono: è il <b>legame</b>, il filo che unisce due compagni per sempre. Non si sceglie e non si spezza. Nel gioco è rarissimo, va chiesto allo staff e si conquista giocando (capitolo X).</p>"}, {"id": "regole", "num": "VI", "t": "Il regolamento", "sub": "Le regole di casa", "html": "<blockquote>Il Cerimoniale vale anche fuori dal gioco.</blockquote><h3>Personaggi</h3><ul><li><b>Solo personaggi originali.</b> Nessun personaggio dei libri. Gli Alti Signori, l'Alto Re e l'Alta Regina sono dello staff.</li><li><b>Maggiorenni.</b> Tutti i personaggi hanno almeno diciotto anni (o l'aspetto e la mente di un adulto, per le fate).</li><li><b>Un account per personaggio</b>, con il nome del personaggio. Nella scheda scrivi il tuo nick principale alla voce <i>Giocatore</i>.</li><li><b>Prestavolti.</b> Ammessi volti reali e disegni. Ogni volto si prenota nei <i>Ritratti</i> e appartiene a un solo personaggio. Niente volti di minorenni.</li><li><b>High-Made e Cauldron-Made</b> sono vocazioni rare: al massimo una ogni dieci personaggi approvati. Lo staff tiene il conto.</li></ul><h3>Giocate</h3><ul><li>Si scrive in terza persona, al passato o al presente, come preferisci. Nessun minimo di lunghezza.</li><li><b>Turni:</b> in una giocata si risponde entro <b>dieci giorni</b>. Se non puoi, segnalalo nelle Assenze in Bacheca: il tuo turno resta fermo.</li><li>Le giocate possono essere libere (tra giocatori) o narrate dallo staff (eventi, balli, incarichi).</li><li>Dentro le giocate si usano i <b>tag</b> del sistema per tirare i dadi (capitolo VII). Il forum li legge e li trasforma.</li></ul><h3>Rispetto e consenso</h3><ul><li><b>Morte e ferite gravi</b> di un personaggio solo con il consenso del suo giocatore.</li><li>Le scene esplicite si sfumano o si chiudono in uno spoiler. Niente contenuti con minori, mai.</li><li>Rivalità tra personaggi sì, tra giocatori no. Chi porta il veleno fuori dal gioco viene accompagnato alla porta.</li><li>I dubbi si portano allo staff, in privato o nell'Anticamera.</li></ul><h3>Assenze e inattività</h3><p>Un personaggio che non scrive per <b>sessanta giorni</b>, senza assenza segnalata, va in <i>riposo</i>: la scheda passa nell'archivio e può essere riaperta chiedendo allo staff.</p>"}, {"id": "sistema", "num": "VII", "t": "La lama e il favore", "sub": "Il sistema: tirare i dadi sotto la Montagna", "html": "<blockquote>La fortuna è della Madre. Il resto è tuo.</blockquote><p>Il sistema viene da <b>Court of Blades</b>, un gioco <i>Forged in the Dark</i>. Lo abbiamo adattato a Prythian e al forum: i dadi li tira il forum, i numeri li tiene la scheda.</p><h3>Le azioni</h3><p>Ogni personaggio ha <b>dodici azioni</b>, divise in tre attributi. Ogni azione ha da 0 a 4 punti: i punti sono i dadi che tiri.</p>[[azioni]]<p>Il valore di un <b>attributo</b> (Corpo, Mente, Spirito) è il numero delle sue azioni con almeno un punto: serve a resistere.</p><h3>Il tiro</h3><ol><li>Dichiari <b>che cosa fai</b> e scegli l'azione più adatta.</li><li>Si stabiliscono <b>posizione</b> ed <b>effetto</b> (vedi sotto). Nelle giocate libere li proponi tu e gli altri giocatori possono discuterli; negli eventi li decide lo staff.</li><li>Tiri tanti dadi quanti sono i punti dell'azione e <b>tieni il più alto</b>.</li></ol><div class=\"um-tw\"><table><thead><tr><th>Risultato</th><th>Che cosa succede</th></tr></thead><tbody><tr><td>6</td><td>Riesci, senza prezzo.</td></tr><tr><td>Due 6</td><td><b>Critico</b>: riesci e ottieni qualcosa in più.</td></tr><tr><td>4 o 5</td><td>Riesci, ma c'è un prezzo: una conseguenza, un costo, una complicazione.</td></tr><tr><td>1, 2 o 3</td><td>Le cose vanno male. Arriva la conseguenza.</td></tr></tbody></table></div><p>Con <b>zero punti</b> tiri due dadi e tieni il <b>più basso</b>.</p><h3>Posizione ed effetto</h3><p>La <b>posizione</b> dice quanto rischi:</p><ul><li><b>Sicura.</b> Hai il controllo. Se va male, puoi riprovare o cambiare strada.</li><li><b>Rischiosa.</b> La normalità a corte. Se va male, ti fai male davvero.</li><li><b>Disperata.</b> Sei con le spalle al muro. Se va male, è grave. Ma si guadagna esperienza.</li></ul><p>L'<b>effetto</b> dice quanto ottieni: <b>scarso</b>, <b>normale</b> o <b>grande</b>.</p><h3>Aiutarsi e osare</h3><ul><li><b>Il Favore della Madre.</b> Puoi aggiungere <b>1 dado</b> se accetti una complicazione: un testimone, un debito, una voce che comincia a girare. La sceglie chi narra.</li><li><b>Spingersi.</b> Paghi <b>2 Tensione</b> e aggiungi 1 dado, oppure alzi l'effetto di un grado.</li><li><b>Aiutare.</b> Un altro personaggio può pagare <b>1 Tensione</b> per darti 1 dado, se nella scena può davvero aiutarti.</li></ul><h3>Resistere</h3><p>Quando arriva una conseguenza puoi <b>resistere</b>: tiri l'attributo giusto (Corpo per il dolore e la fatica, Mente per gli inganni e la paura, Spirito per la magia, la seduzione e lo scandalo). La conseguenza si riduce o sparisce, e paghi <b>6 Tensione meno il dado più alto</b>. Con un critico, recuperi 1 Tensione.</p><h3>Tensione e Scandali</h3><p>La <b>Tensione</b> va da 0 a 9: è la fatica di stare sempre sul filo. Quando dovresti superare 9, la Tensione torna a 0 e prendi uno <b>Scandalo</b>: un segno che resta e che tutta la corte conosce.</p><div class=\"um-tw\"><table><thead><tr><th>Scandalo</th><th>Che cosa dice di te</th></tr></thead><tbody><tr><td>Chiacchierato</td><td>Il tuo nome è in ogni pettegolezzo.</td></tr><tr><td>Indebitato</td><td>Devi qualcosa a qualcuno, e lo sanno tutti.</td></tr><tr><td>Compromesso</td><td>Qualcuno ha una prova contro di te.</td></tr><tr><td>Sfrontato</td><td>Hai offeso chi non si poteva offendere.</td></tr><tr><td>Ossessionato</td><td>C'è una persona, o una cosa, che non riesci a lasciare.</td></tr><tr><td>Sospettato</td><td>Ti credono una spia, un traditore, un assassino.</td></tr><tr><td>Disonorato</td><td>Hai mancato a un giuramento davanti a tutti.</td></tr><tr><td>Ricattato</td><td>Qualcuno ti tiene al guinzaglio.</td></tr></tbody></table></div><p>Al <b>quarto Scandalo</b> il personaggio cade in disgrazia: lascia il servizio della sua Corte. Può ritirarsi, andare in esilio, o tornare in un'altra veste con l'aiuto dello staff.</p><h3>Ferite e armatura</h3><p>Le ferite hanno tre livelli: <b>1</b> (lieve, nessun effetto), <b>2</b> (seria, -1 dado alle azioni che la toccano), <b>3</b> (grave, non puoi agire senza aiuto). Un quarto livello è la morte, e solo con il consenso del giocatore. L'<b>armatura</b> (e l'armatura speciale della vocazione) può annullare una conseguenza una volta per giocata.</p><h3>Indulgenze</h3><p>Quando una giocata finisce puoi <b>indulgere</b> nel tuo vizio per scaricare la Tensione: tiri tanti dadi quanto il tuo attributo più basso e togli dalla Tensione il dado più alto. Se togli più di quanta ne hai, hai esagerato: qualcuno ti ha visto.</p><p>Esempi: il gioco d'azzardo, il vino fatato, l'amore, la fede nella Madre, il lusso, l'arte, la solitudine, la caccia.</p><h3>Orologi</h3><p>Un <b>orologio</b> è un cerchio diviso in spicchi (4, 6, 8 o 12) che segna un pericolo o un progetto: <i>l'allarme della Guardia</i>, <i>la cerimonia del Dono</i>, <i>il ricatto che si stringe</i>. Ogni passo riempie uno o più spicchi. Quando è pieno, succede.</p><h3>Esperienza</h3><p>Alla fine di ogni giocata segna i PX:</p><ul><li><b>1 PX</b> all'attributo che hai usato in una posizione disperata;</li><li><b>1-3 PX</b> alla vocazione: hai agito secondo la tua vocazione, hai mostrato il tuo carattere, hai pagato per i tuoi legami o per il tuo vizio.</li></ul><p>Con <b>8 PX di vocazione</b> prendi una nuova abilità; con <b>6 PX in un attributo</b> aggiungi un punto a una sua azione (massimo 3, il quarto si sblocca dopo la prima Stagione).</p><h3>I tag nei messaggi</h3><p>Il forum legge i tag fra parentesi quadre e li trasforma: i dadi sono uguali per tutti e non si possono rifare, perché dipendono dal messaggio.</p><div class=\"um-tw\"><table><thead><tr><th>Scrivi</th><th>Ottieni</th></tr></thead><tbody><tr><td>[tiro Duellare rischiosa normale]</td><td>Il tiro con i tuoi punti, posizione ed effetto.</td></tr><tr><td>[tiro Persuadere sicura grande favore]</td><td>Con il Favore della Madre (+1 dado). Anche: spingi, aiuto.</td></tr><tr><td>[tiro 3d]</td><td>Tre dadi, se non hai ancora una scheda.</td></tr><tr><td>[resisti Spirito]</td><td>Un tiro di resistenza.</td></tr><tr><td>[tensione +2]</td><td>Tensione su o giù.</td></tr><tr><td>[ferita 2 Taglio al fianco]</td><td>Una ferita, con il suo livello.</td></tr><tr><td>[orologio Il ballo crolla 3/6]</td><td>Un orologio.</td></tr><tr><td>[indulgenza]</td><td>Scarichi la Tensione a fine giocata.</td></tr><tr><td>[pg Nome]</td><td>Scegli quale personaggio scrive, se ne hai più d'uno sullo stesso account.</td></tr></tbody></table></div><p>Il pannello <b>Il Ventaglio</b> sopra la risposta rapida li scrive per te.</p>"}, {"id": "vocazioni", "num": "VIII", "t": "Le vocazioni", "sub": "Chi sei al servizio della tua Corte", "html": "<blockquote>Ogni Corte ha bisogno di una spada, di un segugio, di un'ombra, di un ladro, di un mago e di una lingua d'argento. Le più fortunate hanno anche un miracolo.</blockquote><p>Una <b>vocazione</b> è il tuo mestiere a corte: ti dà i primi punti, il modo in cui guadagni esperienza e le <b>abilità</b> speciali. Scegli una vocazione e <b>due abilità</b> dalla sua lista (High-Made e Cauldron-Made hanno già la loro abilità di firma: ne scelgono <b>una</b> in più).</p><p>Poi distribuisci <b>4 punti</b> liberi tra le azioni (massimo 2 per azione all'inizio).</p>[[vocazioni]]<div class=\"um-note\"><h5>Perché High-Made e Cauldron-Made?</h5><p>In <i>Court of Blades</i> ci sono due vocazioni avanzate: una legata al sangue fatato, l'altra a una magia oscura e dimenticata. Qui le abbiamo riscritte per Prythian. <b>High-Made</b> è chi è stato reso fata dal dono degli Alti Signori, e ha un po' del potere di tutte le Corti. <b>Cauldron-Made</b> è chi è uscito vivo dal Calderone, con qualcosa in più e qualcosa in meno.</p></div>"}, {"id": "stagione", "num": "IX", "t": "La Corte e la Stagione", "sub": "Seguiti, incarichi, la scalata della Precedenza", "html": "<blockquote>Un ballo dura una notte. Una Stagione, tre balli. Una reputazione, finché qualcuno non sbaglia.</blockquote><h3>Il Seguito</h3><p>I personaggi lavorano in gruppo: un <b>Seguito</b> è una compagnia di due-cinque personaggi al servizio della stessa Corte (o del Trono). Ha un nome, un capo e un luogo dove ritrovarsi, e si registra nella sezione <i>I Seguiti</i>. Un personaggio può stare in un solo Seguito alla volta, ma nessuno vieta di tradirlo.</p><h3>La Forza della Corte</h3><p>Servire una Corte ha un vantaggio: una volta per incarico il Seguito può usare la <b>Forza</b> della sua Corte (Favore, Ricchezza, Armi, Scorte, Ingegno, Sapere, Passaggi, Segreti) per migliorare di un grado la posizione o l'effetto di un'azione, se ha senso nella storia.</p><h3>Gli incarichi</h3><p>Un <b>incarico</b> è una missione affidata dalla Corte o dal Trono: portare un messaggio, rubare una lettera, vincere un duello, combinare un fidanzamento, scoprire chi ha avvelenato il vino. Si apre una giocata con il titolo dell'incarico e il tag di sezione. Si comincia con un <b>tiro d'apertura</b>: un dado per il piano, uno per la preparazione, e il più alto stabilisce la posizione di partenza.</p><p>Ogni Stagione un Seguito può portare a termine <b>tre incarichi</b>. Gli altri giochi sono liberi: la vita di corte non si ferma mai.</p><h3>L'Ascesa e la Precedenza</h3><p>Ogni Corte ha un <b>orologio dell'Ascesa</b> da 12 spicchi. Un incarico riuscito lo fa avanzare di 1, uno brillante di 2; uno fallito in modo clamoroso lo fa tornare indietro. A fine Stagione, la Corte che ha riempito l'orologio sale di un posto nella <b>Precedenza</b> e scavalca quella sopra di lei; l'orologio riparte da zero.</p><p>La Precedenza attuale è sempre in prima pagina, sotto <i>La Precedenza</i>.</p><h3>La Stagione e i balli</h3><p>Ogni stagione dell'anno vero è una Stagione a corte. La Corte ospite la apre e la chiude con un ballo, narrato dallo staff: gli eventi dove si incontrano tutti, si combinano gli intrighi e si raccolgono gli Scandali. Le feste fisse sono:</p><div class=\"um-tw\"><table><thead><tr><th>Festa</th><th>Quando</th><th>Chi la ospita</th></tr></thead><tbody><tr><td>Il Solstizio d'Inverno</td><td>21 dicembre</td><td>Inverno</td></tr><tr><td>Nynsar, la festa della semina</td><td>20 marzo</td><td>Primavera</td></tr><tr><td>Calanmai</td><td>30 aprile</td><td>Primavera</td></tr><tr><td>Il Solstizio d'Estate</td><td>21 giugno</td><td>Estate</td></tr><tr><td>Il Ballo del Raccolto</td><td>22 settembre</td><td>Autunno</td></tr><tr><td>La Notte dei Veli</td><td>31 ottobre</td><td>Autunno</td></tr></tbody></table></div><h3>Corone</h3><p>La moneta di Prythian è la <b>corona</b> d'oro. I personaggi ne hanno qualcuna nella scheda; gli incarichi ne fanno guadagnare, i vizi e le cadute ne fanno perdere. A corte, però, valgono di più i <b>favori</b>: chi te ne deve uno è una moneta che nessuno può rubarti.</p>"}, {"id": "cuori", "num": "X", "t": "Cuori", "sub": "L'amore, il desiderio e il legame", "html": "<blockquote>Sotto la Montagna si sposa per alleanza e si ama per rovina.</blockquote><h3>L'Amato</h3><p>Ogni personaggio può avere un <b>Amato</b> o un'<b>Amata</b>: la persona a cui pensa quando non dovrebbe. Può essere un altro personaggio (con il consenso del suo giocatore) o un personaggio dello staff. Se ne può avere uno solo alla volta; cambiarlo costa sempre qualcosa.</p><h3>L'orologio del cuore</h3><p>Ogni coppia ha un <b>orologio del cuore</b> da 6 spicchi. Avanza nelle scene in cui l'amore cresce: una confessione, un rischio corso per l'altro, una notte rubata. Si segna con il tag <i>[cuore +1]</i>.</p><p>Quando è pieno, il personaggio ottiene <b>3 Ardore</b> e l'orologio riparte. L'Ardore si spende così:</p><ul><li><b>+1 dado</b> quando agisci per l'Amato o al suo fianco;</li><li><b>togli 2 Tensione</b> passando una scena con lui o con lei;</li><li><b>resisti al posto suo</b> a una conseguenza, se sei nella scena.</li></ul><p>Se l'Ardore finisce mentre ne avresti bisogno, o se lo spendi per ferire l'Amato, nasce un <b>intreccio</b>: una complicazione romantica che lo staff (o l'altro giocatore) ti mette davanti.</p><h3>Il legame tra compagni</h3><p>Il legame è il destino, non una scelta. Per averlo serve che l'orologio del cuore di una coppia si sia riempito <b>tre volte</b> e il permesso dello staff. Una volta accettato, i compagni si sentono a distanza, possono parlarsi nella mente nelle emergenze e resistono l'uno per l'altra con +1 dado. Il legame non si spezza, nemmeno con un'altra persona. Per questo, a corte, fa così paura.</p>"}, {"id": "scheda", "num": "XI", "t": "La scheda", "sub": "Come presentarsi a corte", "html": "<blockquote>Chi non è nel Libro d'Oro, sotto la Montagna non esiste.</blockquote><p>La scheda si scrive in un messaggio solo, nella sezione <b>In attesa d'udienza</b>, copiando il modello qui sotto. Ogni riga ha il suo nome seguito dai due punti: il forum la legge e la trasforma in una pagina del Libro d'Oro. Il titolo della discussione è il <b>nome del personaggio</b>; la descrizione è la sua <b>Corte</b>.</p><ul><li>I punti delle azioni sono numeri da 0 a 4.</li><li>Le abilità si separano con una barra verticale ( | ).</li><li><i>Ritratto</i> è l'indirizzo di un'immagine verticale (almeno 300 pixel di larghezza).</li><li>Le sezioni lunghe (Aspetto, Carattere, Storia) possono andare a capo quante volte vuoi.</li></ul>[[modello]]<h3>Dopo l'approvazione</h3><p>Lo staff controlla la scheda, chiede eventuali correzioni nella discussione e, quando è tutto a posto, la sposta nel <b>Libro d'Oro</b> con il sigillo. Da quel momento il forum mostra il tuo ritratto e i tuoi numeri accanto a ogni messaggio di gioco.</p>"}];
+  var LIBRO = [{"id": "invito", "num": "I", "t": "L'invito", "sub": "Che cos'è Prythian, e come si entra", "html": "<blockquote>Valcorona non dorme mai: quando la Reggia spegne i lampadari, la Città Bassa accende le lanterne.</blockquote><p><b>Prythian</b> è un gioco di ruolo play by forum ambientato in un universo alternativo del mondo fatato di <i>A Court of Thorns and Roses</i>. Non ci sono personaggi canonici e nessun evento dei libri è già accaduto: Prythian è nostra, e la storia la scriviamo noi.</p><p>Il cuore del mondo è <b>Valcorona</b>, la città tra le montagne. Un tempo, nella montagna che la sovrasta, c'era la reggia dei Daglan, i tiranni che regnavano su fate e umani. Quando furono cacciati, i vincitori non la abbatterono: la aprirono, la riempirono di musica, e nella valle ai suoi piedi crebbe una città intera. Oggi lassù vive la corte più splendida di Prythian, quella dell'Alto Re e dell'Alta Regina; sulle terrazze ogni Corte tiene il suo palazzo; lungo il fiume ci sono mercati, locande e teatri. Fate, umani, emissari, servitori, spie e amanti: tutti, prima o poi, passano la Porta dei Re.</p><h3>Che cosa si gioca</h3><ul><li><b>Intrigo di corte.</b> Balli, udienze, duelli d'onore, matrimoni combinati, debiti, ricatti, voci che rovinano un nome in una sera.</li><li><b>Romanticismo.</b> Amori proibiti, legami tra compagni, cuori spezzati tra un valzer e l'altro.</li><li><b>Pericolo.</b> Sotto la seta ci sono le lame: sotto la città corrono gallerie che nessuno ricorda, e Hybern guarda dal mare.</li></ul><p>Il tono è quello di una <i>romantasy</i> adulta: passione, tensione e violenza ci sono, ma raccontate con gusto. I contenuti più espliciti si chiudono dietro una porta o dentro uno spoiler.</p><h3>Il sistema in una riga</h3><p>Usiamo <b>Court of Blades</b>, il gioco Forged in the Dark di intrighi e duelli, adattato a Prythian: dodici azioni, dadi a sei facce, Tensione e Scandali, e due vocazioni speciali riscritte per questo mondo, <b>High-Made</b> e <b>Cauldron-Made</b>. Il forum tira i dadi da solo, dentro i messaggi.</p><h3>Come si entra, in quattro passi</h3><ol><li><b>Leggi il Cerimoniale.</b> Questo libro: il mondo, le regole, il sistema.</li><li><b>Prenota un volto</b> nei Ritratti, se usi un prestavolto.</li><li><b>Scrivi la scheda</b> con il modello del capitolo XI e pubblicala in <i>In attesa d'udienza</i>.</li><li><b>Ricevi il sigillo.</b> Quando lo staff approva, la scheda entra nel <i>Libro d'Oro</i> e il tuo personaggio può entrare a Valcorona.</li></ol><div class=\"um-note\"><h5>Un account, un personaggio</h5><p>Su ForumFree ogni personaggio ha il suo account. Se ne hai più di uno, scrivilo nella scheda alla voce <i>Giocatore</i>: così lo staff sa che siete la stessa persona.</p></div>"}, {"id": "prythian", "num": "II", "t": "Prythian, anno 487", "sub": "La storia che i bardi raccontano, e quella che tacciono", "html": "<blockquote>Non abbiamo ucciso i Daglan. Li abbiamo solo convinti ad andarsene. È diverso.</blockquote><h3>I Daglan</h3><p>Per tremila anni Prythian ebbe dei padroni. I Daglan venivano da un altro cielo: alti, bellissimi, freddi come la luce delle stelle. Non regnavano con le armi ma con la fame: si nutrivano del potere dei loro sudditi, fate e umani, come si beve da una fonte. Chi aveva molta magia viveva in catene dorate; chi ne aveva poca serviva.</p><p>Il loro trono era scavato nel cuore di una montagna al centro del mondo, e da lì si decidevano le sorti di ogni Corte. Nella valle ai suoi piedi c'erano solo le baracche dei servi e le strade dei tributi.</p><h3>La Sollevazione</h3><p>Quattrocentottantasette anni fa le Corti e gli umani si sollevarono insieme. Fu una guerra lunga e sporca, e nessuno la vinse davvero. I Daglan non si possono uccidere come si uccide una fata: si possono solo respingere. Alla fine si ritirarono oltre il mare, sull'isola di <b>Hybern</b>, portando con sé il <b>Calderone</b>, il vaso da cui, dicono, nacque il mondo.</p><p>Fu firmata una tregua che regge ancora: i Daglan restano a Hybern, Prythian non attraversa il mare.</p><h3>Il Patto della Montagna</h3><p>Rimaste sole, le Corti stavano per sbranarsi a vicenda. Le salvò il <b>Patto della Montagna</b>. Gli Alti Signori elessero un Alto Re e un'Alta Regina, li misero sul trono dei Daglan e giurarono tre cose:</p><ul><li><b>Nessuna guerra tra le Corti.</b> Le dispute si risolvono a Valcorona, davanti al Trono: con la parola, con un duello d'onore, con un matrimonio.</li><li><b>Ogni Corte tiene un'Ala a Valcorona</b>, un palazzo nella Città Alta, e vi passa la Stagione con i suoi nobili migliori. Chi manca, perde la voce.</li><li><b>Gli umani sono ospiti.</b> Le Terre Mortali non sono più servitù: i loro ambasciatori siedono a corte e la Porta Mortale non si chiude mai.</li></ul><p>Intorno alle otto Ali e alla Reggia, in quattro secoli e mezzo, è cresciuta una città: chi serviva i palazzi ci ha messo casa, chi vendeva qualcosa ci ha aperto bottega, e il nome è venuto da sé. Da allora le Corti non si fanno la guerra. Si fanno qualcosa di peggio: si fanno la corte.</p><h3>Il Gioco della Precedenza</h3><p>A ogni ballo le Corti entrano nella Sala del Trono in un ordine preciso: la <b>Precedenza</b>. Essere primi significa parlare per primi, sedere più vicini al Trono, avere l'orecchio della Regina. Essere ultimi significa essere dimenticati.</p><p>La Precedenza cambia di Stagione in Stagione, a seconda di chi ha servito meglio il Trono e di chi è caduto nello scandalo. Per salire servono favori, alleanze, segreti, e persone fidate che sappiano usare il coltello e il ventaglio. Servono <b>voi</b>.</p><h3>Oggi</h3><p>È l'anno <b>487 del Patto</b>. Il Patto ha retto per quasi cinque secoli, ma qualcosa scricchiola:</p><ul><li>Dieci anni fa il Trono ha ripreso un rito dimenticato, il <b>Dono degli Otto</b>: gli Alti Signori insieme possono trasformare un umano in fata. Ogni Corte vuole decidere chi.</li><li>Da Hybern arrivano sempre più spesso fuggiaschi strani: umani che il Calderone ha cambiato. Li chiamano <b>Nati dal Calderone</b>, e nessuno sa di chi siano davvero.</li><li>L'Emissario di Hybern siede a corte da tre Stagioni. Sorride molto.</li></ul>"}, {"id": "citta", "num": "III", "t": "Valcorona", "sub": "La città tra le montagne, i suoi quartieri e il suo cerimoniale", "html": "<blockquote>Valcorona ha due cieli: quello vero, stretto tra le montagne, e quello dei lampadari della Reggia, che non tramonta mai.</blockquote><h3>La città</h3><p><b>Valcorona</b> sorge dove la montagna dei Daglan si apre in due: una valle stretta, un fiume freddo, il <b>Lume</b>, che la attraversa da nord a sud, ponti, scalinate e tetti d'ardesia arrampicati sulle pareti di roccia. Le funicolari dell'Alba salgono dalla riva alla Reggia; di notte la città è un nastro di lanterne steso tra due ombre.</p><p>Non appartiene a nessuna Corte: è del Trono, e quindi di tutti. Ci vivono fate di ogni Corte, fate minori, umani delle Terre Mortali, fuggiaschi di Hybern, artisti, banchieri, spie. Qui si fa tutto quello che il Patto vieta di fare altrove: si tratta, si tradisce, ci si sposa, ci si sfida.</p><h3>L'Alto Trono</h3><p><b>L'Alto Re Caedan, detto Mano d'Oro</b>, e <b>l'Alta Regina Ysolde, detta l'Insonne</b>, regnano dal giorno del Patto. Non appartengono a nessuna Corte: il loro potere viene dai giuramenti degli Alti Signori, legati alla <b>Corona d'Ossidiana</b> che portano a turno. Caedan è generoso in pubblico e implacabile in privato. Ysolde non dorme, dicono, da quattro secoli: ascolta.</p><p>Il Trono tiene le Corti vicine come si tiene un mazzo di carte: tutte in mano, nessuna troppo in alto. Sono personaggi dello staff.</p><h3>La Casa del Trono</h3><ul><li><b>La Guardia d'Ossidiana.</b> Soldati mascherati di nero, legati al Trono e a nessuna Corte. Tengono le porte della città e non parlano mai durante il servizio.</li><li><b>Il Gran Ciambellano.</b> Decide chi entra a corte, dove siede e quando parla. Conosce la Precedenza meglio di chiunque.</li><li><b>La Voce del Trono.</b> L'araldo: legge i decreti sulla piazza e annuncia gli ospiti a palazzo.</li><li><b>L'Archivista del Libro d'Oro.</b> Registra ogni nome presentato a corte. Chi non è nel Libro, a Valcorona non esiste.</li></ul><h3>I quartieri</h3><h4>La Reggia</h4><p>In alto, scavata nel fianco della montagna: l'antico palazzo dei Daglan, oggi la corte dell'Alto Trono.</p><ul><li><b>La Sala del Trono.</b> Pavimenti d'ossidiana lucida come acqua nera, colonne d'oro, otto lampadari, uno per Corte. Qui si tengono udienze, processi e balli.</li><li><b>I Giardini di Pietra.</b> Serre dentro la roccia, illuminate da luci fatate e da un frammento di sole che la Corte del Giorno regalò al Trono.</li><li><b>La Cappella della Madre.</b> Matrimoni, giuramenti e funerali.</li><li><b>Le Vecchie Prigioni.</b> Le celle dei Daglan, murate dopo la Sollevazione. Ufficialmente.</li></ul><h4>La Città Alta</h4><p>Sulle terrazze tra la Reggia e il fiume: la città dei nobili.</p><ul><li><b>La Galleria degli Specchi.</b> Il passaggio coperto che scende dalla Reggia alla Città Alta: trecento specchi di vetro scuro. Dicono che di notte mostrino chi eri prima di arrivare.</li><li><b>Le Otto Ali.</b> I palazzi delle Corti, uno per ciascuna, con appartamenti, saloni e segreti. Entrarci senza invito è un'offesa.</li><li><b>Il Teatro delle Maschere, i salotti, le case da gioco.</b> Dove si va per farsi vedere, e per vedere chi non vuole farsi vedere.</li><li><b>Il Mercato dei Fiori.</b> Profumi, sete, gioielli, e messaggi nascosti nei bouquet.</li></ul><h4>La Città Bassa</h4><p>Lungo il Lume, in fondo alla valle: la città di tutti gli altri.</p><ul><li><b>Il Lungofiume e il Porto delle Chiatte.</b> Merci da ogni Corte, contrabbandieri, ponti che si alzano di notte.</li><li><b>Le locande e i mercati.</b> Fate minori, umani, artigiani, musicisti: chi conosce la Città Bassa sa tutto prima della Reggia.</li><li><b>La Porta Mortale.</b> A sud, verso le Terre Mortali: per il Patto non si chiude mai.</li><li><b>I Sottopassi.</b> Le vecchie gallerie dei Daglan, sotto la città e dentro la montagna. Servitù, contrabbando, scorciatoie. Chi conosce i corridoi di servizio arriva ovunque, anche nella Reggia.</li></ul><h3>Il Cerimoniale</h3><p>La vita a Valcorona segue regole antiche. Infrangerle non è un crimine: è peggio, è uno <b>scandalo</b>.</p><ul><li><b>Le ore.</b> Le campane della Reggia battono le ore delle Corti solari: l'<b>Alba</b>, il <b>Giorno</b>, il <b>Crepuscolo</b> e la <b>Notte</b>. A ogni campana i lampioni della città cambiano colore: rosa, oro, ambra, argento.</li><li><b>La Stagione.</b> Ogni stagione dell'anno ha una Corte ospite, quella del suo nome: l'Inverno da dicembre a febbraio, la Primavera fino a maggio, l'Estate fino ad agosto, l'Autunno fino a novembre. La Corte ospite apre e chiude la Stagione con un ballo.</li><li><b>Le maschere.</b> Ai balli in maschera nessuno ha un nome. Ciò che si dice dietro una maschera non si può riportare. In teoria.</li><li><b>I colori.</b> Si veste il colore della propria Corte. Vestire quello di un'altra è una dichiarazione: d'amore, di alleanza o di guerra.</li><li><b>Il duello d'onore.</b> È l'unica violenza ammessa a Valcorona, davanti a testimoni e con il permesso del Ciambellano. Il primo sangue chiude la questione. Quasi sempre.</li><li><b>Gli ospiti.</b> Gli umani e i fuggiaschi di Hybern sono ospiti del Trono. Torcergli un capello è offendere la Regina.</li></ul>"}, {"id": "corti", "num": "IV", "t": "Le otto Corti", "sub": "Quattro stagioni, quattro ore del giorno", "html": "<blockquote>Primavera, Estate, Autunno, Inverno: le Corti delle stagioni. Alba, Giorno, Crepuscolo, Notte: le Corti del sole. E in mezzo, Valcorona.</blockquote><p>Prythian è divisa in otto Corti. Ognuna ha un Alto Signore o un'Alta Signora, una terra, una magia e una <b>Forza</b>: ciò che sa fare meglio delle altre e che porta al Trono. I personaggi possono nascere in una Corte, servirne un'altra, o non appartenere a nessuna.</p><p>Gli Alti Signori sono personaggi dello staff. I loro figli, consiglieri, emissari e rivali sono tutti giocabili.</p>[[corti]]<div class=\"um-note\"><h5>La Corte del Crepuscolo</h5><p>È la più giovane. Prima della Sollevazione non esisteva: nacque con il Patto, come ricompensa per le fate che aprirono ai ribelli le vie segrete dentro la montagna dei Daglan. Le Corti antiche non l'hanno mai trattata come una pari.</p></div><h3>Il Trono e i senza Corte</h3><p>Chi non serve una Corte può servire il <b>Trono</b>: guardie, dame della Regina, funzionari, spie del Ciambellano. Oppure nessuno: mercenari, artisti, umani in cerca di fortuna, fuggiaschi di Hybern. A Valcorona c'è posto per tutti, finché qualcuno paga.</p>"}, {"id": "popoli", "num": "V", "t": "Popoli e nascite", "sub": "Chi siete, e da dove venite", "html": "<blockquote>Nato fata, fatto fata, o rimasto umano: a Valcorona lo chiedono sempre per primo.</blockquote><h3>Alti Fae</h3><p>La nobiltà di Prythian. Immortali o quasi, bellissimi, forti, con orecchie a punta e una magia legata alla loro Corte. Molti possono <b>trasportarsi</b>: sparire in un punto e ricomparire in un altro, in un battito.</p><h3>Fae minori</h3><p>Spiriti delle acque e dei boschi, creature con ali, corna, squame, pelle di corteccia. Alcuni servono, altri tramano, molti sono più antichi delle Corti. A Valcorona lavorano nelle cucine, nei teatri e sul fiume, e sanno tutto.</p><h3>Illiriani</h3><p>Guerrieri alati delle montagne della Notte. Clan fieri e duri, poca magia, ali come lame. Pochi arrivano a corte, e chi ci arriva non si fa dimenticare.</p><h3>Mezzosangue</h3><p>Figli di una fata e di un umano. Vivono più a lungo degli umani e meno delle fate, e nessuna delle due parti li vuole del tutto.</p><h3>Umani</h3><p>Vengono dalle <b>Terre Mortali</b>, a sud. Il Patto li ha resi ospiti e non più servi, ma la memoria è lunga: per molte fate restano fragili, brevi, un po' ridicoli. Per altri sono la cosa più interessante di Valcorona. Gli umani non hanno magia, ma hanno fretta, e la fretta a corte è un'arma.</p><h3>High-Made, i Plasmati dagli Otto</h3><p>Umani trasformati in fate dal <b>Dono degli Otto</b>: un rito in cui tutti gli Alti Signori, insieme, versano una scintilla del loro potere in un corpo mortale. Ne esce un Alto Fae nuovo, con un po' della magia di ogni Corte. Il rito era perduto da secoli; il Trono l'ha ripreso dieci anni fa. È un premio, una promessa e un guinzaglio: un High-Made deve qualcosa a tutte e otto le Corti.</p><h3>Cauldron-Made, i Nati dal Calderone</h3><p>Umani gettati nel <b>Calderone</b> dai Daglan di Hybern. Il Calderone prende sempre qualcosa e dà sempre qualcosa: chi ne esce vivo è una fata, e qualcos'altro. Morte, visioni, mani che danno vita agli oggetti, una fame che beve la magia altrui. Quelli che arrivano a Prythian sono fuggiaschi, o così dicono. Il Calderone li sente ancora.</p><h3>Il legame tra compagni</h3><p>Raramente due anime si riconoscono: è il <b>legame</b>, il filo che unisce due compagni per sempre. Non si sceglie e non si spezza. Nel gioco è rarissimo, va chiesto allo staff e si conquista giocando (capitolo X).</p>"}, {"id": "regole", "num": "VI", "t": "Il regolamento", "sub": "Le regole di casa", "html": "<blockquote>Il Cerimoniale vale anche fuori dal gioco.</blockquote><h3>Personaggi</h3><ul><li><b>Solo personaggi originali.</b> Nessun personaggio dei libri. Gli Alti Signori, l'Alto Re e l'Alta Regina sono dello staff.</li><li><b>Maggiorenni.</b> Tutti i personaggi hanno almeno diciotto anni (o l'aspetto e la mente di un adulto, per le fate).</li><li><b>Un account per personaggio</b>, con il nome del personaggio. Nella scheda scrivi il tuo nick principale alla voce <i>Giocatore</i>.</li><li><b>Prestavolti.</b> Ammessi volti reali e disegni. Ogni volto si prenota nei <i>Ritratti</i> e appartiene a un solo personaggio. Niente volti di minorenni.</li><li><b>High-Made e Cauldron-Made</b> sono vocazioni rare: al massimo una ogni dieci personaggi approvati. Lo staff tiene il conto.</li></ul><h3>Giocate</h3><ul><li>Si scrive in terza persona, al passato o al presente, come preferisci. Nessun minimo di lunghezza.</li><li><b>Turni:</b> in una giocata si risponde entro <b>dieci giorni</b>. Se non puoi, segnalalo nelle Assenze in Bacheca: il tuo turno resta fermo.</li><li>Le giocate possono essere libere (tra giocatori) o narrate dallo staff (eventi, balli, incarichi).</li><li>Dentro le giocate si usano i <b>tag</b> del sistema per tirare i dadi (capitolo VII). Il forum li legge e li trasforma.</li></ul><h3>Rispetto e consenso</h3><ul><li><b>Morte e ferite gravi</b> di un personaggio solo con il consenso del suo giocatore.</li><li>Le scene esplicite si sfumano o si chiudono in uno spoiler. Niente contenuti con minori, mai.</li><li>Rivalità tra personaggi sì, tra giocatori no. Chi porta il veleno fuori dal gioco viene accompagnato alla porta.</li><li>I dubbi si portano allo staff, in privato o nell'Anticamera.</li></ul><h3>Assenze e inattività</h3><p>Un personaggio che non scrive per <b>sessanta giorni</b>, senza assenza segnalata, va in <i>riposo</i>: la scheda passa nell'archivio e può essere riaperta chiedendo allo staff.</p>"}, {"id": "sistema", "num": "VII", "t": "La lama e il favore", "sub": "Il sistema: tirare i dadi a Valcorona", "html": "<blockquote>La fortuna è della Madre. Il resto è tuo.</blockquote><p>Il sistema viene da <b>Court of Blades</b>, un gioco <i>Forged in the Dark</i>. Lo abbiamo adattato a Prythian e al forum: i dadi li tira il forum, i numeri li tiene la scheda.</p><h3>Le azioni</h3><p>Ogni personaggio ha <b>dodici azioni</b>, divise in tre attributi. Ogni azione ha da 0 a 4 punti: i punti sono i dadi che tiri.</p>[[azioni]]<p>Il valore di un <b>attributo</b> (Corpo, Mente, Spirito) è il numero delle sue azioni con almeno un punto: serve a resistere.</p><h3>Il tiro</h3><ol><li>Dichiari <b>che cosa fai</b> e scegli l'azione più adatta.</li><li>Si stabiliscono <b>posizione</b> ed <b>effetto</b> (vedi sotto). Nelle giocate libere li proponi tu e gli altri giocatori possono discuterli; negli eventi li decide lo staff.</li><li>Tiri tanti dadi quanti sono i punti dell'azione e <b>tieni il più alto</b>.</li></ol><div class=\"um-tw\"><table><thead><tr><th>Risultato</th><th>Che cosa succede</th></tr></thead><tbody><tr><td>6</td><td>Riesci, senza prezzo.</td></tr><tr><td>Due 6</td><td><b>Critico</b>: riesci e ottieni qualcosa in più.</td></tr><tr><td>4 o 5</td><td>Riesci, ma c'è un prezzo: una conseguenza, un costo, una complicazione.</td></tr><tr><td>1, 2 o 3</td><td>Le cose vanno male. Arriva la conseguenza.</td></tr></tbody></table></div><p>Con <b>zero punti</b> tiri due dadi e tieni il <b>più basso</b>.</p><h3>Posizione ed effetto</h3><p>La <b>posizione</b> dice quanto rischi:</p><ul><li><b>Sicura.</b> Hai il controllo. Se va male, puoi riprovare o cambiare strada.</li><li><b>Rischiosa.</b> La normalità a corte. Se va male, ti fai male davvero.</li><li><b>Disperata.</b> Sei con le spalle al muro. Se va male, è grave. Ma si guadagna esperienza.</li></ul><p>L'<b>effetto</b> dice quanto ottieni: <b>scarso</b>, <b>normale</b> o <b>grande</b>.</p><h3>Aiutarsi e osare</h3><ul><li><b>Il Favore della Madre.</b> Puoi aggiungere <b>1 dado</b> se accetti una complicazione: un testimone, un debito, una voce che comincia a girare. La sceglie chi narra.</li><li><b>Spingersi.</b> Paghi <b>2 Tensione</b> e aggiungi 1 dado, oppure alzi l'effetto di un grado.</li><li><b>Aiutare.</b> Un altro personaggio può pagare <b>1 Tensione</b> per darti 1 dado, se nella scena può davvero aiutarti.</li></ul><h3>Resistere</h3><p>Quando arriva una conseguenza puoi <b>resistere</b>: tiri l'attributo giusto (Corpo per il dolore e la fatica, Mente per gli inganni e la paura, Spirito per la magia, la seduzione e lo scandalo). La conseguenza si riduce o sparisce, e paghi <b>6 Tensione meno il dado più alto</b>. Con un critico, recuperi 1 Tensione.</p><h3>Tensione e Scandali</h3><p>La <b>Tensione</b> va da 0 a 9: è la fatica di stare sempre sul filo. Quando dovresti superare 9, la Tensione torna a 0 e prendi uno <b>Scandalo</b>: un segno che resta e che tutta la corte conosce.</p><div class=\"um-tw\"><table><thead><tr><th>Scandalo</th><th>Che cosa dice di te</th></tr></thead><tbody><tr><td>Chiacchierato</td><td>Il tuo nome è in ogni pettegolezzo.</td></tr><tr><td>Indebitato</td><td>Devi qualcosa a qualcuno, e lo sanno tutti.</td></tr><tr><td>Compromesso</td><td>Qualcuno ha una prova contro di te.</td></tr><tr><td>Sfrontato</td><td>Hai offeso chi non si poteva offendere.</td></tr><tr><td>Ossessionato</td><td>C'è una persona, o una cosa, che non riesci a lasciare.</td></tr><tr><td>Sospettato</td><td>Ti credono una spia, un traditore, un assassino.</td></tr><tr><td>Disonorato</td><td>Hai mancato a un giuramento davanti a tutti.</td></tr><tr><td>Ricattato</td><td>Qualcuno ti tiene al guinzaglio.</td></tr></tbody></table></div><p>Al <b>quarto Scandalo</b> il personaggio cade in disgrazia: lascia il servizio della sua Corte. Può ritirarsi, andare in esilio, o tornare in un'altra veste con l'aiuto dello staff.</p><h3>Ferite e armatura</h3><p>Le ferite hanno tre livelli: <b>1</b> (lieve, nessun effetto), <b>2</b> (seria, -1 dado alle azioni che la toccano), <b>3</b> (grave, non puoi agire senza aiuto). Un quarto livello è la morte, e solo con il consenso del giocatore. L'<b>armatura</b> (e l'armatura speciale della vocazione) può annullare una conseguenza una volta per giocata.</p><h3>Indulgenze</h3><p>Quando una giocata finisce puoi <b>indulgere</b> nel tuo vizio per scaricare la Tensione: tiri tanti dadi quanto il tuo attributo più basso e togli dalla Tensione il dado più alto. Se togli più di quanta ne hai, hai esagerato: qualcuno ti ha visto.</p><p>Esempi: il gioco d'azzardo, il vino fatato, l'amore, la fede nella Madre, il lusso, l'arte, la solitudine, la caccia.</p><h3>Orologi</h3><p>Un <b>orologio</b> è un cerchio diviso in spicchi (4, 6, 8 o 12) che segna un pericolo o un progetto: <i>l'allarme della Guardia</i>, <i>la cerimonia del Dono</i>, <i>il ricatto che si stringe</i>. Ogni passo riempie uno o più spicchi. Quando è pieno, succede.</p><h3>Esperienza</h3><p>Alla fine di ogni giocata segna i PX:</p><ul><li><b>1 PX</b> all'attributo che hai usato in una posizione disperata;</li><li><b>1-3 PX</b> alla vocazione: hai agito secondo la tua vocazione, hai mostrato il tuo carattere, hai pagato per i tuoi legami o per il tuo vizio.</li></ul><p>Con <b>8 PX di vocazione</b> prendi una nuova abilità; con <b>6 PX in un attributo</b> aggiungi un punto a una sua azione (massimo 3, il quarto si sblocca dopo la prima Stagione).</p><h3>I tag nei messaggi</h3><p>Il forum legge i tag fra parentesi quadre e li trasforma: i dadi sono uguali per tutti e non si possono rifare, perché dipendono dal messaggio.</p><div class=\"um-tw\"><table><thead><tr><th>Scrivi</th><th>Ottieni</th></tr></thead><tbody><tr><td>[tiro Duellare rischiosa normale]</td><td>Il tiro con i tuoi punti, posizione ed effetto.</td></tr><tr><td>[tiro Persuadere sicura grande favore]</td><td>Con il Favore della Madre (+1 dado). Anche: spingi, aiuto.</td></tr><tr><td>[tiro 3d]</td><td>Tre dadi, se non hai ancora una scheda.</td></tr><tr><td>[resisti Spirito]</td><td>Un tiro di resistenza.</td></tr><tr><td>[tensione +2]</td><td>Tensione su o giù.</td></tr><tr><td>[ferita 2 Taglio al fianco]</td><td>Una ferita, con il suo livello.</td></tr><tr><td>[orologio Il ballo crolla 3/6]</td><td>Un orologio.</td></tr><tr><td>[indulgenza]</td><td>Scarichi la Tensione a fine giocata.</td></tr><tr><td>[pg Nome]</td><td>Scegli quale personaggio scrive, se ne hai più d'uno sullo stesso account.</td></tr></tbody></table></div><p>Il pannello <b>Il Ventaglio</b> sopra la risposta rapida li scrive per te.</p>"}, {"id": "vocazioni", "num": "VIII", "t": "Le vocazioni", "sub": "Chi sei al servizio della tua Corte", "html": "<blockquote>Ogni Corte ha bisogno di una spada, di un segugio, di un'ombra, di un ladro, di un mago e di una lingua d'argento. Le più fortunate hanno anche un miracolo.</blockquote><p>Una <b>vocazione</b> è il tuo mestiere a corte: ti dà i primi punti, il modo in cui guadagni esperienza e le <b>abilità</b> speciali. Scegli una vocazione e <b>due abilità</b> dalla sua lista (High-Made e Cauldron-Made hanno già la loro abilità di firma: ne scelgono <b>una</b> in più).</p><p>Poi distribuisci <b>4 punti</b> liberi tra le azioni (massimo 2 per azione all'inizio).</p>[[vocazioni]]<div class=\"um-note\"><h5>Perché High-Made e Cauldron-Made?</h5><p>In <i>Court of Blades</i> ci sono due vocazioni avanzate: una legata al sangue fatato, l'altra a una magia oscura e dimenticata. Qui le abbiamo riscritte per Prythian. <b>High-Made</b> è chi è stato reso fata dal dono degli Alti Signori, e ha un po' del potere di tutte le Corti. <b>Cauldron-Made</b> è chi è uscito vivo dal Calderone, con qualcosa in più e qualcosa in meno.</p></div>"}, {"id": "stagione", "num": "IX", "t": "La Corte e la Stagione", "sub": "Seguiti, incarichi, la scalata della Precedenza", "html": "<blockquote>Un ballo dura una notte. Una Stagione, tre balli. Una reputazione, finché qualcuno non sbaglia.</blockquote><h3>Il Seguito</h3><p>I personaggi lavorano in gruppo: un <b>Seguito</b> è una compagnia di due-cinque personaggi al servizio della stessa Corte (o del Trono). Ha un nome, un capo e un luogo dove ritrovarsi, e si registra nella sezione <i>I Seguiti</i>. Un personaggio può stare in un solo Seguito alla volta, ma nessuno vieta di tradirlo.</p><h3>La Forza della Corte</h3><p>Servire una Corte ha un vantaggio: una volta per incarico il Seguito può usare la <b>Forza</b> della sua Corte (Favore, Ricchezza, Armi, Scorte, Ingegno, Sapere, Passaggi, Segreti) per migliorare di un grado la posizione o l'effetto di un'azione, se ha senso nella storia.</p><h3>Gli incarichi</h3><p>Un <b>incarico</b> è una missione affidata dalla Corte o dal Trono: portare un messaggio, rubare una lettera, vincere un duello, combinare un fidanzamento, scoprire chi ha avvelenato il vino. Si apre una giocata con il titolo dell'incarico e il tag di sezione. Si comincia con un <b>tiro d'apertura</b>: un dado per il piano, uno per la preparazione, e il più alto stabilisce la posizione di partenza.</p><p>Ogni Stagione un Seguito può portare a termine <b>tre incarichi</b>. Gli altri giochi sono liberi: la vita di corte non si ferma mai.</p><h3>L'Ascesa e la Precedenza</h3><p>Ogni Corte ha un <b>orologio dell'Ascesa</b> da 12 spicchi. Un incarico riuscito lo fa avanzare di 1, uno brillante di 2; uno fallito in modo clamoroso lo fa tornare indietro. A fine Stagione, la Corte che ha riempito l'orologio sale di un posto nella <b>Precedenza</b> e scavalca quella sopra di lei; l'orologio riparte da zero.</p><p>La Precedenza attuale è sempre in prima pagina, sotto <i>La Precedenza</i>.</p><h3>La Stagione e i balli</h3><p>Ogni stagione dell'anno vero è una Stagione a corte. La Corte ospite la apre e la chiude con un ballo, narrato dallo staff: gli eventi dove si incontrano tutti, si combinano gli intrighi e si raccolgono gli Scandali. Le feste fisse sono:</p><div class=\"um-tw\"><table><thead><tr><th>Festa</th><th>Quando</th><th>Chi la ospita</th></tr></thead><tbody><tr><td>Il Solstizio d'Inverno</td><td>21 dicembre</td><td>Inverno</td></tr><tr><td>Nynsar, la festa della semina</td><td>20 marzo</td><td>Primavera</td></tr><tr><td>Calanmai</td><td>30 aprile</td><td>Primavera</td></tr><tr><td>Il Solstizio d'Estate</td><td>21 giugno</td><td>Estate</td></tr><tr><td>Il Ballo del Raccolto</td><td>22 settembre</td><td>Autunno</td></tr><tr><td>La Notte dei Veli</td><td>31 ottobre</td><td>Autunno</td></tr></tbody></table></div><h3>Corone</h3><p>La moneta di Prythian è la <b>corona</b> d'oro. I personaggi ne hanno qualcuna nella scheda; gli incarichi ne fanno guadagnare, i vizi e le cadute ne fanno perdere. A corte, però, valgono di più i <b>favori</b>: chi te ne deve uno è una moneta che nessuno può rubarti.</p>"}, {"id": "cuori", "num": "X", "t": "Cuori", "sub": "L'amore, il desiderio e il legame", "html": "<blockquote>A Valcorona si sposa per alleanza e si ama per rovina.</blockquote><h3>L'Amato</h3><p>Ogni personaggio può avere un <b>Amato</b> o un'<b>Amata</b>: la persona a cui pensa quando non dovrebbe. Può essere un altro personaggio (con il consenso del suo giocatore) o un personaggio dello staff. Se ne può avere uno solo alla volta; cambiarlo costa sempre qualcosa.</p><h3>L'orologio del cuore</h3><p>Ogni coppia ha un <b>orologio del cuore</b> da 6 spicchi. Avanza nelle scene in cui l'amore cresce: una confessione, un rischio corso per l'altro, una notte rubata. Si segna con il tag <i>[cuore +1]</i>.</p><p>Quando è pieno, il personaggio ottiene <b>3 Ardore</b> e l'orologio riparte. L'Ardore si spende così:</p><ul><li><b>+1 dado</b> quando agisci per l'Amato o al suo fianco;</li><li><b>togli 2 Tensione</b> passando una scena con lui o con lei;</li><li><b>resisti al posto suo</b> a una conseguenza, se sei nella scena.</li></ul><p>Se l'Ardore finisce mentre ne avresti bisogno, o se lo spendi per ferire l'Amato, nasce un <b>intreccio</b>: una complicazione romantica che lo staff (o l'altro giocatore) ti mette davanti.</p><h3>Il legame tra compagni</h3><p>Il legame è il destino, non una scelta. Per averlo serve che l'orologio del cuore di una coppia si sia riempito <b>tre volte</b> e il permesso dello staff. Una volta accettato, i compagni si sentono a distanza, possono parlarsi nella mente nelle emergenze e resistono l'uno per l'altra con +1 dado. Il legame non si spezza, nemmeno con un'altra persona. Per questo, a corte, fa così paura.</p>"}, {"id": "scheda", "num": "XI", "t": "La scheda", "sub": "Come presentarsi a corte", "html": "<blockquote>Chi non è nel Libro d'Oro, a Valcorona non esiste.</blockquote><p>La scheda si scrive in un messaggio solo, nella sezione <b>In attesa d'udienza</b>, copiando il modello qui sotto. Ogni riga ha il suo nome seguito dai due punti: il forum la legge e la trasforma in una pagina del Libro d'Oro. Il titolo della discussione è il <b>nome del personaggio</b>; la descrizione è la sua <b>Corte</b>.</p><ul><li>I punti delle azioni sono numeri da 0 a 4.</li><li>Le abilità si separano con una barra verticale ( | ).</li><li><i>Ritratto</i> è l'indirizzo di un'immagine verticale (almeno 300 pixel di larghezza).</li><li>Le sezioni lunghe (Aspetto, Carattere, Storia) possono andare a capo quante volte vuoi.</li></ul>[[modello]]<h3>Dopo l'approvazione</h3><p>Lo staff controlla la scheda, chiede eventuali correzioni nella discussione e, quando è tutto a posto, la sposta nel <b>Libro d'Oro</b> con il sigillo. Da quel momento il forum mostra il tuo ritratto e i tuoi numeri accanto a ogni messaggio di gioco.</p>"}];
   function wCorti() {
     return '<div class="um-bk-corti">' + CORTI.map(function (c) {
       return '<article class="um-bk-c" style="--c:' + c.col + ";--img:url('" + c.img + "')\"><div class=\"um-bk-ci\"><i></i><span>" + (c.tipo === "sole" ? "Corte del sole" : "Corte della stagione") + "</span></div>" +
         '<div class="um-bk-cb"><h4>' + esc(c.n) + '</h4><p class="um-bk-cm">« ' + esc(c.motto) + " »</p>" +
         "<dl><div><dt>Chi regna</dt><dd>" + esc(c.sig) + "</dd></div><div><dt>Forza</dt><dd><b>" + esc(c.forza) + "</b>: " + esc(c.ft) + "</dd></div>" +
         "<div><dt>La terra</dt><dd>" + esc(c.terra) + "</dd></div><div><dt>La magia</dt><dd>" + esc(c.magia) + "</dd></div>" +
-        "<div><dt>Sotto la Montagna</dt><dd>" + esc(c.ala) + "</dd></div><div><dt>Che cosa vuole</dt><dd>" + esc(c.vuole) + "</dd></div></dl></div></article>";
+        "<div><dt>A Valcorona</dt><dd>" + esc(c.ala) + "</dd></div><div><dt>Che cosa vuole</dt><dd>" + esc(c.vuole) + "</dd></div></dl></div></article>";
     }).join("") + "</div>";
   }
   function wAzioni() {
@@ -1505,7 +1667,7 @@
      ====================================================================== */
   function footer() {
     var f = $(".footer");
-    var credit = el("div", "um-foot", emblem() + '<p><b>Prythian</b> · la corte sotto la Montagna</p>' +
+    var credit = el("div", "um-foot", emblem() + '<p><b>Prythian</b> · Valcorona, la città tra le montagne</p>' +
       '<p class="um-foot-s">Gioco amatoriale ispirato ad <i>A Court of Thorns and Roses</i> di Sarah J. Maas. Sistema adattato da <i>Court of Blades</i> (A Couple of Drakes), Forged in the Dark. ' +
       'Foto da Unsplash e Pinterest. Codice di Skylark.</p><button type="button" class="um-theme"></button>');
     if (f) f.parentNode.insertBefore(credit, f); else d.body.appendChild(credit);
@@ -1526,6 +1688,6 @@
   UM.registry = registry;
   UM.sheet = sheet;
   UM.openBook = openBook;
-  UM.refresh = function () { store.wipe("sh:"); store.del("reg"); location.reload(); };
+  UM.refresh = function () { store.wipe("s2:"); store.del("reg2"); location.reload(); };
   ready(start);
 })();
