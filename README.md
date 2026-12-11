@@ -28,7 +28,7 @@ IBM Plex Mono (etichette), Source Sans 3. Lo stemma (una stella sopra la città 
 | File | Che cosa fa |
 | --- | --- |
 | `um-boot.js` | Si carica per primo: tema, ora di Valcorona, porte chiuse per chi non ha un account. |
-| `um.js` | Il motore: barra, Carnet e ricerca (Ctrl K), binario di icone, prima pagina (copertina, striscia della città, Dal Trono e ultime giocate, i capitoli: Vestibolo, Libro d'Oro con i volti, Valcorona, le otto Corti in ordine di Precedenza, Oltre Prythian), testate delle sale, Libro d'Oro e schede, giocate con dadi, Tensione, ferite e orologi, il riepilogo della scena, il Ventaglio dei tag, il Cerimoniale. |
+| `um.js` | Il motore: barra, Carnet e ricerca (Ctrl K), binario di icone, prima pagina (copertina, striscia della città, i capitoli: Vestibolo, Libro d'Oro con i volti, le otto Corti intorno a Valcorona, Oltre Prythian, Fuori dal gioco), testate delle sale, Libro d'Oro e schede, giocate con dadi, Tensione, ferite e orologi, il riepilogo della scena, il Ventaglio dei tag, il Cerimoniale. |
 | `um.css` | La grafica, anche delle pagine di ForumFree (profilo, messenger, editor, utenti, ricerca). |
 | `src/` | I sorgenti: `tools/build.py` li unisce in `um.js` e `um.css`. |
 | `content/cerimoniale.md` | Il manuale, in italiano: lo script lo trasforma nel libro. |
