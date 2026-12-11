@@ -1,6 +1,6 @@
 
   /* ======================================================================
-     LA CORNICE: barra, Carnet, tema, ora della Montagna
+     LA CORNICE: barra, Carnet, ricerca, tema, ora di Valcorona
      ====================================================================== */
   function me() {
     var a = $('.menuwrap a[class^="user"]');
@@ -28,32 +28,57 @@
   }
 
   function frame() {
-    var u = me();
+    var u = me(), now = new Date(), host = stagioneDi(now);
     var nav = el("div", "um-nav",
       '<button type="button" class="um-nav-i um-nav-carnet" data-um-open="carnet" title="Il Carnet: tutte le sale">' + icon("fan") + "<span>Carnet</span></button>" +
-      '<a class="um-nav-i" href="/" title="La prima pagina">' + icon("home") + "<span>La Montagna</span></a>" +
       '<a class="um-nav-i" href="' + fHref("cerimoniale") + '" data-um-book="" title="Il manuale">' + icon("book") + "<span>Cerimoniale</span></a>" +
       '<a class="um-nav-i" href="' + fHref("libro") + '" title="Le schede approvate">' + icon("crown") + "<span>Libro d'Oro</span></a>");
-    var logo = el("a", "um-logo", emblem() + "<span><b>Prythian</b><small>la corte sotto la Montagna</small></span>");
+    var logo = el("a", "um-logo", emblem() + "<span><b>Prythian</b><small>Valcorona, la città tra le montagne</small></span>");
     logo.href = "/";
+    logo.title = "La prima pagina";
+    var when = el("span", "um-when", "anno " + annoDi(now) + '<i style="color:' + host.col + '">✦</i>' + esc(host.b));
+    var find = el("button", "um-find", icon("search") + "<span>Cerca…</span><kbd>Ctrl K</kbd>");
+    find.type = "button";
+    find.setAttribute("data-um-find", "");
+    find.title = "Cerca una sala, un personaggio, un capitolo";
     var mw = $(".menuwrap:not(.Ghost)");
     if (mw) {
       mw.classList.add("um-mw");
-      mw.insertBefore(nav, mw.firstChild);
-      mw.appendChild(logo);
+      mw.insertBefore(logo, mw.firstChild);
+      mw.insertBefore(when, logo.nextSibling);
+      mw.insertBefore(nav, when.nextSibling);
+      mw.appendChild(find);
       var th = el("button", "um-theme um-theme-mini", "");
       th.type = "button";
       mw.appendChild(th);
     }
     $$(".menuwrap.um-mw > ul.left > li > a").forEach(function (a) {
-      if ($(".nick", a)) return;
-      var t = a.textContent.trim(), k = /messenger|messaggi/i.test(t) ? "mail" : /discussion/i.test(t) ? "chat" : /notific/i.test(t) ? "bell" : /amministr|pannello/i.test(t) ? "key" : "";
+      if ($(".nick", a) || /^user\d/.test(a.className)) { a.parentNode.classList.add("um-li-me"); return; }
+      var t = a.textContent.trim(), k = /messenger|messaggi/i.test(t) ? "mail" : /discussion/i.test(t) ? "chat" : /notific/i.test(t) ? "bell" : /amministr|pannello/i.test(t) ? "key" : /moderaz/i.test(t) ? "seal" : "";
       if (!k) return;
-      a.title = t;
+      a.title = t.replace(/\d+/g, "").trim();
       a.classList.add("um-ffi");
       Array.prototype.slice.call(a.childNodes).forEach(function (n) { if (n.nodeType === 3 && n.nodeValue.trim()) { var sp = el("span", "um-fft", esc(n.nodeValue.trim())); n.replaceWith(sp); } });
       a.insertAdjacentHTML("afterbegin", icon(k));
     });
+    /* chi gioca: il ritratto del primo personaggio nel Libro d'Oro, altrimenti l'avatar */
+    var meA = $(".menuwrap.um-mw li.um-li-me > a");
+    if (meA && u) {
+      var av = $(".avatar img", meA), pic = el("span", "um-me-pic", av ? '<img src="' + esc(av.getAttribute("src")) + '" alt="">' : "");
+      var tx = el("span", "um-me-t", "<small>Ospite</small><b>" + esc(u.nick) + "</b>");
+      meA.insertBefore(tx, meA.firstChild);
+      meA.insertBefore(pic, meA.firstChild);
+      registry().then(function (reg) {
+        var mine = reg.byUser[u.id] || reg.byNick[norm(u.nick)] || [];
+        if (!mine.length) return null;
+        return sheet(mine[0].tid);
+      }).then(function (c) {
+        if (!c) return;
+        $("small", tx).textContent = "Gioca come";
+        $("b", tx).textContent = c.nome;
+        if (c.ritratto) pic.innerHTML = '<img src="' + esc(c.ritratto) + '" alt="">';
+      }).catch(function () {});
+    }
     var up = el("a", "", icon("up"));
     up.id = "um-up"; up.href = "#"; up.title = "Torna su";
     up.onclick = function (e) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); };
@@ -74,27 +99,55 @@
     c.innerHTML = '<div class="um-cn-card"><button type="button" class="um-x" data-um-close title="Chiudi">' + icon("x") + "</button>" +
       '<header class="um-cn-h">' + emblem() + '<p class="um-k">ogni ballo ha il suo ordine</p><h2>Il Carnet</h2></header>' +
       '<form class="um-cn-s" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">' + icon("search") +
-      '<input type="search" name="q" placeholder="Cerca un nome, una sala, un segreto…" aria-label="Cerca nel forum"><input type="hidden" name="as_sitesearch" value="' + esc(location.hostname) + '"></form>' +
+      '<input type="search" name="q" placeholder="Cerca una sala, un personaggio, un capitolo…" aria-label="Cerca nel forum" autocomplete="off"><input type="hidden" name="as_sitesearch" value="' + esc(location.hostname) + '"><kbd>Invio: cerca nei messaggi</kbd></form>' +
+      '<div class="um-cn-r" hidden></div>' +
       '<div class="um-cn-l">' + groups + "</div>" +
-      '<footer class="um-cn-f"><a href="/">' + icon("home") + "La Montagna</a>" +
+      '<footer class="um-cn-f"><a href="/">' + icon("home") + "La prima pagina</a>" +
       '<a href="' + fHref("cerimoniale") + '" data-um-book="">' + icon("book") + "Il Cerimoniale</a>" +
       '<a href="/?act=Members">' + icon("users") + "Gli iscritti</a>" +
       '<a href="/?act=Online">' + icon("eye") + "Chi c'è</a>" +
       (u ? '<a href="/?act=Msg&amp;CODE=01">' + icon("feather") + "Messaggi</a>" : '<a href="/?act=Login">' + icon("key") + "Entra</a>") +
       '<button type="button" class="um-theme"></button></footer></div>';
     d.body.appendChild(c);
+    /* la ricerca nel Carnet: sale, personaggi e capitoli, mentre scrivi */
+    var qIn = $(".um-cn-s input[name=q]", c), res = $(".um-cn-r", c), lst = $(".um-cn-l", c), REG = null;
+    function find(q) {
+      q = norm(q);
+      if (!q) { res.hidden = true; lst.hidden = false; return; }
+      if (!REG) { REG = []; registry().then(function (r) { REG = r.list || []; find(qIn.value); }).catch(function () {}); }
+      var hits = [];
+      Object.keys(SEC).forEach(function (k) { var s = SEC[k]; if (s.id && (norm(s.n).indexOf(q) >= 0 || norm(s.s).indexOf(q) >= 0)) hits.push(['<a href="' + fHref(k) + '"' + (s.col ? ' style="--c:' + s.col + '"' : "") + ">" + (s.corte ? '<i class="um-dot"></i>' : icon(s.ic)) + "<span>" + esc(s.n) + "<small>" + esc(s.s) + "</small></span></a>", "Sale"]); });
+      (REG || []).forEach(function (x) { if (norm(x.title).indexOf(q) >= 0 || norm(x.desc).indexOf(q) >= 0) hits.push(['<a href="/?t=' + x.tid + '">' + icon("crown") + "<span>" + esc(x.title) + "<small>" + esc(x.desc || "dal Libro d'Oro") + "</small></span></a>", "Personaggi"]); });
+      LIBRO.forEach(function (ch) { if (norm(ch.t + " " + ch.sub).indexOf(q) >= 0) hits.push(['<a href="' + fHref("cerimoniale") + "#c-" + ch.id + '" data-um-book="' + ch.id + '">' + icon("book") + "<span>" + esc(ch.num + ". " + ch.t) + "<small>" + esc(ch.sub) + "</small></span></a>", "Nel Cerimoniale"]); });
+      var by = {};
+      hits.forEach(function (h) { (by[h[1]] = by[h[1]] || []).push(h[0]); });
+      res.innerHTML = Object.keys(by).map(function (g) { return '<section><h3 class="um-k">' + g + "</h3>" + by[g].slice(0, 8).join("") + "</section>"; }).join("") +
+        '<p class="um-cn-g2">' + (hits.length ? "" : "Nessuna sala, nessun nome. ") + "Premi <b>Invio</b> per cercare «" + esc(qIn.value) + "» in tutti i messaggi.</p>";
+      res.hidden = false; lst.hidden = true;
+    }
+    qIn.addEventListener("input", function () { find(qIn.value); });
+    function openCarnet(focus) {
+      H.classList.add("um-carnet-on");
+      if (focus) setTimeout(function () { qIn.focus({ preventScroll: true }); qIn.select(); }, 200);
+    }
 
     function close() { H.classList.remove("um-carnet-on"); }
     d.addEventListener("click", function (e) {
       var o = e.target.closest("[data-um-open]");
-      if (o) { e.preventDefault(); H.classList.toggle("um-carnet-on"); if (H.classList.contains("um-carnet-on")) setTimeout(function () { var i = $(".um-cn-s input", c); if (i && innerWidth > 800) i.focus({ preventScroll: true }); }, 250); return; }
+      if (o) { e.preventDefault(); if (H.classList.contains("um-carnet-on")) close(); else openCarnet(innerWidth > 800); return; }
+      if (e.target.closest("[data-um-find]")) { e.preventDefault(); openCarnet(true); return; }
       if (e.target.closest("[data-um-close]") || e.target === c) { close(); return; }
       var bk = e.target.closest("[data-um-book]");
       if (bk && param("f") !== S.cerimoniale) { e.preventDefault(); close(); openBook(bk.getAttribute("data-um-book")); return; }
       var th = e.target.closest(".um-theme");
       if (th) { theme(H.classList.contains("um-candele") ? "ossidiana" : "candele"); }
     });
-    d.addEventListener("keydown", function (e) { if (e.key === "Escape") { close(); closeBook(); } });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { close(); closeBook(); return; }
+      var typing = /input|textarea|select/i.test((e.target && e.target.tagName) || "") || (e.target && e.target.isContentEditable);
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === "k" || e.key === "K")) { e.preventDefault(); if (H.classList.contains("um-carnet-on")) close(); else openCarnet(true); }
+      else if (e.key === "/" && !typing && !H.classList.contains("um-carnet-on")) { e.preventDefault(); openCarnet(true); }
+    });
     theme();
     setOra();
     setInterval(setOra, 60000);

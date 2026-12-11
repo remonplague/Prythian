@@ -132,7 +132,7 @@
     }
     if (kind === "scintilla") {
       var ck = findCorte(args);
-      return '<span class="um-chip um-chip-s"' + (ck ? ' style="--c:' + ck.col + '"' : "") + ">" + icon("star") + "Scintilla " + (ck ? (ck.tipo === "sole" ? "del" : "della") + " " + esc(ck.b) : esc(args.trim())) + "</span>";
+      return '<span class="um-chip um-chip-s"' + (ck ? ' style="--c:' + ck.col + '"' : "") + ">" + icon("star") + "Scintilla " + (ck ? esc(ck.n.replace(/^Corte /, "")) : esc(args.trim())) + "</span>";
     }
     if (kind === "richiamo") {
       m = args.match(/([+-]?\d+)/);
@@ -176,37 +176,80 @@
       nick: nk ? nk.textContent.trim() : "", userHref: nk ? nk.getAttribute("href") : "",
       avatar: av ? av.getAttribute("src") : "", group: (($(".u_group dd", li) || {}).textContent || "").trim(),
       posts: (($(".u_posts dd", li) || {}).textContent || "").trim(),
-      when: (($(".when", li) || {}).textContent || "").replace(/Inviato il/i, "").trim(), tools: $(".mini_buttons.rt", li) || $(".mini_buttons", li)
+      when: (($(".when", li) || {}).textContent || "").replace(/Inviato il/i, "").trim(), tools: $(".mini_buttons.rt", li) || $(".mini_buttons", li),
+      len: ((postBody(li) || {}).textContent || "").replace(TAG, "").replace(/\s+/g, " ").trim().length
     };
   }
-  function cardShell(post, cls, html) {
-    var w = el("div", "um-pc " + cls, html);
-    var tb = $(".um-pc-tools", w);
-    if (tb && post.tools) tb.appendChild(post.tools);
-    var tbl = $(":scope > table", post.li);
-    post.li.insertBefore(w, tbl);
-    post.li.classList.add("um-post");
-    return w;
+  /* il messaggio come in Avatar ed Excelsior: la testata, il personaggio a sinistra, il racconto a destra */
+  function cardShell(post, cls, aside, label) {
+    var li = post.li, tbl = $(":scope > table", li);
+    var head = el("div", "um-ph", '<span class="um-ph-w">' + (label ? label + " <i>✦</i> " : "Inviato il ") + esc(post.when) + "</span>" +
+      '<span class="um-ph-r"><span class="um-pc-tools"></span></span>');
+    if (post.tools) $(".um-pc-tools", head).appendChild(post.tools);
+    li.insertBefore(head, tbl);
+    if (aside) { var w = el("aside", "um-pa " + cls, aside); li.insertBefore(w, tbl); }
+    li.classList.add("um-post");
+    if (!aside) li.classList.add("um-post-wide");
+    return head;
+  }
+  function staffOf(post) { return /amministr|moderat|staff/i.test(post.group || "") ? '<em>' + esc(/moderat/i.test(post.group) ? "Mod" : "Staff") + "</em>" : ""; }
+  function accLine(post) {
+    return '<a class="um-pa-acc" href="' + esc(post.userHref) + '">' + (post.avatar ? '<img src="' + esc(post.avatar) + '" alt="">' : "") +
+      "<span>Interpretato da <b>" + esc(post.nick) + "</b></span>" + staffOf(post) + "</a>";
   }
   function accountCard(post) {
-    cardShell(post, "um-pc-acc",
-      '<a class="um-pc-av" href="' + esc(post.userHref) + '">' + (post.avatar ? '<img src="' + esc(post.avatar) + '" alt="">' : "<b>" + esc(post.nick.charAt(0)) + "</b>") + "</a>" +
-      '<div class="um-pc-d"><a class="um-pc-nk" href="' + esc(post.userHref) + '">' + esc(post.nick) + '</a><span class="um-tags"><em>' + esc(post.group || "Ospite") + "</em><em>" + esc(post.posts || "0") + " messaggi</em><em>" + esc(post.when) + "</em></span></div>" +
-      '<div class="um-pc-tools"></div>');
+    cardShell(post, "um-pa-acc-only",
+      '<a class="um-pa-pic um-pa-sq" href="' + esc(post.userHref) + '">' + (post.avatar ? '<img src="' + esc(post.avatar) + '" alt="" loading="lazy">' : "<b>" + esc(post.nick.charAt(0)) + "</b>") + "</a>" +
+      '<div class="um-pa-n"><a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a><small>" + esc(post.group || "Ospite") + "</small></div>" +
+      '<p class="um-pa-m">' + esc(post.posts || "0") + " messaggi" + staffOf(post) + "</p>");
   }
   function slimCard(post, what) {
-    cardShell(post, "um-pc-slim", '<span class="um-k">' + esc(what || "Scritto da") + ' <a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a> <i>✦</i> " + esc(post.when) + '</span><div class="um-pc-tools"></div>');
+    cardShell(post, "", "", esc(what || "Scritto da") + ' <a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a>");
   }
-  function gameCard(post) {
-    var c = post.c, p = post.p, v = c ? VK[c.vk] : null;
-    var hurt = p && p.ferite.length ? '<div class="um-pc-hurt">' + p.ferite.slice(-3).map(function (f) { return '<span class="um-f' + f.l + '">' + ["", "lieve", "seria", "grave", "mortale"][f.l] + (f.t ? ": " + esc(f.t) : "") + "</span>"; }).join("") + "</div>" : "";
-    cardShell(post, "um-pc-game",
-      '<a class="um-pc-art" href="' + (c ? "/?t=" + c.tid : esc(post.userHref)) + '">' + (c ? oval(c, "um-oval-m") : '<span class="um-oval um-oval-m um-oval-0"><b>' + esc(post.nick.charAt(0)) + "</b></span>") + "</a>" +
-      '<div class="um-pc-n"><b>' + esc(c ? c.nome : post.nick) + "</b><small>" + esc(c ? (c.titolo || corteName(c)) : "nessuna scheda nel Libro d'Oro") + "</small>" +
-      (c ? '<span class="um-pc-c" style="--c:' + charCol(c) + '"><i class="um-dot"></i>' + esc(corteName(c)) + (v ? " · " + esc(v.n) : "") + "</span>" : "") + "</div>" +
-      (c ? '<div class="um-pc-st"><span class="um-k">Tensione</span>' + tensPips(post.after ? post.after.tens : p.tens) + hurt + "</div>" : "") +
-      '<div class="um-pc-f"><span>interpretato da <a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a></span><span>" + esc(post.when) + '</span><div class="um-pc-tools"></div></div>');
-    if (c) post.li.style.setProperty("--c", charCol(c));
+  function tensBar(n) {
+    var s = "";
+    for (var i = 0; i < 9; i++) s += '<i class="' + (i < n ? "on" : "") + (i >= 6 ? " hot" : "") + '"></i>';
+    return '<span class="um-bar9" title="Tensione ' + n + '/9">' + s + "</span>";
+  }
+  function gameCard(post, idx, place) {
+    var c = post.c, p = post.p, v = c ? VK[c.vk] : null, tens = post.after ? post.after.tens : p ? p.tens : 0, col = c ? charCol(c) : "";
+    var ck = c ? CK[c.ck] : null;
+    var hurt = p && p.ferite.length ? '<p class="um-pa-hurt">' + p.ferite.slice(-2).map(function (f) { return '<span class="um-f' + f.l + '">' + icon("sword") + ["", "lieve", "seria", "grave", "mortale"][f.l] + (f.t ? ": " + esc(f.t) : "") + "</span>"; }).join("") + "</p>" : "";
+    var aside = c ?
+      '<a class="um-pa-pic" href="/?t=' + c.tid + '">' + (c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "<b>" + esc(c.nome.charAt(0)) + "</b>") +
+        '<span class="um-pa-crest" title="' + esc(corteName(c)) + '">' + (ck ? icon("star") : emblem()) + "</span></a>" +
+      '<div class="um-pa-n"><a href="/?t=' + c.tid + '">' + esc(c.nome) + "</a><small>" + esc(corteName(c)) + (v ? " · " + esc(v.n) : "") + "</small></div>" +
+      (c.titolo ? '<p class="um-pa-ti">' + esc(c.titolo) + "</p>" : "") +
+      '<div class="um-pa-at">' + ATTR.map(function (a) { return "<div><b>" + (c.attr[a.k] || 0) + "</b><small>" + a.n + "</small></div>"; }).join("") + "</div>" +
+      '<div class="um-pa-tn"><span>Tensione</span><b>' + tens + "/9</b>" + tensBar(tens) + "</div>" + hurt +
+      (p && (p.scandali.length || num(c.scandali && c.sc ? c.sc.length : 0)) ? '<p class="um-pa-sc">' + icon("mask") + (c.sc.length + p.scandali.length) + " Scandal" + (c.sc.length + p.scandali.length === 1 ? "o" : "i") + "</p>" : "") +
+      accLine(post)
+      :
+      '<a class="um-pa-pic" href="' + esc(post.userHref) + '">' + (post.avatar ? '<img src="' + esc(post.avatar) + '" alt="" loading="lazy">' : "<b>" + esc(post.nick.charAt(0)) + "</b>") + "</a>" +
+      '<div class="um-pa-n"><a href="' + esc(post.userHref) + '">' + esc(post.nick) + "</a><small>Nessuna scheda nel Libro d'Oro</small></div>" + accLine(post);
+    cardShell(post, "um-pa-game", aside);
+    if (col) post.li.style.setProperty("--c", col);
+    /* il piede del racconto: il numero e il luogo */
+    var tc = post.td && post.td.closest("table.color");
+    if (tc) {
+      post.td.classList.add("um-narr");
+      tc.parentNode.insertBefore(el("div", "um-pf", '<span class="um-pf-n">N° <b>' + idx + "</b></span><i></i>" + (place ? '<span class="um-pf-l">' + icon("pin") + esc(place) + "</span>" : "")), tc.nextSibling);
+    }
+  }
+  /* le battute tra «caporali» o “virgolette” in grassetto chiaro, come nei romanzi */
+  function voices(td) {
+    if (!td) return;
+    var w = d.createTreeWalker(td, NodeFilter.SHOW_TEXT, null), nodes = [], n;
+    while ((n = w.nextNode())) if (/[«“"]/.test(n.nodeValue)) nodes.push(n);
+    nodes.forEach(function (t) {
+      var par = t.parentNode;
+      if (!par || par.closest(".um-roll,.um-chip,.um-oro,a,code,pre,.quote,.code,.um-say")) return;
+      var html = esc(t.nodeValue).replace(/(«[^»]{1,900}»|“[^”]{1,900}”|&quot;[^&\n]{1,900}?&quot;)/g, '<span class="um-say">$1</span>');
+      if (html.indexOf("um-say") < 0) return;
+      var sp = el("span", "", html);
+      while (sp.firstChild) par.insertBefore(sp.firstChild, t);
+      par.removeChild(t);
+    });
   }
   function charOf(post, reg) {
     var list = reg.byUser[post.uid] || reg.byNick[norm(post.nick)] || [];
@@ -228,26 +271,33 @@
     for (var x = 0; x < st; x += step) list.push(x);
     return Promise.all(list.map(function (s) { return getDoc("/?t=" + tid + "&st=" + s).catch(function () { return null; }); }));
   }
-  function statePanel(t, g) {
+  function statePanel(t, g, info) {
     var list = g.order.map(function (k) { return g.pg[k]; }).filter(function (p) { return p.known; });
     var clocks = Object.keys(g.clocks);
-    if (!list.length && !clocks.length) return;
-    var box = el("section", "um-state", '<header><span class="um-k">lo stato della scena</span><small>La Tensione parte da quella della scheda e cambia con i tag dei messaggi.</small></header>' +
-      '<div class="um-state-l">' + list.map(function (p) {
-        return '<a class="um-state-p" href="/?t=' + p.c.tid + '" style="--c:' + charCol(p.c) + '">' + oval(p.c, "um-oval-s") + "<div><b>" + esc(p.name) + "</b>" + tensPips(p.tens) +
+    var facts = [["pin", "Luogo", info.place || "—"], ["calendar", "Iniziata", info.first || "—"], ["feather", "Messaggi", String(info.count || 0)], ["clock", "Ultimo", info.last || "—"]];
+    var box = el("section", "um-sum", '<header class="um-sum-h"><span class="um-badge">Riepilogo</span><h3>La scena</h3><small>La Tensione parte da quella della scheda e cambia con i tag dei messaggi.</small></header>' +
+      '<div class="um-sum-f">' + facts.map(function (f) { return "<div>" + icon(f[0]) + "<span>" + f[1] + "</span><b>" + esc(f[2]) + "</b></div>"; }).join("") + "</div>" +
+      (list.length ? '<div class="um-sum-who">' + list.map(function (p) {
+        var v = VK[p.c.vk];
+        return '<a class="um-sum-p" href="/?t=' + p.c.tid + '" style="--c:' + charCol(p.c) + '"><span class="um-sum-pic">' + (p.c.ritratto ? '<img src="' + esc(p.c.ritratto) + '" alt="" loading="lazy">' : "") + "</span>" +
+          '<span class="um-sum-id"><b>' + esc(p.name) + "</b><small>" + esc(corteName(p.c)) + (v ? " · " + esc(v.n) : "") + "</small>" +
+          "<em>" + (info.per[p.key] || 0) + " " + ((info.per[p.key] || 0) === 1 ? "messaggio" : "messaggi") + "</em></span>" +
+          '<span class="um-sum-st"><span>Tensione ' + p.tens + "/9</span>" + tensBar(p.tens) +
           (p.ferite.length ? '<small class="um-f' + p.ferite[p.ferite.length - 1].l + '">' + p.ferite.length + (p.ferite.length === 1 ? " ferita" : " ferite") + "</small>" : "") +
-          (p.ardore ? "<small>Ardore " + p.ardore + "</small>" : "") + (p.scandali.length ? "<small>+" + p.scandali.length + " Scandalo</small>" : "") + "</div></a>";
-      }).join("") + "</div>" + (clocks.length ? '<div class="um-state-c">' + clocks.map(function (k) { return clockHTML(k, g.clocks[k].v, g.clocks[k].m); }).join("") + "</div>" : ""));
-    var hd = $(".um-th", t);
-    t.insertBefore(box, hd ? hd.nextSibling : t.firstChild);
+          (p.ardore ? "<small>Ardore " + p.ardore + "</small>" : "") + (p.scandali.length ? "<small>+" + p.scandali.length + " Scandalo</small>" : "") + "</span></a>";
+      }).join("") + "</div>" : "") +
+      (clocks.length ? '<div class="um-sum-c"><span class="um-k">Gli orologi</span>' + clocks.map(function (k) { return clockHTML(k, g.clocks[k].v, g.clocks[k].m); }).join("") + "</div>" : ""));
+    var list0 = $("ol.List, ol.list", t), host = list0 ? list0.closest(".skin_tbl") || list0 : null;
+    if (host && host.parentNode) host.parentNode.insertBefore(box, host.nextSibling); else t.appendChild(box);
   }
   function topicHead(t, sec) {
     var h1 = $(".mback_center h1", t) || $(".mtitle h1", t);
     var title = h1 ? h1.textContent.trim() : d.title;
     var ds = $(".mback_center .desc, .mtitle .desc, .mback_center h2", t);
-    var s = secOf(sec);
-    var hd = el("header", "um-th", "");
-    hd.innerHTML = proscenio(sec, title, ds && ds.textContent.trim() ? ds.textContent.trim() : "", true).replace(/^<section/, "<div").replace(/<\/section>$/, "</div>");
+    var s = secOf(sec), cat = s ? CATOF[s.k] : null;
+    var hd = el("header", "um-th", '<div class="um-th-img" style="--img:url(\'' + (s ? s.img : CITTA.img) + '\')"><span class="um-k">' + esc(cat ? cat.n : "Prythian") + "</span></div>" +
+      '<div class="um-th-t"><a class="um-th-s" href="' + (s ? fHref(s.k) : "/") + '">' + (s && s.corte ? '<i class="um-dot"></i>' : icon(s ? s.ic : "home")) + esc(s ? s.n : "Prythian") + "</a>" +
+      "<h1>" + esc(title) + "</h1>" + (ds && ds.textContent.trim() ? "<p>" + esc(ds.textContent.trim()) + "</p>" : "") + "</div>");
     if (s && s.col) hd.style.setProperty("--c", s.col);
     t.insertBefore(hd, t.firstChild);
   }
@@ -296,7 +346,7 @@
     gameTopic(t, posts, st);
   }
   function gameTopic(t, posts, st) {
-    var g = new Giocata();
+    var g = new Giocata(), SEC0 = secOf(topicSection()), INFO = { place: SEC0 ? SEC0.n : "", per: {}, count: posts.length, first: "", last: "" };
     t.classList.add("um-loading");
     registry().then(function (reg) {
       return (st > 0 ? prevPages(st) : Promise.resolve([])).then(function (docs) {
@@ -305,7 +355,12 @@
         var everyone = older.concat(posts);
         return Promise.all(everyone.map(function (p) { return charOf(p, reg).then(function (c) { p.c = c; }); })).then(function () {
           older.forEach(function (p) { runPost(p, g, false); });
-          posts.forEach(function (p) { runPost(p, g, true); gameCard(p); });
+          var place = SEC0 ? SEC0.n : "";
+          posts.forEach(function (p, i) { runPost(p, g, true); voices(p.td); gameCard(p, st + i + 1, place); });
+          everyone.forEach(function (p) { if (p.p) INFO.per[p.p.key] = (INFO.per[p.p.key] || 0) + 1; });
+          INFO.count = everyone.length;
+          INFO.first = everyone.length && st === 0 ? short(everyone[0].when) : older.length ? short(older[0].when) : "";
+          INFO.last = everyone.length ? short(everyone[everyone.length - 1].when) : "";
         });
       });
     }).catch(function (e) {
@@ -313,7 +368,7 @@
       posts.forEach(function (p) { if (!p.li.classList.contains("um-post")) accountCard(p); });
     }).then(function () {
       t.classList.remove("um-loading");
-      statePanel(t, g);
+      statePanel(t, g, INFO);
       ventaglio(g);
     });
   }

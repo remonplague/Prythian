@@ -1,5 +1,5 @@
 /* Prythian - avvio (prythianprovegdr.forumfree.it). Codice di Skylark.
-   Si carica per primo dal riquadro "in cima": tema (Ossidiana o Candele), l'ora della Montagna
+   Si carica per primo dal riquadro "in cima": tema (Ossidiana o Candele), l'ora di Valcorona
    e le porte chiuse: chi non ha un account vede solo il portone. */
 (function () {
   var H = document.documentElement, t = null, h = new Date().getHours();
@@ -34,8 +34,8 @@
   var g = document.createElement("div");
   g.id = "um-gate";
   g.innerHTML = '<div class="ug"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,13 52.1,24.9 62,17.9 55.1,27.9 67,30 55.1,32.1 62,42.1 52.1,35.1 50,47 47.9,35.1 38,42.1 44.9,32.1 33,30 44.9,27.9 38,17.9 47.9,24.9"/><path d="M10 86 50 44 90 86M27 86 50 62 73 86M6 90h88"/></svg>' +
-    "<small>la corte sotto la Montagna</small><h1>la corte di<b>Prythian</b></h1>" +
-    "<p>Le porte della Montagna sono chiuse.<br>La corte si sta preparando, e si entra solo su invito.</p>" +
+    "<small>Valcorona, la città tra le montagne</small><h1>la corte di<b>Prythian</b></h1>" +
+    "<p>Le porte di Valcorona sono chiuse.<br>La città si sta preparando, e si entra solo su invito.</p>" +
     '<div class="ub"><a class="on" href="/?act=Login">Entra</a><a href="https://accounts.forumfree.it/?act=Reg&amp;cid=1088608">Registrati</a></div></div>';
   b.appendChild(g);
 })();

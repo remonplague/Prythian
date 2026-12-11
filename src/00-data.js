@@ -14,37 +14,43 @@
     autunno: PIN + "8a/b1/19/8ab11993f58f32e3d84113e8cdb660f2.jpg",
     inverno: PIN + "2c/28/74/2c28749a89b3e3dcc2a6efdfe1147a34.jpg"
   };
+  /* Valcorona, la città tra le montagne: foto Unsplash (licenza Unsplash) */
+  function ufoto(id, w) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + (w || 900) + "&q=70"; }
+  var CITY = {
+    valle: ufoto("1641053433241-9b5426db84db", 2000), reggia: ufoto("1546617605-31567bc8c7d3", 1200),
+    alta: ufoto("1702049723113-e384e7054ff9", 1200), bassa: ufoto("1729834998191-06806c5def31", 900), lago: ufoto("1734941932467-825ef7cc4096", 900)
+  };
 
   var CORTI = [
     { k: "primavera", n: "Corte della Primavera", b: "Primavera", tipo: "stagione", col: "#e4a3b1", forza: "Favore", ft: "feste, alleanze, il cuore della gente",
       sig: "Alta Signora Briallen, la Giardiniera", motto: "Tutto ciò che è sepolto rifiorisce.",
       terra: "Colline in fiore e boschi dove è sempre aprile. Confina con le Terre Mortali: per secoli è stata la Corte più vicina agli umani, e la più ferita dalla guerra.",
       magia: "Far crescere ciò che vive, guarire le piante e le bestie, prendere la forma di un animale.",
-      ala: "Il Roseto: l'unica serra della Montagna con un frammento di luce vera.",
+      ala: "Il Palazzo del Roseto, sulla terrazza più soleggiata della Città Alta: le sue serre fioriscono anche a gennaio.",
       vuole: "Ultima nella Precedenza dopo le nozze mancate di tre Stagioni fa, vuole tornare al centro della sala. A qualunque prezzo." },
     { k: "estate", n: "Corte dell'Estate", b: "Estate", tipo: "stagione", col: "#63c3bd", forza: "Ricchezza", ft: "porti, perle, commerci, la flotta",
       sig: "Alto Signore Mareth, il Principe delle Maree", motto: "Ogni marea torna a riva.",
       terra: "Isole bianche, città sul mare, scogliere calde. Adriata, la capitale, ha più navi che strade.",
       magia: "L'acqua e le maree, il calore del sole sul mare, il respiro sott'acqua.",
-      ala: "Le Fontane, con il Banco delle Maree: metà delle Corti gli devono dei soldi.",
+      ala: "Il Palazzo delle Fontane, sul Lungofiume, con il Banco delle Maree: metà delle Corti gli devono dei soldi.",
       vuole: "Farsi restituire i prestiti, uno alla volta, nel momento peggiore per chi li ha presi." },
     { k: "autunno", n: "Corte dell'Autunno", b: "Autunno", tipo: "stagione", col: "#d8743f", forza: "Armi", ft: "cacciatori, guerrieri, duellanti",
       sig: "Alto Signore Corvan, il Cacciatore Rosso", motto: "La preda migliore è quella che crede di cacciare.",
       terra: "Foreste rosse e oro, castelli di pietra scura, cacce che durano giorni. Corvan ha sette figli e nessuno si fida degli altri sei.",
       magia: "Il fuoco, la caccia, il fiuto di una bestia.",
-      ala: "La Fucina: armerie, canili e la sala d'armi dove si preparano i duelli d'onore.",
+      ala: "La Fucina, ai piedi della Reggia: armerie, canili e la sala d'armi dove si preparano i duelli d'onore.",
       vuole: "Un posto nel consiglio della Guardia d'Ossidiana. E il nome di chi ha ucciso il suo quinto figlio in duello." },
     { k: "inverno", n: "Corte dell'Inverno", b: "Inverno", tipo: "stagione", col: "#a7cbe0", forza: "Scorte", ft: "ghiaccio, grano, la pazienza di chi resiste",
       sig: "Alta Signora Ilsabet, la Paziente", motto: "L'inverno aspetta sempre.",
       terra: "Neve, pinete senza fine, cervi bianchi, fiumi gelati che cantano. Si vive a lungo, e si dimentica poco.",
       magia: "Il gelo, la neve, il silenzio che ferma il cuore.",
-      ala: "Le Dispense di Ghiaccio: dentro c'è il cibo di tutta la Montagna. Se l'Inverno se ne va, la corte ha fame.",
+      ala: "Le Dispense di Ghiaccio, scavate nella roccia sopra il fiume: dentro c'è il grano di mezza Valcorona. Se l'Inverno se ne va, la città ha fame.",
       vuole: "Un'alleanza di sangue con la Notte. La Signora sa aspettare, ma non per sempre." },
     { k: "alba", n: "Corte dell'Alba", b: "Alba", tipo: "sole", col: "#efb08c", forza: "Ingegno", ft: "guaritori, inventori, orologiai",
       sig: "Alto Signore Orren, l'Orologiaio", motto: "Nulla è rotto per sempre.",
       terra: "Scogliere a oriente, città di vetro e ottone che prendono la prima luce. I suoi guaritori sono i migliori di Prythian.",
       magia: "La guarigione, la luce rosa del mattino, le cose che ricominciano.",
-      ala: "Gli Ingranaggi: le scale mobili, le lampade e il grande Orologio delle Ore sono opera loro.",
+      ala: "Gli Ingranaggi: le funicolari che salgono alla Reggia, i lampioni della città e il grande Orologio delle Ore sono opera loro.",
       vuole: "Il segreto di una macchina dei Daglan murata nelle viscere della Montagna." },
     { k: "giorno", n: "Corte del Giorno", b: "Giorno", tipo: "sole", col: "#e9c868", forza: "Sapere", ft: "biblioteche, archivi, verità",
       sig: "Alta Signora Aurenne, la Lettrice", motto: "Nessun segreto sopravvive al mezzogiorno.",
@@ -52,28 +58,28 @@
       magia: "La luce, il fuoco del sole, la verità: spezzare incanti, sentire le menzogne.",
       ala: "La Biblioteca del Sole, che custodisce anche i libri dei Daglan. Quasi tutti.",
       vuole: "La chiave della Biblioteca Sigillata, che il Trono tiene chiusa da quattro secoli." },
-    { k: "crepuscolo", n: "Corte del Crepuscolo", b: "Crepuscolo", tipo: "sole", col: "#b997dc", forza: "Passaggi", ft: "strade, soglie, messaggeri, porte segrete",
+    { k: "crepuscolo", n: "Corte del Crepuscolo", b: "Crepuscolo", tipo: "sole", col: "#c97a6d", forza: "Passaggi", ft: "strade, soglie, messaggeri, porte segrete",
       sig: "Alto Signore Vesper, il Traghettatore", motto: "Tra il giorno e la notte c'è sempre una porta.",
-      terra: "Canyon profondi e valli di nebbia viola, fiumi che corrono nell'ombra. Nata con il Patto, è la più giovane delle Corti.",
+      terra: "Canyon profondi e valli di nebbia color brace, fiumi che corrono nell'ombra. Nata con il Patto, è la più giovane delle Corti.",
       magia: "Le ombre lunghe, le soglie, le illusioni, il passare da un luogo all'altro in un battito.",
-      ala: "I Corridoi Viola: il Crepuscolo custodisce le porte e i passaggi interni della Montagna.",
+      ala: "La Torre delle Soglie: il Crepuscolo custodisce le porte di Valcorona e le scale che scendono nei Sottopassi.",
       vuole: "Essere trattato come un pari dalle sette Corti antiche. Prima con le buone." },
-    { k: "notte", n: "Corte della Notte", b: "Notte", tipo: "sole", col: "#97a9ea", forza: "Segreti", ft: "spie, sussurri, sogni",
+    { k: "notte", n: "Corte della Notte", b: "Notte", tipo: "sole", col: "#89a3dc", forza: "Segreti", ft: "spie, sussurri, sogni",
       sig: "Alta Signora Morvane, la Tessitrice di Sogni", motto: "Ascolta. La notte parla per prima.",
       terra: "Montagne sotto le stelle, una città di pietra scavata nella roccia e, dicono, una città di luce che nessuno straniero ha mai visto.",
       magia: "L'oscurità, i sogni, la mente: chi è nato qui a volte legge i pensieri.",
-      ala: "Le Gallerie dei Sussurri, dove l'eco porta ogni parola a chi sa ascoltare.",
+      ala: "Le Logge dei Sussurri, un palazzo di loggiati dove l'eco porta ogni parola a chi sa ascoltare.",
       vuole: "Restare prima nella Precedenza. È lì da undici Stagioni e non ha intenzione di scendere." }
   ];
   var CK = {};
   CORTI.forEach(function (c, i) { c.i = i; c.img = IMG[c.k]; CK[c.k] = c; });
-  var MONTAGNA = { k: "montagna", n: "Sotto la Montagna", b: "Montagna", col: "#d9b770", img: IMG.montagna };
+  var CITTA = { k: "citta", n: "Valcorona", b: "Valcorona", col: "#d2ae72", img: CITY.valle };
 
-  /* le ore della Montagna: le battono le Corti del sole */
+  /* le ore di Valcorona: le battono le campane della Reggia, per le Corti del sole */
   var ORE = [
     { k: "alba", da: 5, a: 10, n: "l'ora dell'Alba", luce: "rosa" },
     { k: "giorno", da: 10, a: 17, n: "l'ora del Giorno", luce: "oro" },
-    { k: "crepuscolo", da: 17, a: 21, n: "l'ora del Crepuscolo", luce: "viola" },
+    { k: "crepuscolo", da: 17, a: 21, n: "l'ora del Crepuscolo", luce: "ambra" },
     { k: "notte", da: 21, a: 29, n: "l'ora della Notte", luce: "argento" }
   ];
   function oraDi(d) {
@@ -86,7 +92,7 @@
     var m = d.getMonth();
     return CK[m === 11 || m < 2 ? "inverno" : m < 5 ? "primavera" : m < 8 ? "estate" : "autunno"];
   }
-  /* l'anno del gioco: 2026 = anno 487 della Montagna */
+  /* l'anno del gioco: 2026 = anno 487 del Patto */
   function annoDi(d) { return d.getFullYear() - 1539; }
   var FESTE = [
     [12, 21, "Il Solstizio d'Inverno", "inverno"], [3, 20, "Nynsar, la festa della semina", "primavera"], [4, 30, "Calanmai", "primavera"],
@@ -157,7 +163,7 @@
       px: "quando affronti una sfida con la fuga o con lo scompiglio", punti: [["manovrare", 1], ["frequentare", 1], ["spezzare", 1]],
       arm: "per resistere a una conseguenza mentre scappi", vizi: "il gioco, la compagnia, il furto",
       ab: [["Fortuna sfacciata", "Una volta per giocata ritiri tutti i dadi di un tiro."],
-        ["Gente di sotto", "+1 dado a Frequentare tra servitù, fate minori e popolo dei Sottopassi."],
+        ["Gente di sotto", "+1 dado a Frequentare tra servitù, fate minori e popolo della Città Bassa."],
         ["Scompiglio", "Quando crei il caos (una rissa, un incendio, un brindisi sbagliato) il tuo Seguito ha +1 dado nell'azione successiva."],
         ["Svelto di mano", "Rubi, scambi e fai sparire piccoli oggetti senza tirare, se nessuno ti sta guardando."],
         ["Cadere in piedi", "Le conseguenze di una caduta o di una fuga scendono di un livello."]] },
@@ -184,7 +190,7 @@
         ["Il debito degli Otto", "Ogni Alto Signore tiene un filo su di te. Una volta per Stagione lo staff può chiederti un favore a nome di una Corte: se rifiuti, prendi uno Scandalo."]],
       ab: [["Ricordo mortale", "Ricordi cosa vuol dire essere umani: +1 dado con gli umani, e i piccoli glamour non ti ingannano."],
         ["Imparare in fretta", "Se vedi usare la magia di una Corte, puoi copiarne un effetto semplice in posizione rischiosa anche se la scintilla dorme."],
-        ["Ospite di ogni Ala", "In ogni Ala della Montagna sei ospite d'onore: puoi entrare dove gli altri aspettano fuori."],
+        ["Ospite di ogni Ala", "In ogni Ala di Valcorona sei ospite d'onore: puoi entrare dove gli altri aspettano fuori."],
         ["Controllo", "+1 dado per resistere a chi vuole leggerti, comandarti o possederti."],
         ["Tutto insieme", "Una volta per giocata usi due scintille nella stessa azione: il tuo effetto sale di un grado."]] },
     { k: "cauldronmade", n: "Cauldron-Made", it: "Nata dal Calderone", cob: "Curse", adv: true, g: "Umana gettata nel Calderone di Hybern: ne è uscita fata, e qualcos'altro. Il Calderone la sente ancora.",
@@ -232,7 +238,7 @@
     "Pregi, difetti, paure, desideri.",
     "",
     "Storia:",
-    "Da dove viene, perché è sotto la Montagna, che cosa vuole.",
+    "Da dove viene, perché è a Valcorona, che cosa vuole.",
     "",
     "Legami:",
     "Persone importanti, alleati, nemici."

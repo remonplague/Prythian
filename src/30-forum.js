@@ -4,14 +4,14 @@
      ====================================================================== */
   function proscenio(id, title, desc, small) {
     var s = secOf(id), c = s ? s.corte : null, cat = s ? CATOF[s.k] : null;
-    var img = s ? s.img : MONTAGNA.img, col = s && s.col ? s.col : "";
+    var img = s ? s.img : CITTA.img, col = s && s.col ? s.col : "";
     var crumbs = ["Prythian"];
     if (cat) crumbs.push(cat.n);
     var info = "";
     if (c) {
       info = '<p class="um-pros-m">« ' + esc(c.motto) + " »</p>" +
         '<dl class="um-pros-d"><div><dt>Chi regna</dt><dd>' + esc(c.sig) + "</dd></div><div><dt>Forza</dt><dd>" + esc(c.forza) + " · " + esc(c.ft) + "</dd></div>" +
-        "<div><dt>La terra</dt><dd>" + esc(c.terra) + "</dd></div><div><dt>Sotto la Montagna</dt><dd>" + esc(c.ala) + "</dd></div>" +
+        "<div><dt>La terra</dt><dd>" + esc(c.terra) + "</dd></div><div><dt>A Valcorona</dt><dd>" + esc(c.ala) + "</dd></div>" +
         "<div><dt>Che cosa vuole</dt><dd>" + esc(c.vuole) + "</dd></div><div><dt>La magia</dt><dd>" + esc(c.magia) + "</dd></div></dl>";
     }
     return '<section class="um-pros' + (small ? " um-pros-s" : "") + (c ? " um-pros-corte" : "") + '"' + (col ? ' style="--c:' + col + '"' : "") + ">" +

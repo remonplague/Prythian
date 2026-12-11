@@ -1,4 +1,4 @@
-/* PRYTHIAN - la corte sotto la Montagna. Motore del forum (prythianprovegdr.forumfree.it).
+/* PRYTHIAN - Valcorona, la città tra le montagne. Motore del forum (prythianprovegdr.forumfree.it).
    Codice di Skylark. Gioco amatoriale e non ufficiale ispirato ad A Court of Thorns and Roses (Sarah J. Maas),
    sistema adattato da Court of Blades (A Couple of Drakes), un gioco Forged in the Dark (Blades in the Dark, John Harper).
    Con localStorage "um:dev" = "1" il motore si ferma: serve per provare una copia nuova. */

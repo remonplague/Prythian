@@ -1,7 +1,7 @@
 
   /* ======================================================================
-     LA PRIMA PAGINA: la Galleria degli Specchi, l'almanacco, la gazzetta,
-     la Precedenza, le sale, gli ospiti
+     LA PRIMA PAGINA: la galleria degli specchi delle Corti con Valcorona al centro,
+     l'almanacco, la gazzetta, la Precedenza, le sale, gli ospiti
      ====================================================================== */
   function boardData() {
     var F = {};
@@ -94,6 +94,26 @@
   }
   function giorni(n) { return n <= 0 ? "stasera" : n === 1 ? "domani" : "fra " + n + " giorni"; }
 
+  /* il cielo sopra Valcorona: cambia ogni sei ore, uguale per tutti */
+  var CIELO = {
+    inverno: [["snow", "Neve leggera", -3, 1], ["sun", "Cielo terso e gelo", -8, -2], ["fog", "Nebbia nella valle", -2, 2], ["wind", "Vento dai passi", -5, 0], ["snow", "Neve fitta", -6, -1]],
+    primavera: [["rain", "Pioggia sottile", 8, 13], ["sun", "Sole tra le nuvole", 12, 18], ["cloud", "Nuvole basse", 9, 14], ["wind", "Vento di fiori", 11, 16], ["fog", "Foschia al mattino", 7, 12]],
+    estate: [["sun", "Sole pieno", 24, 31], ["bolt", "Temporale sui monti", 19, 25], ["sun", "Afa nella valle", 26, 33], ["cloud", "Cielo velato", 21, 27], ["wind", "Brezza dal fiume", 20, 26]],
+    autunno: [["rain", "Pioggia", 7, 12], ["fog", "Nebbia sul fiume", 5, 10], ["wind", "Vento di foglie", 8, 14], ["cloud", "Grigio e quieto", 6, 11], ["sun", "Sole basso e oro", 10, 16]]
+  };
+  function cielo(now, host) {
+    var r = seeded("cielo" + now.toDateString() + Math.floor(now.getHours() / 6)), list = CIELO[host.k] || CIELO.inverno;
+    var w = list[Math.floor(r() * list.length)], t = Math.round(w[2] + r() * (w[3] - w[2]));
+    return { ic: w[0], n: w[1], t: t };
+  }
+  function luna(now) {
+    var syn = 29.530588853, ph = ((now - Date.UTC(2000, 0, 6, 18, 14)) / 864e5 % syn + syn) % syn / syn;
+    var names = ["Luna nuova", "Falce crescente", "Primo quarto", "Gibbosa crescente", "Luna piena", "Gibbosa calante", "Ultimo quarto", "Falce calante"];
+    return { n: names[Math.round(ph * 8) % 8], p: Math.round((1 - Math.cos(2 * Math.PI * ph)) / 2 * 100) };
+  }
+  function hhmm(d) { return d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
+  var GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+
   function homePage() {
     if (!/(^|\s)board(\s|$)/.test(d.body.id + " " + d.body.className) && !$("ul.board")) return;
     if (location.search && !/^\?(?:$|act=idx)/.test(location.search)) return;
@@ -116,24 +136,24 @@
         '<span class="um-mir-f"><i class="um-mir-img"></i><i class="um-mir-sh"></i></span></a>';
     }
     var seasons = CORTI.filter(function (c) { return c.tipo === "stagione"; }), suns = CORTI.filter(function (c) { return c.tipo === "sole"; });
-    var hero = '<section class="um-hero"><div class="um-hero-bg" style="--img:url(\'' + MONTAGNA.img + '\')"></div><div class="um-dust" aria-hidden="true"></div>' + chandelier() +
-      '<div class="um-hero-t"><p class="um-k">La corte sotto la Montagna <i>✦</i> anno ' + anno + "</p>" +
+    var hero = '<section class="um-hero"><div class="um-hero-bg" style="--img:url(\'' + CITTA.img + '\')"></div><div class="um-dust" aria-hidden="true"></div>' + chandelier() +
+      '<div class="um-hero-t"><p class="um-k">Valcorona, la città tra le montagne <i>✦</i> anno ' + anno + "</p>" +
       '<h1><span class="um-sc">la corte di</span><b>Prythian</b></h1>' +
-      '<p class="um-hero-q">Era la reggia dei tiranni. Ora è la sala da ballo più bella del mondo.</p>' +
+      '<p class="um-hero-q">Otto Corti, un Trono, e una città che non dorme mai.</p>' +
       '<p class="um-hero-st"><span style="--c:' + host.col + '">Stagione ' + (host.k === "inverno" ? "d'" : host.k === "autunno" ? "d'" : host.k === "estate" ? "d'" : "di ") + esc(host.b) + "</span><i>✦</i><span>" + esc(ora.n) + "</span><i>✦</i><span>" + esc(festa.n) + " " + giorni(dd) + "</span></p></div>" +
       '<nav class="um-gal" aria-label="Le otto Corti">' + seasons.map(mirror).join("") +
-      '<a class="um-mir um-mir-c" href="' + fHref("trono") + '" style="--c:' + MONTAGNA.col + ";--img:url('" + MONTAGNA.img + "')\"><span class=\"um-mir-n\"><small>l'Alto Trono</small>La Montagna</span>" +
+      '<a class="um-mir um-mir-c" href="#um-citta" style="--c:' + CITTA.col + ";--img:url('" + CITY.alta + "')\"><span class=\"um-mir-n\"><small>la città tra le montagne</small>Valcorona</span>" +
       '<span class="um-mir-f"><i class="um-mir-img"></i><i class="um-mir-sh"></i></span></a>' +
       suns.map(mirror).join("") + "</nav>" +
       '<a class="um-enter" href="#um-alm">Entra' + icon("down") + "</a></section>";
 
     /* --- l'almanacco --- */
-    var nextBell = ORE[(ORE.indexOf(ora) + 1) % ORE.length];
+    var nextBell = ORE[(ORE.indexOf(ora) + 1) % ORE.length], sky = cielo(now, host), moon = luna(now);
     var endSeason = { inverno: "fine febbraio", primavera: "fine maggio", estate: "fine agosto", autunno: "fine novembre" }[host.k];
     var alm = '<section class="um-alm" id="um-alm">' +
-      '<div class="um-alm-c"><small class="um-k">Oggi a corte</small><b>' + now.getDate() + " " + MESI[now.getMonth()] + "</b><span>anno " + anno + " della Montagna</span></div>" +
+      '<div class="um-alm-c um-alm-now"><small class="um-k">Oggi a Valcorona</small><b><span data-um-now>' + hhmm(now) + "</span> · " + now.getDate() + " " + MESI[now.getMonth()] + "</b><span>" + icon(sky.ic) + esc(sky.n) + ", " + sky.t + "° · " + moon.n.toLowerCase() + "</span></div>" +
       '<a class="um-alm-c" href="' + fHref(host.k) + '" style="--c:' + host.col + '"><small class="um-k">La Stagione</small><b>' + esc(host.n) + "</b><span>ospita la corte fino a " + endSeason + "</span></a>" +
-      '<a class="um-alm-c" href="' + fHref(ora.k) + '" style="--c:' + CK[ora.k].col + '"><small class="um-k">Le campane</small><b>' + esc(ora.n.replace(/^l'ora /, "L'ora ")) + "</b><span>i lampadari sono " + ora.luce + " · " + esc(nextBell.n.replace("l'ora ", "")) + " alle " + (nextBell.da % 24) + "</span></a>" +
+      '<a class="um-alm-c" href="' + fHref(ora.k) + '" style="--c:' + CK[ora.k].col + '"><small class="um-k">Le campane</small><b>' + esc(ora.n.replace(/^l'ora /, "L'ora ")) + "</b><span>le lanterne sono " + ora.luce + " · " + esc(nextBell.n.replace("l'ora ", "")) + " alle " + (nextBell.da % 24) + "</span></a>" +
       '<' + (festa.href ? 'a href="' + esc(festa.href) + '"' : "div") + ' class="um-alm-c"' + (festa.c ? ' style="--c:' + festa.c.col + '"' : "") + '><small class="um-k">Il prossimo ballo</small><b>' + esc(festa.n) + "</b><span>" + giorni(dd) + (festa.c ? ", ospita " + esc(festa.c.n.replace("Corte ", "la Corte ").replace("la Corte della", "la Corte della")) : "") + "</span></" + (festa.href ? "a" : "div") + ">" +
       "</section>";
 
@@ -153,7 +173,7 @@
       '<div class="um-gaz-c"><h3>' + icon("feather") + "Ultimi sussurri</h3>" +
       (latest.length ? '<ol class="um-lat">' + latest.map(function (o) {
         var s = secOf(o.id);
-        return '<li style="--c:' + (s && s.col ? s.col : "var(--or)") + '"><a class="um-lat-t" href="' + esc(o.last.href) + '">' + esc(o.last.t) + '</a><span><a href="' + o.href + '">' + esc(s ? s.n : o.n) + "</a> · " + esc(o.last.who) + " · " + esc(short(o.last.when)) + "</span></li>";
+        return '<li style="--c:' + (s && s.col ? s.col : "var(--or)") + ";--img:url('" + esc(s ? s.img : CITTA.img) + "')\"><i class=\"um-lat-i\"></i><a class=\"um-lat-t\" href=\"" + esc(o.last.href) + '">' + esc(o.last.t) + '</a><span><a href="' + o.href + '">' + esc(s ? s.n : o.n) + "</a> · " + esc(o.last.who) + " · " + esc(short(o.last.when)) + "</span></li>";
       }).join("") + "</ol>" : '<p class="um-empty">La sala è ancora silenziosa.</p>') + "</div></section>";
 
     /* --- la Precedenza --- */
@@ -191,20 +211,20 @@
         (vis[0].length ? '<div>' + rule(CATS[0].n, CATS[0].sub, "I") + vis[0].map(row).join("") + "</div>" : "") +
         (vis[1].length ? '<div>' + rule(CATS[1].n, CATS[1].sub, "II") + vis[1].map(row).join("") + "</div>" : "") + "</section>";
     }
-    if (vis[2].length) blocks += '<section class="um-cat um-cat-mount">' + rule(CATS[2].n, CATS[2].sub, "III") + '<div class="um-pics">' + vis[2].map(function (k, i) { return pic(k, i === 0); }).join("") + "</div></section>";
+    if (vis[2].length) blocks += '<section class="um-cat um-cat-mount" id="um-citta">' + rule(CATS[2].n, CATS[2].sub, "III") + '<div class="um-pics">' + vis[2].map(function (k, i) { return pic(k, i === 0); }).join("") + "</div></section>";
     if (vis[3].length) blocks += '<section class="um-cat um-cat-corti">' + rule(CATS[3].n, CATS[3].sub, "IV") + '<div class="um-pors">' + vis[3].map(portrait).join("") + "</div></section>";
     if (vis[4].length) blocks += '<section class="um-cat um-cat-oltre">' + rule(CATS[4].n, CATS[4].sub, "V") + '<div class="um-pics um-pics-3">' + vis[4].map(function (k) { return pic(k); }).join("") + "</div></section>";
     if (vis[5].length) blocks += '<section class="um-cat um-cat-fuori">' + rule(CATS[5].n, CATS[5].sub, "VI") + '<div class="um-rows3">' + vis[5].map(row).join("") + "</div></section>";
-    if (!vis[2].length && !vis[3].length) blocks += '<section class="um-closed">' + emblem() + "<h3>Le sale sono chiuse</h3><p>La corte si sta preparando. Le porte della Montagna si apriranno presto: torna a trovarci.</p></section>";
+    if (!vis[2].length && !vis[3].length) blocks += '<section class="um-closed">' + emblem() + "<h3>Le sale sono chiuse</h3><p>La città si sta preparando. Le porte di Valcorona si apriranno presto: torna a trovarci.</p></section>";
 
     /* --- gli ospiti --- */
     var nums = ST.nums.map(function (x) { return '<div class="um-num"><b>' + esc(x[1]) + "</b><span>" + esc(x[0]) + "</span></div>"; }).join("");
-    var osp = '<section class="um-osp">' + rule("Gli ospiti", "chi è sotto la Montagna stanotte") + '<div class="um-osp-g">' +
+    var osp = '<section class="um-osp">' + rule("Gli ospiti", "chi è a Valcorona stanotte") + '<div class="um-osp-g">' +
       '<div class="um-osp-c um-osp-n">' + (nums || '<p class="um-empty">I registri sono chiusi.</p>') + "</div>" +
       '<div class="um-osp-c um-osp-o"><h3>' + icon("candle") + "Al ballo, adesso</h3>" +
-      (ST.online.length ? '<p class="um-guests">' + ST.online.map(function (u) { return '<a href="' + esc(u.href) + '">' + esc(u.n) + "</a>"; }).join("<i>✦</i>") + "</p>" : '<p class="um-empty">Nessun nome sul carnet.</p>') +
+      (ST.online.length ? '<p class="um-guests">' + ST.online.map(function (u) { return '<a href="' + esc(u.href) + '"><i class="um-live"></i>' + esc(u.n) + "</a>"; }).join("") + "</p>" : '<p class="um-empty">Nessun nome sul carnet.</p>') +
       (ST.legend.length ? '<p class="um-legend">' + ST.legend.map(function (l) { return "<b>" + esc(l[0]) + "</b> " + esc(l[1]); }).join(" · ") + "</p>" : "") + "</div>" +
-      '<div class="um-osp-c"><h3>' + icon("seal") + "Ultimo presentato a corte</h3>" + (ST.last ? '<a class="um-osp-last" href="' + esc(ST.last.href) + '">' + esc(ST.last.n) + "</a>" : "<p class=\"um-empty\">Nessuno, per ora.</p>") +
+      '<div class="um-osp-c"><h3>' + icon("seal") + "Ultimi presentati a corte</h3><div class=\"um-arr-l\"><p class=\"um-empty\">Apro il Libro d'Oro…</p></div>" +
       '<a class="um-btn" href="/?act=Online">' + icon("eye") + "Tutti gli ospiti</a></div></div></section>";
 
     home.innerHTML = hero + '<div class="um-col">' + alm + gaz + precH + blocks + osp + "</div>";
@@ -213,4 +233,21 @@
     var tag = $(".container > div.tag");
     if (tag) { var slot = el("section", "um-tagslot", rule("Il Salotto delle voci", "la chiacchiera di sala")); slot.appendChild(tag); $(".um-col", home).insertBefore(slot, $(".um-osp", home)); }
     $(".um-enter", home).addEventListener("click", function (e) { e.preventDefault(); $("#um-alm").scrollIntoView({ behavior: "smooth" }); });
+    var cm = $(".um-mir-c", home);
+    if (cm) cm.addEventListener("click", function (e) { var t = $("#um-citta"); if (t) { e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 80, behavior: "smooth" }); } });
+    var clk = $("[data-um-now]", home);
+    if (clk) setInterval(function () { clk.textContent = hhmm(new Date()); }, 20000);
+    /* gli ultimi presentati a corte, con il ritratto (dal Libro d'Oro) */
+    registry().then(function (reg) {
+      var last = reg.list.slice().sort(function (a, b) { return +b.tid - +a.tid; }).slice(0, 3), box = $(".um-arr-l", home);
+      if (!box) return;
+      if (!last.length) { box.innerHTML = '<p class="um-empty">Nessuno, per ora.</p>'; return; }
+      return Promise.all(last.map(function (x) { return sheet(x.tid); })).then(function (cs) {
+        box.innerHTML = cs.map(function (c, i) {
+          var x = last[i], v = c ? VK[c.vk] : null;
+          return '<a class="um-arr-p" href="/?t=' + x.tid + '"' + (c ? ' style="--c:' + charCol(c) + '"' : "") + '><span class="um-arr-pic">' + (c && c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "") + "</span>" +
+            "<span><b>" + esc(c ? c.nome : x.title) + "</b><small>" + esc(c ? corteName(c) + (v ? " · " + v.n : "") : x.desc) + "</small></span></a>";
+        }).join("");
+      });
+    }).catch(function () { var b = $(".um-arr-l", home); if (b) b.innerHTML = '<p class="um-empty">Nessuno, per ora.</p>'; });
   }

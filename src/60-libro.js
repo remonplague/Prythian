@@ -9,7 +9,7 @@
         '<div class="um-bk-cb"><h4>' + esc(c.n) + '</h4><p class="um-bk-cm">« ' + esc(c.motto) + " »</p>" +
         "<dl><div><dt>Chi regna</dt><dd>" + esc(c.sig) + "</dd></div><div><dt>Forza</dt><dd><b>" + esc(c.forza) + "</b>: " + esc(c.ft) + "</dd></div>" +
         "<div><dt>La terra</dt><dd>" + esc(c.terra) + "</dd></div><div><dt>La magia</dt><dd>" + esc(c.magia) + "</dd></div>" +
-        "<div><dt>Sotto la Montagna</dt><dd>" + esc(c.ala) + "</dd></div><div><dt>Che cosa vuole</dt><dd>" + esc(c.vuole) + "</dd></div></dl></div></article>";
+        "<div><dt>A Valcorona</dt><dd>" + esc(c.ala) + "</dd></div><div><dt>Che cosa vuole</dt><dd>" + esc(c.vuole) + "</dd></div></dl></div></article>";
     }).join("") + "</div>";
   }
   function wAzioni() {

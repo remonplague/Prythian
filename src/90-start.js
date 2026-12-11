@@ -4,7 +4,7 @@
      ====================================================================== */
   function footer() {
     var f = $(".footer");
-    var credit = el("div", "um-foot", emblem() + '<p><b>Prythian</b> · la corte sotto la Montagna</p>' +
+    var credit = el("div", "um-foot", emblem() + '<p><b>Prythian</b> · Valcorona, la città tra le montagne</p>' +
       '<p class="um-foot-s">Gioco amatoriale ispirato ad <i>A Court of Thorns and Roses</i> di Sarah J. Maas. Sistema adattato da <i>Court of Blades</i> (A Couple of Drakes), Forged in the Dark. ' +
       'Foto da Unsplash e Pinterest. Codice di Skylark.</p><button type="button" class="um-theme"></button>');
     if (f) f.parentNode.insertBefore(credit, f); else d.body.appendChild(credit);
