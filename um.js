@@ -1026,11 +1026,11 @@
       '<div class="um-chips">' + chips + "</div>" +
       (v ? '<p class="um-gp-v"><b>' + esc(v.n) + "</b> " + esc(v.g) + ' <span>Guadagna esperienza ' + esc(v.px) + ".</span></p>" : "") + "</div>" +
       (approved ? '<span class="um-wax" title="Approvata dallo staff">' + emblem() + "<small>sigillo</small></span>" : '<span class="um-wax um-wax-0" title="In attesa del sigillo">' + icon("quill") + "<small>in attesa</small></span>") + "</header>" +
-      '<div class="um-gp-g"><section class="um-gp-a"><h3 class="um-gp-k">Le azioni</h3><div class="um-attrs">' + acts + "</div></section>" +
-      '<section class="um-gp-s"><h3 class="um-gp-k">Abilità</h3>' + (firma + abil || '<p class="um-empty">Nessuna abilità indicata.</p>') +
-      (c.poteri ? '<h3 class="um-gp-k">Poteri</h3><p class="um-gp-p">' + esc(c.poteri) + "</p>" : "") +
+      '<div class="um-gp-g"><section class="um-gp-a"><h3 class="um-gp-k">Le azioni</h3><div class="um-attrs">' + acts + "</div>" +
       '<dl class="um-gp-dl">' + [["Indulgenza", c.vizio], ["Amato", c.amato], ["Corone", c.corone], ["Armatura speciale", v ? v.arm : ""]].filter(function (x) { return x[1]; }).map(function (x) { return "<div><dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd></div>"; }).join("") + "</dl>" +
-      '<h3 class="um-gp-k">Scandali</h3><div class="um-sc">' + sc + "</div></section></div>" + tabs +
+      '<h3 class="um-gp-k um-gp-k2">Scandali</h3><div class="um-sc">' + sc + "</div></section>" +
+      '<section class="um-gp-s"><h3 class="um-gp-k">Abilità</h3>' + (firma + abil || '<p class="um-empty">Nessuna abilità indicata.</p>') +
+      (c.poteri ? '<h3 class="um-gp-k">Poteri</h3><p class="um-gp-p">' + esc(c.poteri) + "</p>" : "") + "</section></div>" + tabs +
       '<footer class="um-gp-f">' + [["Prestavolto", c.volto], ["Giocatore", c.giocatore], ["Scritta da", author]].filter(function (x) { return x[1]; }).map(function (x) { return "<span><small>" + x[0] + "</small>" + esc(x[1]) + "</span>"; }).join("") + "</footer></article>";
   }
   function bindTabs(root) {

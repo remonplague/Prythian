@@ -129,8 +129,9 @@ html.um-on ::-webkit-scrollbar-track{background:var(--bg)}
 .um-last-0{font-style:italic}
 
 /* ============ 3. LA BARRA: la balconata sopra la sala ============ */
-html.um-on .menuwrap.Ghost, html.um-on .Fixed{display:none!important}
-html.um-on .menuwrap.um-mw{position:fixed!important;top:0;left:0;right:0;z-index:1000;display:flex!important;align-items:center;gap:6px;height:var(--bar)!important;min-height:0!important;margin:0!important;padding:0 18px!important;
+html.um-on .menuwrap.Ghost{display:none!important}
+html.um-on .Fixed{position:static!important;display:block!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;transform:none!important}
+html.um-on .menuwrap.um-mw{position:fixed!important;top:0!important;left:0!important;right:0!important;max-width:none!important;min-width:0!important;z-index:1000;display:flex!important;align-items:center;gap:6px;height:var(--bar)!important;min-height:0!important;margin:0!important;padding:0 18px!important;
   background:var(--glass)!important;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border:0!important;border-bottom:1px solid var(--ln2)!important;box-shadow:0 10px 30px rgba(0,0,0,.25)!important;width:auto!important;font:400 11px/1 var(--f-ui)!important;text-align:left}
 html.um-on .menuwrap.um-mw::before{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--ora) 55%,transparent),transparent);opacity:.55;pointer-events:none}
 html.um-on .menuwrap.um-mw > ul{display:flex!important;align-items:center;gap:2px;float:none!important;margin:0!important;padding:0!important;height:100%;background:none!important;border:0!important;list-style:none;width:auto!important}
@@ -157,28 +158,29 @@ html.um-on .menuwrap.um-mw .right form input[type=submit], html.um-on .menuwrap.
 html.um-on .menuwrap.um-mw .um-ffi .um-fft{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 html.um-on .menuwrap.um-mw .um-ffi .um-i{width:18px;height:18px;color:var(--tx2);transition:color .25s}
 html.um-on .menuwrap.um-mw .um-ffi:hover .um-i{color:var(--or)}
-/* la nostra navigazione */
-.um-nav{display:flex;align-items:center;gap:2px;order:1;height:100%}
-.um-nav-i{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 11px;border:0;background:none;color:var(--tx2)!important;font:400 10.5px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:color .25s}
-.um-nav-i:hover{color:var(--hd)!important}
-.um-nav-i .um-i{width:17px;height:17px;color:var(--or)}
-.um-nav-carnet{border:1px solid var(--ln2);margin-right:8px;color:var(--hd)!important}
-.um-nav-carnet:hover{border-color:var(--or)}
+/* la nostra navigazione (dentro la barra di ForumFree: serve la stessa forza delle sue regole) */
+html.um-on .menuwrap.um-mw .um-nav{display:flex!important;align-items:center;gap:2px;order:1;height:100%;margin:0!important;padding:0!important}
+html.um-on .menuwrap.um-mw .um-nav-i{display:inline-flex!important;align-items:center;gap:9px;height:36px!important;padding:0 11px!important;margin:0!important;border:0;background:none!important;color:var(--tx2)!important;font:400 10.5px/1 var(--f-ui)!important;letter-spacing:.22em!important;text-transform:uppercase;cursor:pointer;transition:color .25s;float:none!important;width:auto!important}
+html.um-on .menuwrap.um-mw .um-nav-i span{display:inline!important}
+html.um-on .menuwrap.um-mw .um-nav-i:hover{color:var(--hd)!important}
+html.um-on .menuwrap.um-mw .um-nav-i .um-i{width:17px;height:17px;color:var(--or)}
+html.um-on .menuwrap.um-mw .um-nav-carnet{border:1px solid var(--ln2)!important;margin-right:8px!important;color:var(--hd)!important}
+html.um-on .menuwrap.um-mw .um-nav-carnet:hover{border-color:var(--or)!important}
 .um-nav-carnet .um-i{transition:transform .6s var(--ease);transform-origin:50% 83%}
 .um-nav-carnet:hover .um-i, html.um-carnet-on .um-nav-carnet .um-i{transform:rotate(-12deg) scale(1.1)}
-.um-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;color:var(--hd)!important;order:2;pointer-events:auto}
-.um-logo .um-emb{width:28px;height:28px;color:var(--or)}
-.um-logo span{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
-.um-logo b{font:400 25px/1 var(--f-sc);letter-spacing:0;white-space:nowrap}
-.um-logo small{margin-top:1px;font:400 8.5px/1 var(--f-ui);letter-spacing:.34em;text-transform:uppercase;color:var(--or)}
+html.um-on .menuwrap.um-mw .um-logo{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:max-content!important;height:100%!important;margin:0 auto!important;padding:0!important;transform:none!important;display:flex!important;align-items:center;gap:10px;color:var(--hd)!important;background:none!important;border:0!important;float:none!important;pointer-events:auto}
+html.um-on .menuwrap.um-mw .um-logo .um-emb{width:30px;height:30px;color:var(--or)}
+html.um-on .menuwrap.um-mw .um-logo span{display:flex!important;flex-direction:column;align-items:flex-start;line-height:1!important}
+html.um-on .menuwrap.um-mw .um-logo b{display:block!important;font:400 30px/1 var(--f-sc)!important;letter-spacing:0!important;white-space:nowrap;color:var(--hd)!important;margin:0!important;padding:0!important}
+html.um-on .menuwrap.um-mw .um-logo small{display:block!important;margin-top:1px!important;font:400 8px/1 var(--f-ui)!important;letter-spacing:.32em!important;text-transform:uppercase;color:var(--or)!important}
+html.um-on .menuwrap.um-mw .um-theme-mini{display:inline-flex!important;width:auto!important;height:34px!important;margin:0 0 0 6px!important}
 .um-theme{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font:400 10px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:color .25s,border-color .25s}
 .um-theme:hover{color:var(--hd);border-color:var(--or)}
 .um-theme .um-i{width:16px;height:16px;color:var(--or)}
-.um-theme-mini{margin-left:6px}
 .um-theme-mini span{display:none}
-@media (max-width:1380px){ .um-nav-i span{display:none} .um-nav-carnet span{display:inline} }
-@media (max-width:1100px){ .um-logo small{display:none} html.um-on .menuwrap.um-mw > ul.left > li.menu:not(:first-child){display:none!important} }
-@media (max-width:760px){ .um-logo{display:none} .um-nav-i:not(.um-nav-carnet){padding:0 8px} html.um-on .menuwrap.um-mw > ul.right{display:none!important} }
+@media (max-width:1380px){ html.um-on .menuwrap.um-mw .um-nav-i:not(.um-nav-carnet) span{display:none!important} }
+@media (max-width:1100px){ html.um-on .menuwrap.um-mw .um-logo small{display:none!important} html.um-on .menuwrap.um-mw > ul.left > li.menu:not(:first-child){display:none!important} }
+@media (max-width:760px){ html.um-on .menuwrap.um-mw .um-logo{display:none!important} html.um-on .menuwrap.um-mw .um-nav-i:not(.um-nav-carnet){padding:0 8px!important} html.um-on .menuwrap.um-mw > ul.right{display:none!important} }
 
 /* torna su */
 #um-up{position:fixed;right:22px;bottom:22px;z-index:900;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--ln3);background:var(--glass);color:var(--or)!important;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s var(--ease),border-color .3s}
@@ -195,7 +197,8 @@ html.um-carnet-on{overflow:hidden}
 html.um-carnet-on .um-cn-card{transform:none}
 .um-cn-h{text-align:center;margin:0 0 22px}
 .um-cn-h .um-emb{width:46px;height:46px;color:var(--or)}
-.um-cn-h h2{font:400 66px/.9 var(--f-sc);color:var(--hd);margin-top:4px}
+.um-cn-h h2{font:400 66px/1 var(--f-sc);color:var(--hd);margin-top:6px}
+.um-cn-h .um-k{margin-top:8px}
 .um-cn-s{display:flex;align-items:center;gap:10px;max-width:520px;margin:0 auto 28px;padding:0 14px;border:1px solid var(--ln2);background:var(--bg2)}
 .um-cn-s .um-i{color:var(--or)}
 .um-cn-s input{flex:1;height:44px;border:0!important;background:transparent!important;color:var(--hd)!important;font:italic 400 16px var(--f-tx)!important;outline:0;box-shadow:none!important;padding:0!important}
@@ -502,7 +505,7 @@ html.um-on .color, html.um-on .Item{background:none!important;border-color:var(-
 .um-pros-t .um-k{color:var(--c,var(--or))}
 .um-pros h1{margin:8px 0 0;font:400 clamp(34px,4vw,56px)/1.02 var(--f-ti);color:var(--hd);letter-spacing:-.01em}
 .um-pros-p{margin:12px 0 0;max-width:620px;font:italic 400 18px/1.5 var(--f-tx);color:var(--tx)}
-.um-pros-m{margin:14px 0 0;font:400 26px/1.2 var(--f-sc);color:var(--c,var(--or))}
+.um-pros-m{margin:14px 0 0;font:italic 400 19px/1.35 var(--f-ti);color:var(--c,var(--or))}
 .um-pros-d{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;margin:20px 0 0;padding:18px 0 0;border-top:1px solid var(--ln)}
 .um-pros-d dt{font:400 9.5px/1.4 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;color:var(--c,var(--or))}
 .um-pros-d dd{margin:3px 0 0;font:400 14px/1.5 var(--f-tx);color:var(--tx)}
@@ -582,6 +585,9 @@ html.um-on .spoiler{border:1px solid var(--ln)!important;background:var(--bg2)!i
 .um-pc-slim .um-k a{color:var(--or)!important}
 /* la giocata: il ritratto in miniatura a sinistra */
 html.um-game li.post.um-post{display:grid;grid-template-columns:220px minmax(0,1fr);align-items:start;gap:0}
+html.um-on li.post.um-post > .anchor{position:absolute!important;top:calc(-1 * var(--bar) - 20px);left:0;width:0;height:0}
+html.um-game li.post.um-post > .um-pc-game{grid-column:1;grid-row:1}
+html.um-game li.post.um-post > table{grid-column:2;grid-row:1}
 html.um-game li.post.um-post > .um-pc-game{position:sticky;top:calc(var(--bar) + 16px);flex-direction:column;align-items:center;gap:0;padding:24px 18px 18px;border:1px solid var(--ln);border-right:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--or)) 10%,var(--pan2)),var(--pan2) 55%);text-align:center}
 .um-pc-game .um-pc-n{display:flex;flex-direction:column;align-items:center;margin-top:14px}
 .um-pc-game .um-pc-n b{font:400 22px/1.15 var(--f-ti);color:var(--hd)}
@@ -635,6 +641,12 @@ html.um-candele .um-roll-ok{--rc:#3f8a52} html.um-candele .um-roll-mix{--rc:#a67
 .um-state-p b{display:block;font:italic 400 16px/1.2 var(--f-ti);color:var(--hd)}
 .um-state-p small{display:inline-block;margin:3px 8px 0 0;font:400 9.5px/1.3 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)}
 .um-state-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--ln)}
+.um-state header{padding-left:14px}
+.um-state-l, .um-state-c{padding-left:6px}
+/* Candele: i colori delle Corti sono pensati per il buio; alla luce delle candele si scuriscono */
+html.um-candele :is(.um-por-b .um-k,.um-flag,.um-mir-tag em,.um-pros-t .um-k,.um-pros-m,.um-pros-d dt,.um-gp-t .um-k,.um-gp-v b,.um-gp-k,.um-pc-c,.um-hero-st span:first-child,.um-bk-cm,.um-bk-cb dt,.um-bk-ci span,.um-alm-c::before){color:color-mix(in srgb,var(--c,var(--or)) 55%,#1c1711)!important}
+html.um-candele .um-alm-c::before{background:color-mix(in srgb,var(--c,var(--or)) 70%,#1c1711)}
+html.um-candele .um-flag, html.um-candele .um-mir-tag em{background:rgba(253,250,243,.92);border-color:color-mix(in srgb,var(--c) 60%,#1c1711)}
 
 /* ============ 7. IL LIBRO D'ORO: la pagina di un personaggio ============ */
 html.um-p-sheet li.post.um-post-sheet > table{border:0!important;background:none!important}
@@ -658,7 +670,7 @@ html.um-on li.um-post-sheet table.color > tbody > tr:last-child > td{text-align:
 .um-wax-0 .um-i{width:30px;height:30px;color:var(--or)}
 .um-gp-g{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;padding:28px 0}
 .um-gp-k{margin:0 0 14px;font:400 10.5px/1 var(--f-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--c)}
-.um-gp-s .um-gp-k:not(:first-child){margin-top:24px}
+.um-gp-s .um-gp-k:not(:first-child), .um-gp-k2{margin-top:24px!important}
 .um-attrs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .um-attr{padding:16px 16px 12px;border:1px solid var(--ln);background:var(--pan2)}
 .um-attr h4{display:flex;justify-content:space-between;align-items:baseline;font:italic 400 21px/1 var(--f-ti);color:var(--hd)}
@@ -671,10 +683,12 @@ html.um-on li.um-post-sheet table.color > tbody > tr:last-child > td{text-align:
 .um-ab b{display:block;font:italic 400 17px/1.2 var(--f-ti);color:var(--hd)}
 .um-ab p{margin:3px 0 0;font:400 14px/1.5 var(--f-tx);color:var(--tx2)}
 .um-gp-p{margin:0;font:400 15px/1.55 var(--f-tx);color:var(--tx)}
-.um-gp-dl{display:grid;gap:10px;margin:22px 0 0;padding:16px 0 0;border-top:1px solid var(--ln)}
+.um-gp-dl{display:grid;gap:10px;margin:22px 0 0!important;padding:16px 0 0!important;border-top:1px solid var(--ln)}
 .um-gp-dl div{display:grid;grid-template-columns:140px 1fr;gap:12px}
-.um-gp-dl dt{font:400 9.5px/1.6 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--tx2)}
-.um-gp-dl dd{margin:0;font:400 15px/1.45 var(--f-tx);color:var(--hd)}
+html.um-on .um-gp-dl dt{float:none!important;width:auto!important;margin:0!important;padding:0!important;text-align:left!important;font:400 9.5px/1.6 var(--f-ui)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--tx2)!important}
+html.um-on .um-gp-dl dd{float:none!important;width:auto!important;margin:0!important;padding:0!important;text-align:left!important;font:400 15px/1.45 var(--f-tx)!important;color:var(--hd)!important}
+html.um-on :is(.um-gp-dl,.um-pros-d,.um-bk-cb dl,.um-bk-vd,.um-bk-az dl) :is(dt,dd)::after, html.um-on :is(.um-gp-dl,.um-pros-d,.um-bk-cb dl,.um-bk-vd,.um-bk-az dl) :is(dt,dd)::before{content:none!important}
+html.um-on :is(.um-pros-d,.um-bk-cb dl,.um-bk-vd,.um-bk-az dl) :is(dt,dd){float:none!important;width:auto!important;text-align:left!important;padding:0!important}
 .um-sc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .um-sc span{display:grid;place-items:center;min-height:40px;padding:4px;border:1px dashed var(--ln2);font:italic 400 13px/1.2 var(--f-ti);color:var(--tx2);text-align:center}
 .um-sc span.on{border:1px solid #b2463b;background:color-mix(in srgb,#b2463b 14%,transparent);color:var(--hd)}
@@ -682,9 +696,9 @@ html.um-on li.um-post-sheet table.color > tbody > tr:last-child > td{text-align:
 .um-gp-tx nav{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 18px}
 .um-gp-tx nav button{height:36px;padding:0 16px;border:1px solid var(--ln2);background:transparent;color:var(--tx2);font:400 10.5px/1 var(--f-ui);letter-spacing:.22em;text-transform:uppercase;cursor:pointer}
 .um-gp-tx nav button.on{border-color:var(--c);color:var(--hd);box-shadow:inset 0 -2px 0 var(--c)}
-.um-gp-tp{display:none;columns:2 300px;column-gap:40px;font:400 17px/1.75 var(--f-tx);color:var(--tx)}
+.um-gp-tp{display:none;max-width:780px;font:400 17px/1.75 var(--f-tx);color:var(--tx)}
 .um-gp-tp.on{display:block}
-.um-gp-tp p{margin:0 0 12px;break-inside:avoid-column}
+.um-gp-tp p{margin:0 0 12px}
 .um-gp-tp p:first-child::first-letter{float:left;margin:6px 10px 0 0;font:400 62px/.8 var(--f-ti);color:var(--c)}
 .um-gp-f{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:24px;padding-top:16px;border-top:1px solid var(--ln)}
 .um-gp-f span{display:flex;flex-direction:column;font:italic 400 15px/1.3 var(--f-ti);color:var(--hd)}
@@ -820,7 +834,7 @@ html.um-p-book .forum:not(:has(.bb h3 a)){display:none}
 /* ============ 10. LE PAGINE DI FORUMFREE: moduli, editor, profilo, utenti, ricerca, messenger ============ */
 html.um-on input[type=text], html.um-on input[type=password], html.um-on input[type=email], html.um-on input[type=number], html.um-on input[type=url], html.um-on input.forminput, html.um-on select, html.um-on textarea{background:var(--bg2)!important;color:var(--hd)!important;border:1px solid var(--ln2)!important;border-radius:0!important;padding:8px 11px!important;font:400 14px/1.5 var(--f-ui)!important;box-shadow:none!important}
 html.um-on input:focus, html.um-on select:focus, html.um-on textarea:focus{outline:0;border-color:var(--or)!important}
-html.um-on input[type=submit], html.um-on input[type=button]:not(.codebuttons), html.um-on button.forminput, html.um-on .container :is(form,.darkbar,.navsub) button:not([class*=um-]):not(.codebuttons){background:var(--gold)!important;background-size:200% 100%!important;color:var(--ink)!important;border:0!important;border-radius:0!important;padding:0 18px!important;height:38px;font:400 11px/1 var(--f-ui)!important;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background-position .5s}
+html.um-on input[type=submit], html.um-on input[type=button]:not(.codebuttons), html.um-on button.forminput, html.um-on .container :is(form,.darkbar,.navsub) button:not([class*=um-]):not(.codebuttons):not(.um-vt button){background:var(--gold)!important;background-size:200% 100%!important;color:var(--ink)!important;border:0!important;border-radius:0!important;padding:0 18px!important;height:38px;font:400 11px/1 var(--f-ui)!important;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background-position .5s}
 html.um-on input[type=submit]:hover, html.um-on input[type=button]:not(.codebuttons):hover{background-position:100% 0!important}
 html.um-on input[type=checkbox], html.um-on input[type=radio]{accent-color:var(--or)}
 html.um-on fieldset{border:1px solid var(--ln)!important;border-radius:0!important}
@@ -928,3 +942,14 @@ html.um-on #board.error .ui-tabs, html.um-on .ff_related, html.um-on #ff-related
 html.um-on .popup, html.um-on .ff-modal .modal-content{background:var(--pan)!important;color:var(--tx)!important;border:1px solid var(--ln2)!important;border-radius:0!important}
 html.um-on div.tag{background:none!important;border:0!important}
 html.um-on div.tag .skin_tbl, html.um-on div.tag .mainbg{background:var(--pan)!important;border:1px solid var(--ln)!important}
+/* "Ti potrebbero interessare" di ForumFree: resta, ma vestito come il resto */
+html.um-on #ffAdStart .container, html.um-on .container.skin_tbl_width{max-width:var(--col)!important;margin:40px auto 0!important;padding:0 24px!important;background:none!important;border:0!important;box-shadow:none!important}
+html.um-on #FFA-box{margin:0!important}
+html.um-on #FFA-box .FFA-head{margin:0 0 14px!important;text-align:left;border-bottom:1px solid var(--ln2);padding:0 0 10px}
+html.um-on #FFA-box .FFA-head span{font:400 10px/1.4 var(--f-ui)!important;letter-spacing:.28em;text-transform:uppercase;color:var(--tx2)!important}
+html.um-on #FFA-box .FFA-row-elements{gap:16px}
+html.um-on #FFA-box .FFA-element{background:var(--pan)!important;border:1px solid var(--ln)!important;border-radius:0!important;box-shadow:none!important;overflow:hidden}
+html.um-on #FFA-box .FFA-image img{filter:grayscale(1) brightness(.8);transition:filter .5s}
+html.um-on #FFA-box .FFA-element:hover .FFA-image img{filter:none}
+html.um-on #FFA-box .FFA-title, html.um-on #FFA-box .FFA-title a{font:italic 400 18px/1.25 var(--f-ti)!important;letter-spacing:0!important;text-transform:none!important;color:var(--hd)!important}
+html.um-on #FFA-box .FFA-desc, html.um-on #FFA-box .FFA-desc *{font:400 13px/1.5 var(--f-tx)!important;letter-spacing:0!important;text-transform:none!important;color:var(--tx2)!important}
