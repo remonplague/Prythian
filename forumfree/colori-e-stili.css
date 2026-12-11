@@ -27,5 +27,5 @@ html:not(.um-on) .footer{background:none!important;border:0!important;color:#6c6
 /* la pagina d'errore riempie esattamente uno schermo; i suggerimenti di ForumFree restano sotto */
 html:not(.um-on) body.error .container{min-height:calc(100vh - 54px);display:grid;align-content:center;box-sizing:border-box}
 html:not(.um-on) body.error .container::before{content:"Prythian";display:block;text-align:center;margin:0 0 6px;font:400 64px/1 "Monsieur La Doulaise",cursive;color:#f2e9d9}
-html:not(.um-on) body.error .container::after{content:"la corte sotto la Montagna";display:block;text-align:center;margin:10px 0 0;font:400 10px/1 "Tenor Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d9b770;order:-1}
+html:not(.um-on) body.error .container::after{content:"Valcorona, la città tra le montagne";display:block;text-align:center;margin:10px 0 0;font:400 10px/1 "Tenor Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d9b770;order:-1}
 html:not(.um-on) body.error .skin_tbl{max-width:620px;margin:18px auto!important;padding:22px!important;text-align:center;box-shadow:inset 0 0 0 4px #121013,inset 0 0 0 5px rgba(217,183,112,.16)!important}
