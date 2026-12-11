@@ -1,0 +1,31 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;1,400&family=Monsieur+La+Doulaise&family=Newsreader:ital,wght@0,400;1,400&family=Tenor+Sans&display=swap");
+/* PRYTHIAN - base in "Colori e stili". Serve quando la grafica vera (um.css su GitHub) non arriva,
+   per esempio nelle pagine d'errore di ForumFree, che non caricano i riquadri HTML.
+   Quando la grafica arriva, la pagina ha la classe um-on e queste regole si spengono da sole. */
+html:not(.um-on), html:not(.um-on) body{background:#09080a!important}
+html:not(.um-on) body{margin:0!important;padding:0!important;color:#cfc7ba!important;font:400 14px/1.6 "Tenor Sans",Arial,sans-serif!important;text-align:left}
+html:not(.um-on) a{color:#f2e9d9!important;text-decoration:none!important}
+html:not(.um-on) a:hover{color:#f3dfa6!important}
+html:not(.um-on) .menuwrap{position:sticky!important;top:0;z-index:100;display:flex!important;align-items:center;justify-content:space-between;height:54px!important;padding:0 18px!important;background:rgba(11,10,12,.94)!important;border:0!important;border-bottom:1px solid rgba(217,183,112,.26)!important;box-shadow:none!important;width:auto!important}
+html:not(.um-on) .menuwrap ul{display:flex!important;align-items:center;gap:4px;float:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;width:auto!important}
+html:not(.um-on) .menuwrap ul > li{float:none!important;background:none!important;border:0!important}
+html:not(.um-on) .menuwrap ul > li > a{color:#9b9285!important;font:400 10.5px/1 "Tenor Sans",sans-serif!important;letter-spacing:.2em;text-transform:uppercase;background:none!important;border:0!important;padding:0 10px!important}
+html:not(.um-on) .menuwrap li ul{background:#121013!important;border:1px solid rgba(217,183,112,.26)!important}
+html:not(.um-on) .menuwrap .nick{font:italic 400 15px/1 "Bodoni Moda",serif!important;letter-spacing:0;text-transform:none;color:#f2e9d9!important}
+html:not(.um-on) .menuwrap.Ghost, html:not(.um-on) .Fixed{display:none!important}
+html:not(.um-on) .container{max-width:900px!important;width:auto!important;margin:0 auto!important;padding:24px!important;background:none!important;border:0!important;box-shadow:none!important}
+html:not(.um-on) .container > table:first-of-type{display:none!important}
+html:not(.um-on) .skin_tbl, html:not(.um-on) .mainbg{background:#121013!important;border:1px solid rgba(217,183,112,.2)!important;border-radius:0!important;box-shadow:none!important;color:#cfc7ba!important}
+html:not(.um-on) .mback, html:not(.um-on) .mback td{background:none!important;border:0!important}
+html:not(.um-on) .mtitle, html:not(.um-on) .mback h1, html:not(.um-on) .mback h2{color:#f2e9d9!important;font:italic 400 24px/1.2 "Bodoni Moda",serif!important;background:none!important;text-shadow:none!important}
+html:not(.um-on) .title, html:not(.um-on) .title2{background:none!important;border:0!important;color:#9b9285!important;font:400 10px/1.4 "Tenor Sans",sans-serif!important;letter-spacing:.2em;text-transform:uppercase}
+html:not(.um-on) ul.nav{background:none!important;border:0!important;text-align:center;font:400 10px/1.4 "Tenor Sans",sans-serif!important;letter-spacing:.2em;text-transform:uppercase}
+html:not(.um-on) ul.nav img{display:none}
+html:not(.um-on) input, html:not(.um-on) select, html:not(.um-on) textarea{background:#0e0c0f!important;color:#f2e9d9!important;border:1px solid rgba(217,183,112,.3)!important;border-radius:0!important}
+html:not(.um-on) input[type=submit], html:not(.um-on) input[type=button]{background:linear-gradient(100deg,#8a6a2f,#e8cd8b,#8a6a2f)!important;color:#0b0a0c!important;border:0!important;padding:8px 16px!important;letter-spacing:.2em;text-transform:uppercase;font:400 11px "Tenor Sans",sans-serif!important}
+html:not(.um-on) .footer{background:none!important;border:0!important;color:#6c655c!important}
+/* la pagina d'errore riempie esattamente uno schermo; i suggerimenti di ForumFree restano sotto */
+html:not(.um-on) body.error .container{min-height:calc(100vh - 54px);display:grid;align-content:center;box-sizing:border-box}
+html:not(.um-on) body.error .container::before{content:"Prythian";display:block;text-align:center;margin:0 0 6px;font:400 64px/1 "Monsieur La Doulaise",cursive;color:#f2e9d9}
+html:not(.um-on) body.error .container::after{content:"la corte sotto la Montagna";display:block;text-align:center;margin:10px 0 0;font:400 10px/1 "Tenor Sans",sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d9b770;order:-1}
+html:not(.um-on) body.error .skin_tbl{max-width:620px;margin:18px auto!important;padding:22px!important;text-align:center;box-shadow:inset 0 0 0 4px #121013,inset 0 0 0 5px rgba(217,183,112,.16)!important}
