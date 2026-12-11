@@ -145,7 +145,7 @@
 
     /* l'ingresso */
     var intro = "Otto Corti, un Trono e una città che non dorme mai. Le storie, qui, le scrivete voi.";
-    var hero = '<section class="um-hero" id="um-s0"><div class="um-hero-img" style="--img:url(\'' + CITY.ali + '\')"></div><div class="um-hero-t">' +
+    var hero = '<section class="um-hero" id="um-s0"><div class="um-hero-img" style="--img:url(\'' + CITY.vetta + '\')"></div><div class="um-hero-t">' +
       '<p class="um-k"><b>■</b> Prythian <i>·</i> gioco di ruolo <i>·</i> play by forum</p>' +
       "<h1><small>La corte di</small>Prythian</h1>" +
       '<p class="um-hero-box"><em>Anno ' + anno + " del Patto.</em> " + intro + "</p>" +
@@ -212,28 +212,22 @@
         '<span class="um-tl-t"><b>' + esc(s.n) + "</b>" + (sub ? '<small class="um-k">' + sub + "</small>" : "") + "<i>" + esc(o.desc || s.s) + "</i></span></a>" +
         '<div class="um-tl-f">' + lastFoot(o) + icon("right") + "</div></article>";
     }
-    if (vis[2].length) {
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[2].n, CATS[2].sub, statLine(vis[2], F)) +
-        '<div class="um-mos um-mos-3">' + vis[2].map(function (k, i) { return tile(k, ++ix, i === 0 ? "um-tl-big" : "", ["sopra la città", "sulle terrazze", "lungo il fiume"][i] || ""); }).join("") + "</div></section>";
-    }
-    /* capitolo IV: le otto Corti, in ordine di Precedenza */
-    if (vis[3].length) {
+    /* capitolo III: Valcorona al centro, le otto Corti intorno (lo stesso mosaico dei Sette Regni delle Cronache) */
+    if (vis[2].length || vis[3].length) {
       var prec = C.prec && C.prec.length ? C.prec.slice() : [];
       CORTI.forEach(function (c) { if (!prec.some(function (x) { return x.c === c; })) prec.push({ c: c, a: 0 }); });
       var order = prec.filter(function (p) { return has(p.c.k); });
-      var big = order.filter(function (p) { return p.c === host; })[0] || order[0];
-      order = [big].concat(order.filter(function (p) { return p !== big; }));
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[3].n, CATS[3].sub, statLine(vis[3], F)) +
-        '<div class="um-mos um-mos-8">' + order.map(function (p, i) {
-          var c = p.c, s = SEC[c.k], o = F[s.id], rank = prec.indexOf(p) + 1;
-          var flag = c === host ? "ospite della Stagione" : c.k === ora.k ? ora.n : "";
-          return '<article class="um-tl um-tl-c' + (i === 0 ? " um-tl-big" : "") + (o.fresh ? " um-fresh" : "") + '" style="--img:url(\'' + c.img + "');--c:" + c.col + '"><a class="um-tl-a" href="' + o.href + '"><span class="um-tl-i"></span>' +
-            '<em class="um-no">' + ROMAN[rank] + '</em><em class="um-ct">' + (flag ? esc(flag) : o.topics + " " + (o.topics === 1 ? "giocata" : "giocate")) + "</em>" +
-            '<span class="um-tl-t"><small class="um-k">' + esc(c.forza) + " · " + esc(c.ft) + "</small><b><em>Corte</em>" + esc(c.n.replace(/^Corte /, "")) + "</b><i>" + esc(c.sig) + "</i>" +
-            '<span class="um-asc"><span>Ascesa ' + p.a + '/12</span><i style="--p:' + Math.round(p.a / 12 * 100) + '%"></i></span></span></a>' +
-            '<div class="um-tl-f">' + lastFoot(o) + icon("right") + "</div></article>";
-        }).join("") + "</div>" +
-        '<p class="um-prec-note">Le Corti sono in ordine di Precedenza: entra per prima nella Sala del Trono chi ha l\'Ascesa più alta. Gli incarichi riusciti la fanno salire.</p></section>';
+      var city = vis[2].length ? '<article class="um-tl um-tl-big um-tl-city" style="--img:url(\'' + CITY.valle + '\')">' +
+        '<a class="um-tl-a" href="' + fHref("cerimoniale") + '#c-citta" data-um-book="citta"><span class="um-tl-i"></span><em class="um-no">' + ("0" + (++ix)).slice(-2) + "</em>" +
+        '<span class="um-tl-t"><b>' + esc(CITTA.n) + "</b><i>La città tra le montagne: la Reggia in alto, le terrazze delle Corti a metà, il fiume e i sottopassi in fondo.</i></span></a>" +
+        '<p class="um-tl-pl">' + vis[2].map(function (k) { return '<a href="' + F[SEC[k].id].href + '">' + esc(SEC[k].n) + "</a>"; }).join("<i>◆</i>") + "</p></article>" : "";
+      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[3].n, "Valcorona e le Corti intorno", statLine(vis[2].concat(vis[3]), F)) +
+        '<div class="um-mos um-mos-9' + (city ? "" : " um-mos-nocity") + '">' + city + order.map(function (p) {
+          var c = p.c, s = SEC[c.k], o = F[s.id];
+          return '<article class="um-tl um-tl-c' + (o.fresh ? " um-fresh" : "") + '" style="--img:url(\'' + c.img + "');--c:" + c.col + '"><a class="um-tl-a" href="' + o.href + '"><span class="um-tl-i"></span>' +
+            '<em class="um-no">' + ("0" + (++ix)).slice(-2) + "</em>" + (c === host ? '<em class="um-ct">ospite della Stagione</em>' : "") +
+            '<span class="um-tl-t"><b>' + esc(c.n) + "</b></span></a></article>";
+        }).join("") + "</div></section>";
     }
     /* capitolo V e VI */
     if (vis[4].length) {
@@ -246,7 +240,7 @@
     }
     if (!vis[2].length && !vis[3].length) out += '<section class="um-closed"><h3>Le porte sono chiuse</h3><p>La città si sta preparando. Le porte di Valcorona si apriranno presto.</p></section>';
 
-    home.innerHTML = hero + '<div class="um-col">' + strip + news2 + out + "</div>";
+    home.innerHTML = hero + '<div class="um-col">' + strip + out + "</div>";
     var cont = $(".container");
     cont.insertBefore(home, cont.firstChild);
     var tag = $(".container > div.tag");
