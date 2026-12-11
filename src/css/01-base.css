@@ -3,47 +3,44 @@
    Le stelle a otto punte, l'emblema e il parquet di sfondo sono disegnati qui (nessuna immagine da scaricare, a parte le foto). */
 
 /* ============ 1. COLORI, CARATTERI, ORE ============ */
+/* Prythian come Oltre la Foschia e le Cronache: nero, crema, una rosa per accento (rose e spine), e il colore delle Corti solo come accenno.
+   Playfair Display per i titoli (con l'ombra rosa sfalsata), IBM Plex Mono per le etichette, Source Serif per leggere. */
 html.um-on{
-  --f-sc:"Monsieur La Doulaise",cursive; --f-ti:"Bodoni Moda",Didot,"Bodoni 72",serif; --f-tx:"Newsreader",Georgia,serif; --f-ui:"Tenor Sans","Gill Sans",sans-serif;
-  --col:1180px; --bar:58px; --ease:cubic-bezier(.2,.8,.2,1);
+  --f-ti:"Playfair Display",Georgia,serif; --f-tx:"Source Serif 4","Source Serif Pro",Georgia,serif; --f-ui:"IBM Plex Mono",ui-monospace,Menlo,monospace; --f-sa:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-sc:"Playfair Display",Georgia,serif;
+  --col:1100px; --bar:52px; --rail:56px; --ease:cubic-bezier(.2,.8,.2,1);
   __ANGOLI__
 }
 html.um-ossidiana{
-  --bg:#08080a; --bg2:#0d0d0f; --pan:#121214; --pan2:#17171a; --pan3:#1e1e22;
-  --ln:rgba(255,255,255,.07); --ln2:rgba(255,255,255,.13); --ln3:rgba(255,255,255,.28);
-  --tx:#d9d9de; --tx2:#9d9da5; --mu:#6c6c74; --hd:#ffffff; --or:#e6e6ec; --or2:#ffffff; --or3:#8d8d96; --ink:#0a0a0c;
-  --vivo:var(--ora); --vivo2:var(--ora); --on-vivo:#0a0a0c;
-  --glass:rgba(10,10,12,.84); --shade:0 26px 60px rgba(0,0,0,.6); --img-f:grayscale(1) contrast(1.08) brightness(.8);
-  --gold:linear-gradient(100deg,#9a9aa3 0%,#f2f2f6 34%,#ffffff 48%,#cfcfd6 64%,#9a9aa3 100%);
-  --glow:0 0 22px rgba(255,255,255,.28); --city-o:.4; --pq:rgba(255,255,255,.025); --rad:10px;
+  --bg:#070707; --bg2:#0b0b0b; --pan:#0e0e0e; --pan2:#121212; --pan3:#181818;
+  --ln:#1b1b1b; --ln2:#262626; --ln3:#4a4646;
+  --tx:#d8d2ca; --tx2:#9d978e; --mu:#6e6a64; --hd:#f4eee5; --or:#e0738d; --or2:#f39bb0; --or3:#a54a61; --ink:#120709;
+  --vivo:var(--or); --vivo2:var(--or2); --on-vivo:#150a0d;
+  --glass:rgba(8,8,8,.94); --shade:0 26px 60px rgba(0,0,0,.6); --img-f:grayscale(1) contrast(1.12) brightness(.66);
+  --gold:linear-gradient(var(--or),var(--or)); --sh:4px 4px 0 var(--or3); --sh-s:2px 2px 0 var(--or3);
+  --glow:none; --pq:rgba(255,255,255,.018); --rad:0px;
   color-scheme:dark;
 }
 html.um-candele{
-  --bg:#f3f3f1; --bg2:#ebebe8; --pan:#fbfbfa; --pan2:#ffffff; --pan3:#f2f2ef;
-  --ln:rgba(10,10,14,.09); --ln2:rgba(10,10,14,.16); --ln3:rgba(10,10,14,.34);
-  --tx:#2f2f34; --tx2:#66666e; --mu:#94949b; --hd:#0b0b0e; --or:#2a2a30; --or2:#0b0b0e; --or3:#8d8d96; --ink:#ffffff;
-  --vivo:var(--ora); --vivo2:var(--ora); --on-vivo:#ffffff;
-  --glass:rgba(251,251,250,.9); --shade:0 20px 50px rgba(10,10,14,.1); --img-f:grayscale(1) contrast(1.04) brightness(1.02);
-  --gold:linear-gradient(100deg,#0b0b0e 0%,#3a3a42 40%,#6b6b75 50%,#2a2a30 70%,#0b0b0e 100%);
-  --glow:none; --city-o:.12; --pq:rgba(10,10,14,.035); --rad:10px;
+  --bg:#efebe4; --bg2:#e8e3da; --pan:#f7f4ee; --pan2:#fbf9f5; --pan3:#ece7de;
+  --ln:#ddd6ca; --ln2:#cdc4b6; --ln3:#9a9084;
+  --tx:#2d2a26; --tx2:#615b52; --mu:#8f887d; --hd:#141210; --or:#b8405c; --or2:#8f2c44; --or3:#e7a3b3; --ink:#fff;
+  --vivo:var(--or); --vivo2:var(--or2); --on-vivo:#fff;
+  --glass:rgba(247,244,238,.96); --shade:0 20px 50px rgba(30,20,10,.1); --img-f:grayscale(1) contrast(1.05) brightness(.95);
+  --gold:linear-gradient(var(--or),var(--or)); --sh:4px 4px 0 var(--or3); --sh-s:2px 2px 0 var(--or3);
+  --glow:none; --pq:rgba(0,0,0,.03); --rad:0px;
   color-scheme:light;
 }
 html[data-ora=alba]{--ora:#f2a497} html[data-ora=giorno]{--ora:#f0cd70} html[data-ora=crepuscolo]{--ora:#e9925e} html[data-ora=notte]{--ora:#9cb6e6}
 html.um-candele[data-ora=alba]{--ora:#bf5f53} html.um-candele[data-ora=giorno]{--ora:#a1781a} html.um-candele[data-ora=crepuscolo]{--ora:#b35a2a} html.um-candele[data-ora=notte]{--ora:#4a64a0}
 
-/* ============ 2. BASE: la valle di notte dietro la pagina ============ */
+/* ============ 2. BASE: nero con grana, la colonna di icone a sinistra ============ */
 html.um-on, html.um-on body{background:var(--bg)!important}
-html.um-on body{margin:0!important;padding:var(--bar) 0 0!important;color:var(--tx);font:400 14px/1.6 var(--f-ui);-webkit-font-smoothing:antialiased;text-align:left;min-height:100vh}
-/* la foto di Valcorona di notte: si vede ai lati e in fondo, mai sotto il testo */
-html.um-on body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--city) center 70%/cover no-repeat;opacity:var(--city-o);filter:grayscale(1) brightness(.85) contrast(1.05);
-  -webkit-mask:linear-gradient(90deg,#000 0,#000 calc(50% - 700px),rgba(0,0,0,.12) calc(50% - 560px),rgba(0,0,0,.12) calc(50% + 560px),#000 calc(50% + 700px),#000 100%);mask:linear-gradient(90deg,#000 0,#000 calc(50% - 700px),rgba(0,0,0,.12) calc(50% - 560px),rgba(0,0,0,.12) calc(50% + 560px),#000 calc(50% + 700px),#000 100%)}
-/* il parquet della Reggia (a losanghe, come a Versailles) e la luce dell'ora */
-html.um-on body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
-  radial-gradient(80% 50% at 50% -8%,color-mix(in srgb,var(--ora) 10%,transparent),transparent 65%),
-  linear-gradient(45deg,transparent 48.6%,var(--pq) 49.2% 50.8%,transparent 51.4%) 0 0/46px 46px,
-  linear-gradient(-45deg,transparent 48.6%,var(--pq) 49.2% 50.8%,transparent 51.4%) 0 0/46px 46px}
-html.um-on{--city:url("https://images.unsplash.com/photo-1641053433241-9b5426db84db?auto=format&fit=crop&w=2000&q=60")}
-:where(html.um-on body)>:where(:not(.um-carnet,#um-up,#um-bookov,.menuwrap,#um-rail)){position:relative;z-index:1}
+html.um-on body{margin:0!important;padding:var(--bar) 0 0 var(--rail)!important;color:var(--tx);font:400 15px/1.6 var(--f-tx);-webkit-font-smoothing:antialiased;text-align:left;min-height:100vh}
+html.um-on body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 80% at 50% 0%,transparent 40%,rgba(0,0,0,.45));opacity:1}
+html.um-on body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+html.um-candele body::before{background:none}
+:where(html.um-on body)>:where(:not(.um-carnet,#um-up,#um-bookov,.menuwrap,#um-rail,#um-lr,#um-dots)){position:relative;z-index:1}
 html.um-on ::selection{background:var(--or);color:var(--ink)}
 html.um-on a{color:var(--hd);text-decoration:none;transition:color .25s,opacity .25s,background-color .25s,border-color .25s}
 html.um-on a:hover{color:var(--or2)}
