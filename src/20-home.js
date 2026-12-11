@@ -227,7 +227,12 @@
           return '<article class="um-tl um-tl-c' + (o.fresh ? " um-fresh" : "") + '" style="--img:url(\'' + c.img + "');--c:" + c.col + '"><a class="um-tl-a" href="' + o.href + '"><span class="um-tl-i"></span>' +
             '<em class="um-no">' + ("0" + (++ix)).slice(-2) + "</em>" + (c === host ? '<em class="um-ct">ospite della Stagione</em>' : "") +
             '<span class="um-tl-t"><b>' + esc(c.n) + "</b></span></a></article>";
-        }).join("") + "</div></section>";
+        }).join("") + "</div>" +
+        /* la Precedenza, come nel primo Prythian: l'orologio dell'Ascesa di ogni Corte */
+        '<div class="um-prec"><header class="um-prec-h"><p class="um-k"><b>■</b> L\'ordine della Sala del Trono</p><h3>La Precedenza</h3></header>' +
+        '<ol class="um-prec-l">' + prec.map(function (p, i) {
+          return '<li style="--c:' + p.c.col + ";--img:url('" + p.c.img + "')\"><a href=\"" + fHref(p.c.k) + '"><span class="um-prec-n">' + ROMAN[i + 1] + '</span><span class="um-med"><i></i>' + clockSVG(p.a, 12) + "</span><b>" + esc(p.c.b) + "</b><small>Ascesa " + p.a + "/12</small></a></li>";
+        }).join("") + "</ol><p class=\"um-prec-note\">A fine Stagione la Corte che riempie l'orologio dell'Ascesa sale di un posto. Gli incarichi riusciti lo fanno avanzare.</p></div></section>";
     }
     /* capitolo V e VI */
     if (vis[4].length) {
