@@ -10,7 +10,7 @@
 .um-crumbs a:hover{color:var(--hd)!important}
 .um-crumbs i{font-style:normal;font-size:8px;color:var(--or)}
 .um-crumbs b{font-weight:600;color:var(--or)}
-html.um-on:not(.um-p-home) .container{max-width:calc(var(--col) + 64px)!important;margin:0 auto!important;padding:28px 32px 20px!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0}
+html.um-on:not(.um-p-home) .container{box-sizing:border-box!important;max-width:calc(var(--col) + 32px)!important;margin:0 auto!important;padding:28px 16px 20px!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0}
 html.um-on .container > ul.nav.um-nav-ff, html.um-on .topic ~ ul.nav, html.um-on.um-p-topic .container > ul.nav{display:none!important}
 
 /* la testata delle sezioni */
@@ -124,3 +124,10 @@ html.um-on ol.big_list > li .bb h3 a{font-family:var(--f-ti)!important;font-weig
 html.um-p-forum .forum .big_list > li.um-li-empty .aa{display:none!important}
 html.um-on select{padding-top:0!important;padding-bottom:0!important;line-height:30px!important}
 .um-pa-st small{letter-spacing:.02em}
+
+/* meno nero, come le Cronache: pannelli in grigi a scalini sopra il fondo, niente veli colorati */
+.um-info{background:var(--pan)!important}
+html.um-on li.post.um-post{background:var(--pan)!important}
+.um-sch-l, .um-sch-r, .um-cd{background:var(--pan)!important}
+.um-cd-f, .um-tl-f{background:var(--pan2)!important}
+.um-cgi{background:var(--pan2)!important}
