@@ -1,16 +1,16 @@
 @@ invito | I | L'invito | Che cos'è Prythian, e come si entra
 
-> Era la sala del trono dei tiranni. Adesso è la sala da ballo più bella del mondo. Le pareti ricordano entrambe le cose.
+> Valcorona non dorme mai: quando la Reggia spegne i lampadari, la Città Bassa accende le lanterne.
 
 **Prythian** è un gioco di ruolo play by forum ambientato in un universo alternativo del mondo fatato di *A Court of Thorns and Roses*. Non ci sono personaggi canonici e nessun evento dei libri è già accaduto: Prythian è nostra, e la storia la scriviamo noi.
 
-Il cuore del mondo è la Montagna. Un tempo era la reggia dei Daglan, i tiranni che regnavano su fate e umani. Quando furono cacciati, i vincitori non la abbatterono: la riempirono di musica. Oggi sotto la Montagna vive la corte più splendida di Prythian, quella dell'Alto Re e dell'Alta Regina, e tutte le Corti sono obbligate a tenerci una delegazione. Fate, umani, emissari, servitori, spie e amanti: tutti, prima o poi, scendono le scale d'ossidiana.
+Il cuore del mondo è **Valcorona**, la città tra le montagne. Un tempo, nella montagna che la sovrasta, c'era la reggia dei Daglan, i tiranni che regnavano su fate e umani. Quando furono cacciati, i vincitori non la abbatterono: la aprirono, la riempirono di musica, e nella valle ai suoi piedi crebbe una città intera. Oggi lassù vive la corte più splendida di Prythian, quella dell'Alto Re e dell'Alta Regina; sulle terrazze ogni Corte tiene il suo palazzo; lungo il fiume ci sono mercati, locande e teatri. Fate, umani, emissari, servitori, spie e amanti: tutti, prima o poi, passano la Porta dei Re.
 
 ## Che cosa si gioca
 
 - **Intrigo di corte.** Balli, udienze, duelli d'onore, matrimoni combinati, debiti, ricatti, voci che rovinano un nome in una sera.
 - **Romanticismo.** Amori proibiti, legami tra compagni, cuori spezzati tra un valzer e l'altro.
-- **Pericolo.** Sotto la seta ci sono le lame: la Montagna ha corridoi che nessuno ricorda, e Hybern guarda dal mare.
+- **Pericolo.** Sotto la seta ci sono le lame: sotto la città corrono gallerie che nessuno ricorda, e Hybern guarda dal mare.
 
 Il tono è quello di una *romantasy* adulta: passione, tensione e violenza ci sono, ma raccontate con gusto. I contenuti più espliciti si chiudono dietro una porta o dentro uno spoiler.
 
@@ -23,7 +23,7 @@ Usiamo **Court of Blades**, il gioco Forged in the Dark di intrighi e duelli, ad
 1. **Leggi il Cerimoniale.** Questo libro: il mondo, le regole, il sistema.
 2. **Prenota un volto** nei Ritratti, se usi un prestavolto.
 3. **Scrivi la scheda** con il modello del capitolo XI e pubblicala in *In attesa d'udienza*.
-4. **Ricevi il sigillo.** Quando lo staff approva, la scheda entra nel *Libro d'Oro* e il tuo personaggio può scendere sotto la Montagna.
+4. **Ricevi il sigillo.** Quando lo staff approva, la scheda entra nel *Libro d'Oro* e il tuo personaggio può entrare a Valcorona.
 
 ::: nota Un account, un personaggio
 Su ForumFree ogni personaggio ha il suo account. Se ne hai più di uno, scrivilo nella scheda alla voce *Giocatore*: così lo staff sa che siete la stessa persona.
@@ -37,7 +37,7 @@ Su ForumFree ogni personaggio ha il suo account. Se ne hai più di uno, scrivilo
 
 Per tremila anni Prythian ebbe dei padroni. I Daglan venivano da un altro cielo: alti, bellissimi, freddi come la luce delle stelle. Non regnavano con le armi ma con la fame: si nutrivano del potere dei loro sudditi, fate e umani, come si beve da una fonte. Chi aveva molta magia viveva in catene dorate; chi ne aveva poca serviva.
 
-Il loro trono era scavato nel cuore di una montagna al centro del mondo. Lì sotto si decidevano le sorti di ogni Corte.
+Il loro trono era scavato nel cuore di una montagna al centro del mondo, e da lì si decidevano le sorti di ogni Corte. Nella valle ai suoi piedi c'erano solo le baracche dei servi e le strade dei tributi.
 
 ## La Sollevazione
 
@@ -49,11 +49,11 @@ Fu firmata una tregua che regge ancora: i Daglan restano a Hybern, Prythian non 
 
 Rimaste sole, le Corti stavano per sbranarsi a vicenda. Le salvò il **Patto della Montagna**. Gli Alti Signori elessero un Alto Re e un'Alta Regina, li misero sul trono dei Daglan e giurarono tre cose:
 
-- **Nessuna guerra tra le Corti.** Le dispute si risolvono sotto la Montagna, davanti al Trono: con la parola, con un duello d'onore, con un matrimonio.
-- **Ogni Corte tiene un'Ala sotto la Montagna** e vi passa la Stagione, con i suoi nobili migliori. Chi manca, perde la voce.
+- **Nessuna guerra tra le Corti.** Le dispute si risolvono a Valcorona, davanti al Trono: con la parola, con un duello d'onore, con un matrimonio.
+- **Ogni Corte tiene un'Ala a Valcorona**, un palazzo nella Città Alta, e vi passa la Stagione con i suoi nobili migliori. Chi manca, perde la voce.
 - **Gli umani sono ospiti.** Le Terre Mortali non sono più servitù: i loro ambasciatori siedono a corte e la Porta Mortale non si chiude mai.
 
-Da allora le Corti non si fanno la guerra. Si fanno qualcosa di peggio: si fanno la corte.
+Intorno alle otto Ali e alla Reggia, in quattro secoli e mezzo, è cresciuta una città: chi serviva i palazzi ci ha messo casa, chi vendeva qualcosa ci ha aperto bottega, e il nome è venuto da sé. Da allora le Corti non si fanno la guerra. Si fanno qualcosa di peggio: si fanno la corte.
 
 ## Il Gioco della Precedenza
 
@@ -63,15 +63,21 @@ La Precedenza cambia di Stagione in Stagione, a seconda di chi ha servito meglio
 
 ## Oggi
 
-È l'anno **487 della Montagna**. Il Patto ha retto per quasi cinque secoli, ma qualcosa scricchiola:
+È l'anno **487 del Patto**. Il Patto ha retto per quasi cinque secoli, ma qualcosa scricchiola:
 
 - Dieci anni fa il Trono ha ripreso un rito dimenticato, il **Dono degli Otto**: gli Alti Signori insieme possono trasformare un umano in fata. Ogni Corte vuole decidere chi.
 - Da Hybern arrivano sempre più spesso fuggiaschi strani: umani che il Calderone ha cambiato. Li chiamano **Nati dal Calderone**, e nessuno sa di chi siano davvero.
 - L'Emissario di Hybern siede a corte da tre Stagioni. Sorride molto.
 
-@@ montagna | III | Sotto la Montagna | La corte, i suoi luoghi e il suo cerimoniale
+@@ citta | III | Valcorona | La città tra le montagne, i suoi quartieri e il suo cerimoniale
 
-> La Montagna non ha cielo. Le ore le suonano le campane, e la luce la decidono i lampadari.
+> Valcorona ha due cieli: quello vero, stretto tra le montagne, e quello dei lampadari della Reggia, che non tramonta mai.
+
+## La città
+
+**Valcorona** sorge dove la montagna dei Daglan si apre in due: una valle stretta, un fiume freddo, il **Lume**, che la attraversa da nord a sud, ponti, scalinate e tetti d'ardesia arrampicati sulle pareti di roccia. Le funicolari dell'Alba salgono dalla riva alla Reggia; di notte la città è un nastro di lanterne steso tra due ombre.
+
+Non appartiene a nessuna Corte: è del Trono, e quindi di tutti. Ci vivono fate di ogni Corte, fate minori, umani delle Terre Mortali, fuggiaschi di Hybern, artisti, banchieri, spie. Qui si fa tutto quello che il Patto vieta di fare altrove: si tratta, si tradisce, ci si sposa, ci si sfida.
 
 ## L'Alto Trono
 
@@ -81,35 +87,54 @@ Il Trono tiene le Corti vicine come si tiene un mazzo di carte: tutte in mano, n
 
 ## La Casa del Trono
 
-- **La Guardia d'Ossidiana.** Soldati mascherati di nero, legati al Trono e a nessuna Corte. Non parlano mai durante il servizio.
-- **Il Gran Ciambellano.** Decide chi entra, dove siede e quando parla. Conosce la Precedenza meglio di chiunque.
-- **La Voce del Trono.** L'araldo: legge i decreti e annuncia gli ospiti.
-- **L'Archivista del Libro d'Oro.** Registra ogni nome presentato a corte. Chi non è nel Libro, sotto la Montagna non esiste.
+- **La Guardia d'Ossidiana.** Soldati mascherati di nero, legati al Trono e a nessuna Corte. Tengono le porte della città e non parlano mai durante il servizio.
+- **Il Gran Ciambellano.** Decide chi entra a corte, dove siede e quando parla. Conosce la Precedenza meglio di chiunque.
+- **La Voce del Trono.** L'araldo: legge i decreti sulla piazza e annuncia gli ospiti a palazzo.
+- **L'Archivista del Libro d'Oro.** Registra ogni nome presentato a corte. Chi non è nel Libro, a Valcorona non esiste.
 
-## I luoghi
+## I quartieri
+
+### La Reggia
+
+In alto, scavata nel fianco della montagna: l'antico palazzo dei Daglan, oggi la corte dell'Alto Trono.
 
 - **La Sala del Trono.** Pavimenti d'ossidiana lucida come acqua nera, colonne d'oro, otto lampadari, uno per Corte. Qui si tengono udienze, processi e balli.
-- **La Galleria degli Specchi.** Trecento specchi di vetro scuro. Dicono che di notte mostrino chi eri prima di arrivare.
-- **I Giardini di Pietra.** Serre sotterranee illuminate da luci fatate e da un frammento di sole che la Corte del Giorno regalò al Trono.
-- **Le Otto Ali.** Ogni Corte ha la sua ala, con appartamenti, saloni e segreti. Entrarci senza invito è un'offesa.
-- **Il Teatro e la Cappella della Madre.** Spettacoli, matrimoni e funerali.
-- **Le Cucine e i Sottopassi.** Il mondo di sotto: servitù, fate minori, umani, contrabbandieri. Chi conosce i corridoi di servizio arriva ovunque.
+- **I Giardini di Pietra.** Serre dentro la roccia, illuminate da luci fatate e da un frammento di sole che la Corte del Giorno regalò al Trono.
+- **La Cappella della Madre.** Matrimoni, giuramenti e funerali.
 - **Le Vecchie Prigioni.** Le celle dei Daglan, murate dopo la Sollevazione. Ufficialmente.
+
+### La Città Alta
+
+Sulle terrazze tra la Reggia e il fiume: la città dei nobili.
+
+- **La Galleria degli Specchi.** Il passaggio coperto che scende dalla Reggia alla Città Alta: trecento specchi di vetro scuro. Dicono che di notte mostrino chi eri prima di arrivare.
+- **Le Otto Ali.** I palazzi delle Corti, uno per ciascuna, con appartamenti, saloni e segreti. Entrarci senza invito è un'offesa.
+- **Il Teatro delle Maschere, i salotti, le case da gioco.** Dove si va per farsi vedere, e per vedere chi non vuole farsi vedere.
+- **Il Mercato dei Fiori.** Profumi, sete, gioielli, e messaggi nascosti nei bouquet.
+
+### La Città Bassa
+
+Lungo il Lume, in fondo alla valle: la città di tutti gli altri.
+
+- **Il Lungofiume e il Porto delle Chiatte.** Merci da ogni Corte, contrabbandieri, ponti che si alzano di notte.
+- **Le locande e i mercati.** Fate minori, umani, artigiani, musicisti: chi conosce la Città Bassa sa tutto prima della Reggia.
+- **La Porta Mortale.** A sud, verso le Terre Mortali: per il Patto non si chiude mai.
+- **I Sottopassi.** Le vecchie gallerie dei Daglan, sotto la città e dentro la montagna. Servitù, contrabbando, scorciatoie. Chi conosce i corridoi di servizio arriva ovunque, anche nella Reggia.
 
 ## Il Cerimoniale
 
-La vita sotto la Montagna segue regole antiche. Infrangerle non è un crimine: è peggio, è uno **scandalo**.
+La vita a Valcorona segue regole antiche. Infrangerle non è un crimine: è peggio, è uno **scandalo**.
 
-- **Le ore.** La Montagna non vede il sole: le ore sono delle Corti solari. Le campane dell'**Alba**, del **Giorno**, del **Crepuscolo** e della **Notte** cambiano il colore dei lampadari: rosa, oro, viola, argento.
+- **Le ore.** Le campane della Reggia battono le ore delle Corti solari: l'**Alba**, il **Giorno**, il **Crepuscolo** e la **Notte**. A ogni campana i lampioni della città cambiano colore: rosa, oro, ambra, argento.
 - **La Stagione.** Ogni stagione dell'anno ha una Corte ospite, quella del suo nome: l'Inverno da dicembre a febbraio, la Primavera fino a maggio, l'Estate fino ad agosto, l'Autunno fino a novembre. La Corte ospite apre e chiude la Stagione con un ballo.
 - **Le maschere.** Ai balli in maschera nessuno ha un nome. Ciò che si dice dietro una maschera non si può riportare. In teoria.
 - **I colori.** Si veste il colore della propria Corte. Vestire quello di un'altra è una dichiarazione: d'amore, di alleanza o di guerra.
-- **Il duello d'onore.** È l'unica violenza ammessa sotto la Montagna, davanti a testimoni e con il permesso del Ciambellano. Il primo sangue chiude la questione. Quasi sempre.
+- **Il duello d'onore.** È l'unica violenza ammessa a Valcorona, davanti a testimoni e con il permesso del Ciambellano. Il primo sangue chiude la questione. Quasi sempre.
 - **Gli ospiti.** Gli umani e i fuggiaschi di Hybern sono ospiti del Trono. Torcergli un capello è offendere la Regina.
 
 @@ corti | IV | Le otto Corti | Quattro stagioni, quattro ore del giorno
 
-> Primavera, Estate, Autunno, Inverno: le Corti delle stagioni. Alba, Giorno, Crepuscolo, Notte: le Corti del sole. E in mezzo, la Montagna.
+> Primavera, Estate, Autunno, Inverno: le Corti delle stagioni. Alba, Giorno, Crepuscolo, Notte: le Corti del sole. E in mezzo, Valcorona.
 
 Prythian è divisa in otto Corti. Ognuna ha un Alto Signore o un'Alta Signora, una terra, una magia e una **Forza**: ciò che sa fare meglio delle altre e che porta al Trono. I personaggi possono nascere in una Corte, servirne un'altra, o non appartenere a nessuna.
 
@@ -118,16 +143,16 @@ Gli Alti Signori sono personaggi dello staff. I loro figli, consiglieri, emissar
 [[corti]]
 
 ::: nota La Corte del Crepuscolo
-È la più giovane. Prima della Sollevazione non esisteva: nacque con il Patto, come ricompensa per le fate che aprirono ai ribelli le vie segrete della Montagna. Le Corti antiche non l'hanno mai trattata come una pari.
+È la più giovane. Prima della Sollevazione non esisteva: nacque con il Patto, come ricompensa per le fate che aprirono ai ribelli le vie segrete dentro la montagna dei Daglan. Le Corti antiche non l'hanno mai trattata come una pari.
 :::
 
 ## Il Trono e i senza Corte
 
-Chi non serve una Corte può servire il **Trono**: guardie, dame della Regina, funzionari, spie del Ciambellano. Oppure nessuno: mercenari, artisti, umani in cerca di fortuna, fuggiaschi di Hybern. Sotto la Montagna c'è posto per tutti, finché qualcuno paga.
+Chi non serve una Corte può servire il **Trono**: guardie, dame della Regina, funzionari, spie del Ciambellano. Oppure nessuno: mercenari, artisti, umani in cerca di fortuna, fuggiaschi di Hybern. A Valcorona c'è posto per tutti, finché qualcuno paga.
 
 @@ popoli | V | Popoli e nascite | Chi siete, e da dove venite
 
-> Nato fata, fatto fata, o rimasto umano: sotto la Montagna lo chiedono sempre per primo.
+> Nato fata, fatto fata, o rimasto umano: a Valcorona lo chiedono sempre per primo.
 
 ## Alti Fae
 
@@ -135,7 +160,7 @@ La nobiltà di Prythian. Immortali o quasi, bellissimi, forti, con orecchie a pu
 
 ## Fae minori
 
-Spiriti delle acque e dei boschi, creature con ali, corna, squame, pelle di corteccia. Alcuni servono, altri tramano, molti sono più antichi delle Corti. Sotto la Montagna lavorano nelle cucine e nei teatri, e sanno tutto.
+Spiriti delle acque e dei boschi, creature con ali, corna, squame, pelle di corteccia. Alcuni servono, altri tramano, molti sono più antichi delle Corti. A Valcorona lavorano nelle cucine, nei teatri e sul fiume, e sanno tutto.
 
 ## Illiriani
 
@@ -147,7 +172,7 @@ Figli di una fata e di un umano. Vivono più a lungo degli umani e meno delle fa
 
 ## Umani
 
-Vengono dalle **Terre Mortali**, a sud. Il Patto li ha resi ospiti e non più servi, ma la memoria è lunga: per molte fate restano fragili, brevi, un po' ridicoli. Per altri sono la cosa più interessante della Montagna. Gli umani non hanno magia, ma hanno fretta, e la fretta a corte è un'arma.
+Vengono dalle **Terre Mortali**, a sud. Il Patto li ha resi ospiti e non più servi, ma la memoria è lunga: per molte fate restano fragili, brevi, un po' ridicoli. Per altri sono la cosa più interessante di Valcorona. Gli umani non hanno magia, ma hanno fretta, e la fretta a corte è un'arma.
 
 ## High-Made, i Plasmati dagli Otto
 
@@ -191,7 +216,7 @@ Raramente due anime si riconoscono: è il **legame**, il filo che unisce due com
 
 Un personaggio che non scrive per **sessanta giorni**, senza assenza segnalata, va in *riposo*: la scheda passa nell'archivio e può essere riaperta chiedendo allo staff.
 
-@@ sistema | VII | La lama e il favore | Il sistema: tirare i dadi sotto la Montagna
+@@ sistema | VII | La lama e il favore | Il sistema: tirare i dadi a Valcorona
 
 > La fortuna è della Madre. Il resto è tuo.
 
@@ -349,7 +374,7 @@ La moneta di Prythian è la **corona** d'oro. I personaggi ne hanno qualcuna nel
 
 @@ cuori | X | Cuori | L'amore, il desiderio e il legame
 
-> Sotto la Montagna si sposa per alleanza e si ama per rovina.
+> A Valcorona si sposa per alleanza e si ama per rovina.
 
 ## L'Amato
 
@@ -372,7 +397,7 @@ Il legame è il destino, non una scelta. Per averlo serve che l'orologio del cuo
 
 @@ scheda | XI | La scheda | Come presentarsi a corte
 
-> Chi non è nel Libro d'Oro, sotto la Montagna non esiste.
+> Chi non è nel Libro d'Oro, a Valcorona non esiste.
 
 La scheda si scrive in un messaggio solo, nella sezione **In attesa d'udienza**, copiando il modello qui sotto. Ogni riga ha il suo nome seguito dai due punti: il forum la legge e la trasforma in una pagina del Libro d'Oro. Il titolo della discussione è il **nome del personaggio**; la descrizione è la sua **Corte**.
 
