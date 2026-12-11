@@ -1,40 +1,49 @@
-/* PRYTHIAN - la corte sotto la Montagna (prythianprovegdr.forumfree.it). Codice di Skylark.
-   Ossidiana e oro: la Galleria degli Specchi sotto la montagna. Tema scuro "Ossidiana", tema chiaro "Candele".
-   Le cornici dorate, il lampadario e le stelle a otto punte sono disegnati qui (nessuna immagine da scaricare). */
+/* PRYTHIAN - Valcorona, la città tra le montagne (prythianprovegdr.forumfree.it). Codice di Skylark.
+   Ossidiana e oro: tema scuro "Ossidiana" (nero neutro, niente viola), tema chiaro "Candele". Un rosso per ciò che è vivo.
+   Le stelle a otto punte, l'emblema e il parquet di sfondo sono disegnati qui (nessuna immagine da scaricare, a parte le foto). */
 
 /* ============ 1. COLORI, CARATTERI, ORE ============ */
 html.um-on{
   --f-sc:"Monsieur La Doulaise",cursive; --f-ti:"Bodoni Moda",Didot,"Bodoni 72",serif; --f-tx:"Newsreader",Georgia,serif; --f-ui:"Tenor Sans","Gill Sans",sans-serif;
-  --col:1180px; --bar:54px; --ease:cubic-bezier(.2,.8,.2,1);
+  --col:1180px; --bar:58px; --ease:cubic-bezier(.2,.8,.2,1);
   __ANGOLI__
 }
 html.um-ossidiana{
-  --bg:#09080a; --bg2:#0e0c0f; --pan:#121013; --pan2:#18151a; --pan3:#201c22;
-  --ln:rgba(217,183,112,.13); --ln2:rgba(217,183,112,.26); --ln3:rgba(217,183,112,.52);
-  --tx:#cfc7ba; --tx2:#9b9285; --mu:#6c655c; --hd:#f2e9d9; --or:#d9b770; --or2:#f3dfa6; --or3:#9e7c3d; --ink:#0b0a0c;
-  --glass:rgba(11,10,12,.82); --shade:0 30px 70px rgba(0,0,0,.55); --img-f:grayscale(1) contrast(1.08) brightness(.78);
+  --bg:#0a0a0b; --bg2:#0f0f10; --pan:#141415; --pan2:#19191a; --pan3:#212123;
+  --ln:rgba(228,221,208,.08); --ln2:rgba(228,221,208,.15); --ln3:rgba(228,221,208,.3);
+  --tx:#d2cfc9; --tx2:#9a9790; --mu:#6c6a65; --hd:#f3f0ea; --or:#d6b67a; --or2:#f0dcae; --or3:#9e8150; --ink:#0c0c0d;
+  --vivo:#cf4f4a; --vivo2:#e0716a;
+  --glass:rgba(12,12,13,.86); --shade:0 26px 60px rgba(0,0,0,.55); --img-f:saturate(.55) contrast(1.05) brightness(.8);
   --gold:linear-gradient(100deg,#8a6a2f 0%,#e8cd8b 30%,#fff1c7 46%,#c9a55d 62%,#8a6a2f 100%);
+  --city-o:.42; --pq:rgba(228,221,208,.03);
   color-scheme:dark;
 }
 html.um-candele{
-  --bg:#ebe5d9; --bg2:#e2dacb; --pan:#f6f2e9; --pan2:#fdfaf3; --pan3:#eee7d8;
-  --ln:rgba(120,88,36,.17); --ln2:rgba(120,88,36,.3); --ln3:rgba(120,88,36,.56);
-  --tx:#3a332a; --tx2:#6d6355; --mu:#988c7a; --hd:#1c1711; --or:#9a7330; --or2:#6f4f19; --or3:#c7a25a; --ink:#fffaf0;
-  --glass:rgba(246,242,233,.88); --shade:0 24px 60px rgba(84,62,24,.16); --img-f:grayscale(1) contrast(1.02) brightness(1.02);
+  --bg:#efede8; --bg2:#e7e4dd; --pan:#f8f7f3; --pan2:#fdfcf9; --pan3:#f0eee8;
+  --ln:rgba(40,36,30,.11); --ln2:rgba(40,36,30,.19); --ln3:rgba(40,36,30,.38);
+  --tx:#34312c; --tx2:#67625a; --mu:#948f86; --hd:#161411; --or:#97722f; --or2:#6d4f1a; --or3:#c7a467; --ink:#fffdf8;
+  --vivo:#b83a34; --vivo2:#c9483f;
+  --glass:rgba(248,247,243,.9); --shade:0 20px 50px rgba(30,26,20,.12); --img-f:saturate(.55) contrast(1.02) brightness(1.02);
   --gold:linear-gradient(100deg,#7a5a20 0%,#b98d3f 30%,#e2c27c 46%,#a57c34 62%,#7a5a20 100%);
+  --city-o:.14; --pq:rgba(40,36,30,.04);
   color-scheme:light;
 }
-html[data-ora=alba]{--ora:#f2a497} html[data-ora=giorno]{--ora:#f0cd70} html[data-ora=crepuscolo]{--ora:#bd96ea} html[data-ora=notte]{--ora:#a8bcf2}
-html.um-candele[data-ora=alba]{--ora:#bf5f53} html.um-candele[data-ora=giorno]{--ora:#a1781a} html.um-candele[data-ora=crepuscolo]{--ora:#7a50ad} html.um-candele[data-ora=notte]{--ora:#4f64a6}
+html[data-ora=alba]{--ora:#f2a497} html[data-ora=giorno]{--ora:#f0cd70} html[data-ora=crepuscolo]{--ora:#e9925e} html[data-ora=notte]{--ora:#9cb6e6}
+html.um-candele[data-ora=alba]{--ora:#bf5f53} html.um-candele[data-ora=giorno]{--ora:#a1781a} html.um-candele[data-ora=crepuscolo]{--ora:#b35a2a} html.um-candele[data-ora=notte]{--ora:#4a64a0}
 
-/* ============ 2. BASE ============ */
+/* ============ 2. BASE: la valle di notte dietro la pagina ============ */
 html.um-on, html.um-on body{background:var(--bg)!important}
 html.um-on body{margin:0!important;padding:var(--bar) 0 0!important;color:var(--tx);font:400 14px/1.6 var(--f-ui);-webkit-font-smoothing:antialiased;text-align:left;min-height:100vh}
-html.um-on body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
-  radial-gradient(90% 60% at 50% -10%,color-mix(in srgb,var(--ora) 9%,transparent),transparent 60%),
-  radial-gradient(120% 80% at 50% 120%,rgba(0,0,0,.35),transparent 60%)}
-html.um-candele body::before{background:radial-gradient(90% 60% at 50% -10%,color-mix(in srgb,var(--ora) 12%,transparent),transparent 60%)}
-:where(html.um-on body)>:where(:not(.um-carnet,#um-up,#um-bookov,.menuwrap)){position:relative;z-index:1}
+/* la foto di Valcorona di notte: si vede ai lati e in fondo, mai sotto il testo */
+html.um-on body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--city) center 70%/cover no-repeat;opacity:var(--city-o);filter:saturate(.6) brightness(.85);
+  -webkit-mask:linear-gradient(90deg,#000 0,#000 calc(50% - 700px),rgba(0,0,0,.12) calc(50% - 560px),rgba(0,0,0,.12) calc(50% + 560px),#000 calc(50% + 700px),#000 100%);mask:linear-gradient(90deg,#000 0,#000 calc(50% - 700px),rgba(0,0,0,.12) calc(50% - 560px),rgba(0,0,0,.12) calc(50% + 560px),#000 calc(50% + 700px),#000 100%)}
+/* il parquet della Reggia (a losanghe, come a Versailles) e la luce dell'ora */
+html.um-on body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(80% 50% at 50% -8%,color-mix(in srgb,var(--ora) 10%,transparent),transparent 65%),
+  linear-gradient(45deg,transparent 48.6%,var(--pq) 49.2% 50.8%,transparent 51.4%) 0 0/46px 46px,
+  linear-gradient(-45deg,transparent 48.6%,var(--pq) 49.2% 50.8%,transparent 51.4%) 0 0/46px 46px}
+html.um-on{--city:url("https://images.unsplash.com/photo-1641053433241-9b5426db84db?auto=format&fit=crop&w=2000&q=60")}
+:where(html.um-on body)>:where(:not(.um-carnet,#um-up,#um-bookov,.menuwrap,#um-rail)){position:relative;z-index:1}
 html.um-on ::selection{background:var(--or);color:var(--ink)}
 html.um-on a{color:var(--hd);text-decoration:none;transition:color .25s,opacity .25s,background-color .25s,border-color .25s}
 html.um-on a:hover{color:var(--or2)}
@@ -73,23 +82,18 @@ html.um-on ::-webkit-scrollbar-track{background:var(--bg)}
 .um-x{position:absolute;top:14px;right:14px;z-index:3;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--ln2);background:var(--pan);color:var(--hd);cursor:pointer;transition:border-color .3s,transform .4s var(--ease)}
 .um-x:hover{border-color:var(--or);transform:rotate(90deg)}
 
-/* la cornice dorata: due fili e quattro angoli a ricciolo (maschere, cosi' seguono il colore del tema) */
-:is(.um-frame,.um-alm,.um-gaz,.um-pros,.um-gp,.um-book,.um-cn-card,.um-state,.um-vt,.um-osp-c,.um-bookov-in)::after{
-  content:"";position:absolute;inset:5px;pointer-events:none;z-index:2;background:var(--or);opacity:.75;
-  -webkit-mask:var(--k-tl) top left/26px 26px no-repeat,var(--k-tr) top right/26px 26px no-repeat,var(--k-bl) bottom left/26px 26px no-repeat,var(--k-br) bottom right/26px 26px no-repeat;
-  mask:var(--k-tl) top left/26px 26px no-repeat,var(--k-tr) top right/26px 26px no-repeat,var(--k-bl) bottom left/26px 26px no-repeat,var(--k-br) bottom right/26px 26px no-repeat}
-:is(.um-frame,.um-alm,.um-gaz,.um-pros,.um-gp,.um-book,.um-cn-card,.um-state,.um-vt,.um-osp-c,.um-bookov-in){position:relative;border:1px solid var(--ln2);background:var(--pan);box-shadow:inset 0 0 0 4px var(--pan),inset 0 0 0 5px var(--ln)}
+/* i pannelli: un filo sottile e un fondo appena più chiaro della notte (niente cornici d'oro) */
+:is(.um-frame,.um-alm,.um-gaz,.um-pros,.um-gp,.um-book,.um-cn-card,.um-vt,.um-osp-c,.um-bookov-in){position:relative;border:1px solid var(--ln2);background:var(--pan);box-shadow:0 1px 0 rgba(255,255,255,.015) inset}
 
-/* il ritratto ovale nella cornice d'oro (le miniature di corte) */
-.um-oval{position:relative;display:block;width:120px;aspect-ratio:4/5;flex:none;border-radius:50%;padding:5px;background:var(--gold);box-shadow:0 12px 30px rgba(0,0,0,.45)}
-.um-oval::before{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(0,0,0,.35)}
-.um-oval img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;background:var(--bg2);filter:saturate(.88)}
+/* il ritratto: un rettangolo con un filo sottile nel colore della Corte (gli ovali sono andati in soffitta) */
+.um-oval{position:relative;display:block;width:120px;aspect-ratio:3/4;flex:none;border-radius:3px;overflow:hidden;border:1px solid color-mix(in srgb,var(--c,var(--or)) 40%,var(--ln2));background:var(--bg2);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.um-oval img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:saturate(.92)}
 .um-oval-0{display:grid;place-items:center}
-.um-oval-0 b{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--pan3),var(--bg2));font:400 52px/1 var(--f-sc);color:var(--c,var(--or))}
-.um-oval-xl{width:190px}
+.um-oval-0 b{display:grid;place-items:center;width:100%;height:100%;background:radial-gradient(circle at 50% 35%,var(--pan3),var(--bg2));font:400 52px/1 var(--f-sc);color:var(--c,var(--or))}
+.um-oval-xl{width:200px}
 .um-oval-m{width:112px}
-.um-oval-s{width:46px;padding:3px;box-shadow:none}
-.um-oval-s b{font-size:24px}
+.um-oval-s{width:40px;aspect-ratio:1;border-radius:50%;box-shadow:none}
+.um-oval-s b{font-size:22px}
 
 /* i puntini delle azioni: perle */
 .um-dots{display:inline-flex;gap:5px}

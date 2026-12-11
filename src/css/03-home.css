@@ -1,14 +1,14 @@
 
 /* ============ 5. LA PRIMA PAGINA ============ */
-html.um-p-home .container{max-width:none!important;width:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html.um-on.um-p-home .container{max-width:none!important;min-height:0;border:0!important;width:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
 html.um-p-home .container > table, html.um-p-home ul.board, html.um-p-home ul.stats, html.um-on #ffHtmlLogoStart, html.um-on #ffHtmlLogoEnd{display:none!important}
 html.um-p-home #um-cfg{display:none!important}
 .um-col{max-width:var(--col);margin:0 auto!important;padding:0 24px}
 
 /* --- la Galleria degli Specchi --- */
 .um-hero{position:relative;box-sizing:border-box;height:calc(100vh - var(--bar));min-height:620px;max-height:1100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;padding:0 20px 96px;isolation:isolate}
-.um-hero-bg{position:absolute;inset:-24px;z-index:-3;background:var(--img) center 30%/cover;filter:var(--img-f) blur(1.5px);opacity:.4;transform:scale(1.04)}
-html.um-candele .um-hero-bg{opacity:.32}
+.um-hero-bg{position:absolute;inset:0;z-index:-3;background:var(--img) center 62%/cover;filter:saturate(.7) brightness(.85) contrast(1.05);opacity:.62}
+html.um-candele .um-hero-bg{opacity:.3}
 .um-hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:
   radial-gradient(60% 46% at 50% 16%,color-mix(in srgb,var(--ora) 22%,transparent),transparent 70%),
   radial-gradient(80% 70% at 50% 45%,transparent 30%,var(--bg) 96%),
@@ -50,13 +50,14 @@ html.um-candele .um-mir-f{-webkit-box-reflect:below 3px linear-gradient(transpar
 .um-mir:nth-child(3),.um-mir:nth-child(7){--s:.94;animation-delay:.3s}
 .um-mir:nth-child(4),.um-mir:nth-child(6){--s:1;animation-delay:.2s}
 .um-mir::before{content:"";order:-2;width:16px;height:16px;margin-bottom:6px;background:var(--c);opacity:.75;-webkit-mask:var(--k-star) center/contain no-repeat;mask:var(--k-star) center/contain no-repeat;transition:opacity .4s,transform .6s var(--ease)}
-.um-mir-f{position:relative;display:block;width:100%;aspect-ratio:1/2.25;padding:4px;background:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.5);transition:box-shadow .5s,transform .6s var(--ease)}
+.um-mir-f{position:relative;display:block;width:100%;aspect-ratio:1/2.25;padding:0;border:1px solid color-mix(in srgb,var(--c) 45%,var(--ln2));border-radius:2px;overflow:hidden;background:var(--bg2);box-shadow:0 18px 40px rgba(0,0,0,.5);transition:box-shadow .5s,transform .6s var(--ease),border-color .5s}
 html.um-candele .um-mir-f{box-shadow:0 14px 30px rgba(84,62,24,.25)}
-.um-mir-f::before{content:"";position:absolute;inset:4px;z-index:2;border:1px solid rgba(0,0,0,.45);box-shadow:inset 0 0 18px rgba(0,0,0,.55);pointer-events:none}
-.um-mir-img{position:absolute;inset:4px;overflow:hidden;background:#111}
+.um-mir-f::before{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 22px rgba(0,0,0,.5);pointer-events:none}
+.um-mir:hover .um-mir-f{border-color:var(--c)}
+.um-mir-img{position:absolute;inset:0;overflow:hidden;background:#111}
 .um-mir-img::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;filter:var(--img-f);transition:transform 1.2s var(--ease),filter .6s}
 .um-mir-img::after{content:"";position:absolute;inset:0;background:var(--c);mix-blend-mode:color;opacity:.22;transition:opacity .6s}
-.um-mir-sh{position:absolute;inset:4px;z-index:3;overflow:hidden;pointer-events:none}
+.um-mir-sh{position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none}
 .um-mir-sh::before{content:"";position:absolute;top:-10%;bottom:-10%;left:-60%;width:55%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-30%) skewX(-12deg);transition:transform 1s var(--ease)}
 .um-mir-n{display:flex;flex-direction:column;align-items:center;margin:0 0 10px;font:italic 400 clamp(13px,1.15vw,18px)/1.1 var(--f-ti);white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 html.um-candele .um-mir-n{text-shadow:none}
@@ -73,8 +74,8 @@ html.um-candele .um-mir-n{text-shadow:none}
 .um-mir.um-now::before{opacity:1;filter:drop-shadow(0 0 6px var(--c))}
 /* lo specchio della Montagna: ovale, al centro */
 .um-mir-c{--w:min(clamp(100px,11.4vw,176px),17vh);margin:0 clamp(6px,1vw,16px)}
-.um-mir-c .um-mir-f{aspect-ratio:3/4.4;border-radius:50%;padding:6px}
-.um-mir-c .um-mir-f::before, .um-mir-c .um-mir-img, .um-mir-c .um-mir-sh{border-radius:50%;inset:6px}
+.um-mir-c .um-mir-f{aspect-ratio:3/4.4;border-radius:50%;padding:0}
+.um-mir-c .um-mir-f::before, .um-mir-c .um-mir-img, .um-mir-c .um-mir-sh{border-radius:50%;inset:0}
 .um-mir-c .um-mir-n{font-size:clamp(16px,1.5vw,22px)}
 .um-mir-c::before{width:22px;height:22px}
 .um-enter{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--tx2)!important;font:400 10px/1 var(--f-ui);letter-spacing:.4em;padding-left:.4em;text-transform:uppercase}
@@ -173,9 +174,9 @@ a.um-alm-c:hover b{color:var(--c)}
 .um-pics{display:grid;grid-template-columns:1.35fr 1fr;gap:22px}
 .um-pic{display:grid;grid-template-columns:44% minmax(0,1fr);gap:20px;align-items:start}
 .um-pic.um-pic-big{grid-row:span 2;grid-template-columns:1fr;gap:16px}
-.um-pic-img{position:relative;display:block;aspect-ratio:4/3;padding:4px;background:var(--gold);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.um-pic-img{position:relative;display:block;aspect-ratio:4/3;padding:0;border:1px solid var(--ln2);border-radius:2px;overflow:hidden;background:var(--bg2);box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .um-pic.um-pic-big .um-pic-img{aspect-ratio:16/9.4}
-.um-pic-img i{position:absolute;inset:4px;overflow:hidden;background:#111}
+.um-pic-img i{position:absolute;inset:0;overflow:hidden;background:#111}
 .um-pic-img i::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;filter:var(--img-f);transition:transform 1.4s var(--ease),filter .6s}
 .um-pic-img i::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%);background-size:300% 100%;background-position:120% 0;transition:background-position 1.1s var(--ease)}
 .um-pic:hover .um-pic-img i::before{transform:scale(1.06);filter:grayscale(.4) contrast(1.05) brightness(.85)}
@@ -192,12 +193,13 @@ a.um-alm-c:hover b{color:var(--c)}
 /* ritratti: le otto Corti */
 .um-pors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px}
 .um-por{display:flex;flex-direction:column}
-.um-por-f{position:relative;display:block;aspect-ratio:4/5;padding:5px;background:var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .6s var(--ease),box-shadow .6s}
-.um-por-f::before{content:"";position:absolute;inset:5px;z-index:2;border:1px solid rgba(0,0,0,.4);box-shadow:inset 0 0 26px rgba(0,0,0,.5);pointer-events:none}
-.um-por-img{position:absolute;inset:5px;overflow:hidden;background:#111}
+.um-por-f{position:relative;display:block;aspect-ratio:4/5;padding:0;border:1px solid color-mix(in srgb,var(--c) 40%,var(--ln2));border-radius:2px;overflow:hidden;background:var(--bg2);box-shadow:0 18px 40px rgba(0,0,0,.4);transition:transform .6s var(--ease),box-shadow .6s,border-color .6s}
+.um-por-f::before{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 26px rgba(0,0,0,.45);pointer-events:none}
+.um-por:hover .um-por-f{border-color:var(--c)}
+.um-por-img{position:absolute;inset:0;overflow:hidden;background:#111}
 .um-por-img::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;filter:var(--img-f);transition:transform 1.4s var(--ease)}
 .um-por-img::after{content:"";position:absolute;inset:0;background:var(--c);mix-blend-mode:color;opacity:.3;transition:opacity .6s}
-.um-por-f .um-mir-sh{inset:5px}
+.um-por-f .um-mir-sh{inset:0}
 .um-por:hover .um-por-f{transform:translateY(-6px);box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 40px color-mix(in srgb,var(--c) 35%,transparent)}
 .um-por:hover .um-por-img::before{transform:scale(1.06)}
 .um-por:hover .um-por-img::after{opacity:.8}
@@ -232,3 +234,23 @@ a.um-alm-c:hover b{color:var(--c)}
 .um-closed p{font:400 16px/1.6 var(--f-tx);color:var(--tx2)}
 .um-tagslot{margin:70px 0 0}
 .um-tagslot div.tag{margin:0!important}
+
+/* il cielo e l'ora nell'almanacco, le immagini degli ultimi sussurri, chi è in città, gli ultimi presentati */
+.um-alm-now span .um-i{width:15px;height:15px;margin:-2px 6px 0 0;color:var(--or)}
+.um-lat li{padding-left:52px!important;min-height:40px}
+.um-lat li::before{display:none}
+.um-lat-i{position:absolute;left:0;top:2px;width:38px;height:38px;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 70%,transparent);background:var(--img) center/cover;filter:var(--img-f)}
+.um-guests{display:flex!important;flex-wrap:wrap;gap:8px 18px}
+.um-guests a{display:inline-flex;align-items:center;gap:8px}
+.um-live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7cc47f;box-shadow:0 0 8px #7cc47f;animation:um-pulse 2.4s ease-in-out infinite}
+@keyframes um-pulse{50%{opacity:.45}}
+.um-arr-l{margin:0 0 14px}
+.um-arr-p{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--ln);color:var(--tx)!important;text-align:left}
+.um-arr-p:last-child{border-bottom:0}
+.um-arr-pic{width:38px;height:48px;overflow:hidden;border-radius:2px;border-left:2px solid var(--c,var(--or));background:var(--pan3)}
+.um-arr-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.um-arr-p > span:last-child{display:flex;flex-direction:column;gap:2px;min-width:0}
+.um-arr-p b{font:400 15.5px/1.2 var(--f-ti);color:var(--hd)}
+.um-arr-p small{font:400 8.5px/1.3 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--or))}
+.um-alm-now b span{font:inherit!important;letter-spacing:inherit!important;text-transform:none!important;color:inherit!important}
+.um-col > section:not(.um-alm):not(.um-gaz):not(.um-osp){position:relative}

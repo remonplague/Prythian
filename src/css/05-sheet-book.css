@@ -41,6 +41,7 @@ html.um-on .um-gp-dl dd{float:none!important;width:auto!important;margin:0!impor
 html.um-on :is(.um-gp-dl,.um-pros-d,.um-bk-cb dl,.um-bk-vd,.um-bk-az dl) :is(dt,dd)::after, html.um-on :is(.um-gp-dl,.um-pros-d,.um-bk-cb dl,.um-bk-vd,.um-bk-az dl) :is(dt,dd)::before{content:none!important}
 html.um-on :is(.um-pros-d,.um-bk-cb dl,.um-bk-vd,.um-bk-az dl,.um-gp-dl) :is(dt,dd){display:block!important;float:none!important;width:auto!important;text-align:left!important;padding:0!important;margin-left:0!important}
 .um-bk-vd{margin:0 0 6px!important}
+html.um-on :is(.um-gp-dl,.um-pros-d,.um-bk-cb dl,.um-bk-vd,.um-bk-az dl)>div{margin:0!important;justify-self:stretch!important;width:auto!important;max-width:none!important}
 .um-sc{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .um-sc span{display:grid;place-items:center;min-height:40px;padding:4px;border:1px dashed var(--ln2);font:italic 400 13px/1.2 var(--f-ti);color:var(--tx2);text-align:center}
 .um-sc span.on{border:1px solid #b2463b;background:color-mix(in srgb,#b2463b 14%,transparent);color:var(--hd)}
