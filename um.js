@@ -89,7 +89,8 @@
   function ufoto(id, w) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=" + (w || 900) + "&q=70"; }
   var CITY = {
     valle: ufoto("1641053433241-9b5426db84db", 2000), reggia: ufoto("1546617605-31567bc8c7d3", 1200),
-    alta: ufoto("1702049723113-e384e7054ff9", 1200), bassa: ufoto("1729834998191-06806c5def31", 900), lago: ufoto("1734941932467-825ef7cc4096", 900)
+    alta: ufoto("1702049723113-e384e7054ff9", 1200), bassa: ufoto("1729834998191-06806c5def31", 900), lago: ufoto("1734941932467-825ef7cc4096", 900),
+    ali: ufoto("1641898843195-f8cb8622af0e", 1400), angelo: ufoto("1711962889474-a6e4f36e398d", 1000)
   };
 
   var CORTI = [
@@ -501,15 +502,10 @@
 
   function frame() {
     var u = me(), now = new Date(), host = stagioneDi(now);
-    var nav = el("div", "um-nav",
-      '<button type="button" class="um-nav-i um-nav-carnet" data-um-open="carnet" title="Il Carnet: tutte le sale">' + icon("fan") + "<span>Carnet</span></button>" +
-      '<a class="um-nav-i" href="' + fHref("cerimoniale") + '" data-um-book="" title="Il manuale">' + icon("book") + "<span>Cerimoniale</span></a>" +
-      '<a class="um-nav-i" href="' + fHref("libro") + '" title="Le schede approvate">' + icon("crown") + "<span>Libro d'Oro</span></a>");
-    var logo = el("a", "um-logo", emblem() + "<span><b>Prythian</b><small>Valcorona, la città tra le montagne</small></span>");
+    var logo = el("a", "um-logo", "<b>Prythian</b>");
     logo.href = "/";
     logo.title = "La prima pagina";
-    var when = el("span", "um-when", "anno " + annoDi(now) + '<i style="color:' + host.col + '">✦</i>' + esc(host.b));
-    var find = el("button", "um-find", icon("search") + "<span>Cerca…</span><kbd>Ctrl K</kbd>");
+    var find = el("button", "um-find", "<span>Ricerca</span><kbd>Ctrl K</kbd>");
     find.type = "button";
     find.setAttribute("data-um-find", "");
     find.title = "Cerca una sala, un personaggio, un capitolo";
@@ -517,13 +513,33 @@
     if (mw) {
       mw.classList.add("um-mw");
       mw.insertBefore(logo, mw.firstChild);
-      mw.insertBefore(when, logo.nextSibling);
-      mw.insertBefore(nav, when.nextSibling);
       mw.appendChild(find);
       var th = el("button", "um-theme um-theme-mini", "");
       th.type = "button";
       mw.appendChild(th);
     }
+    /* la colonna di icone a sinistra (come in Oltre la Foschia e nelle Cronache) */
+    var f0 = param("f") || "", here = function (k) { return SEC[k] && SEC[k].id === f0 ? " on" : ""; };
+    var lr = el("nav", "", '<a class="um-lr-me" href="' + (u ? "/?act=Profile&amp;MID=" + u.id : "/?act=Login") + '" title="' + (u ? esc(u.nick) : "Entra") + '"><i></i></a><span class="um-lr-sep"></span>' +
+      '<a class="um-lr-i' + (H.classList.contains("um-p-home") || !location.search ? " on" : "") + '" href="/" title="La prima pagina">' + icon("home") + "</a>" +
+      '<a class="um-lr-i' + here("cerimoniale") + '" href="' + fHref("cerimoniale") + '" data-um-book="" title="Il Cerimoniale">' + icon("book") + "</a>" +
+      '<button type="button" class="um-lr-i" data-um-open="carnet" title="Il Carnet: tutte le sale">' + icon("fan") + "</button><span class=\"um-lr-sep\"></span>" +
+      '<a class="um-lr-i' + here("libro") + '" href="' + fHref("libro") + '" title="Il Libro d\'Oro">' + icon("crown") + "</a>" +
+      '<a class="um-lr-i' + here("attesa") + '" href="' + fHref("attesa") + '" title="Scrivi la scheda">' + icon("quill") + "</a>" +
+      '<a class="um-lr-i' + here("ritratti") + '" href="' + fHref("ritratti") + '" title="I Ritratti: prenota un volto">' + icon("mask") + "</a><span class=\"um-lr-sep\"></span>" +
+      '<a class="um-lr-i' + here("trono") + '" href="' + fHref("trono") + '" title="La Reggia">' + icon("pin") + "</a>" +
+      '<a class="um-lr-i' + here(host.k) + '" href="' + fHref(host.k) + '" title="La Corte ospite: ' + esc(host.n) + '">' + icon("star") + "</a>" +
+      '<a class="um-lr-i' + here("salotto") + '" href="' + fHref("salotto") + '" title="Il Salotto">' + icon("chat") + "</a>" +
+      '<span class="um-lr-fill"></span><button type="button" class="um-lr-i" data-um-top title="Torna su">' + icon("up") + "</button>" +
+      '<button type="button" class="um-lr-i um-theme" title="Cambia tema"></button>' +
+      '<button type="button" class="um-lr-i um-lr-dn" data-um-bottom title="In fondo">' + icon("up") + "</button>");
+    lr.id = "um-lr";
+    d.body.appendChild(lr);
+    var lrPic = $(".um-lr-me i", lr);
+    lr.addEventListener("click", function (e) {
+      if (e.target.closest("[data-um-top]")) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); }
+      else if (e.target.closest("[data-um-bottom]")) { e.preventDefault(); scrollTo({ top: d.documentElement.scrollHeight, behavior: "smooth" }); }
+    });
     $$(".menuwrap.um-mw > ul.left > li > a").forEach(function (a) {
       if ($(".nick", a) || /^user\d/.test(a.className)) { a.parentNode.classList.add("um-li-me"); return; }
       var t = a.textContent.trim(), k = /messenger|messaggi/i.test(t) ? "mail" : /discussion/i.test(t) ? "chat" : /notific/i.test(t) ? "bell" : /amministr|pannello/i.test(t) ? "key" : /moderaz/i.test(t) ? "seal" : "";
@@ -537,6 +553,7 @@
     var meA = $(".menuwrap.um-mw li.um-li-me > a");
     if (meA && u) {
       var av = $(".avatar img", meA), pic = el("span", "um-me-pic", av ? '<img src="' + esc(av.getAttribute("src")) + '" alt="">' : "");
+      if (av && lrPic) lrPic.innerHTML = '<img src="' + esc(av.getAttribute("src")) + '" alt="">';
       var tx = el("span", "um-me-t", "<small>Ospite</small><b>" + esc(u.nick) + "</b>");
       meA.insertBefore(tx, meA.firstChild);
       meA.insertBefore(pic, meA.firstChild);
@@ -548,7 +565,8 @@
         if (!c) return;
         $("small", tx).textContent = "Gioca come";
         $("b", tx).textContent = c.nome;
-        if (c.ritratto) pic.innerHTML = '<img src="' + esc(c.ritratto) + '" alt="">';
+        if (c.ritratto) { pic.innerHTML = '<img src="' + esc(c.ritratto) + '" alt="">'; if (lrPic) lrPic.innerHTML = pic.innerHTML; }
+        var me2 = $(".um-lr-me", lr); if (me2) { me2.href = "/?t=" + c.tid; me2.title = "Il mio personaggio: " + c.nome; }
       }).catch(function () {});
     }
     var up = el("a", "", icon("up"));
@@ -741,6 +759,22 @@
   function hhmm(d) { return d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
   var GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
 
+  /* ---------- la prima pagina, come Oltre la Foschia e le Cronache: ingresso a tutto schermo, striscia, capitoli ---------- */
+  function chapter(n, t, sub, stats) {
+    return '<header class="um-ch"><span class="um-ch-n" aria-hidden="true">' + n + '</span><div class="um-ch-t"><h2>' + esc(t) + "</h2>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</div>" +
+      (stats ? '<span class="um-ch-s">' + stats + "</span>" : "") + '<i class="um-ch-d"><b></b><b></b><b></b></i></header>';
+  }
+  function statLine(ids, F) {
+    var t = 0, r = 0, n = 0;
+    ids.forEach(function (k) { var s = SEC[k], o = s && s.id ? F[s.id] : null; if (o) { n++; t += o.topics; r += o.replies; } });
+    return "<b>" + n + "</b> " + (n === 1 ? "sezione" : "sezioni") + " · <b>" + t + "</b> discussioni · <b>" + r + "</b> risposte";
+  }
+  function lastFoot(o) {
+    if (!o || !o.last) return '<span class="um-cd-0">Nessun messaggio, per ora.</span>';
+    return '<a class="um-cd-lt" href="' + esc(o.last.href) + '">' + esc(o.last.t) + "</a><span>" + (o.last.who ? esc(o.last.who) + " · " : "") + esc(short(o.last.when)) + "</span>";
+  }
+  function numOf(ST, re) { var x = ST.nums.filter(function (n) { return re.test(n[0]); })[0]; return x ? x[1] : "0"; }
+
   function homePage() {
     if (!/(^|\s)board(\s|$)/.test(d.body.id + " " + d.body.className) && !$("ul.board")) return;
     if (location.search && !/^\?(?:$|act=idx)/.test(location.search)) return;
@@ -749,134 +783,167 @@
     var host = stagioneDi(now), ora = oraDi(now), festa = prossimaFesta(now), anno = annoDi(now);
     if (C.ballo && C.ballo.d > now - 6 * 3600e3) festa = { d: C.ballo.d, n: C.ballo.n, c: null, href: C.ballo.href };
     var dd = Math.ceil((new Date(festa.d.getFullYear(), festa.d.getMonth(), festa.d.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+    var sky = cielo(now, host), moon = luna(now), nextBell = ORE[(ORE.indexOf(ora) + 1) % ORE.length];
+    function has(k) { return SEC[k] && SEC[k].id && F[SEC[k].id]; }
     var home = el("div", "", "");
     home.id = "um-home";
 
-    /* --- la Galleria degli Specchi --- */
-    function mirror(c) {
-      var s = SEC[c.k], tag = [];
-      if (c === host) tag.push("<em>ospite della Stagione</em>");
-      if (c.k === ora.k) tag.push("<em>" + esc(ora.n) + "</em>");
-      return '<a class="um-mir' + (c === host ? " um-host" : "") + (c.k === ora.k ? " um-now" : "") + '" href="' + fHref(c.k) + '" style="--c:' + c.col + ";--img:url('" + c.img + "')\" title=\"" + esc(c.n + " · " + c.forza) + '">' +
-        (tag.length ? '<span class="um-mir-tag">' + tag.join("") + "</span>" : "") +
-        '<span class="um-mir-n">' + esc(c.b) + "</span>" +
-        '<span class="um-mir-f"><i class="um-mir-img"></i><i class="um-mir-sh"></i></span></a>';
-    }
-    var seasons = CORTI.filter(function (c) { return c.tipo === "stagione"; }), suns = CORTI.filter(function (c) { return c.tipo === "sole"; });
-    var hero = '<section class="um-hero"><div class="um-hero-bg" style="--img:url(\'' + CITTA.img + '\')"></div><div class="um-dust" aria-hidden="true"></div>' + chandelier() +
-      '<div class="um-hero-t"><p class="um-k">Valcorona, la città tra le montagne <i>✦</i> anno ' + anno + "</p>" +
-      '<h1><span class="um-sc">la corte di</span><b>Prythian</b></h1>' +
-      '<p class="um-hero-q">Otto Corti, un Trono, e una città che non dorme mai.</p>' +
-      '<p class="um-hero-st"><span style="--c:' + host.col + '">Stagione ' + (host.k === "inverno" ? "d'" : host.k === "autunno" ? "d'" : host.k === "estate" ? "d'" : "di ") + esc(host.b) + "</span><i>✦</i><span>" + esc(ora.n) + "</span><i>✦</i><span>" + esc(festa.n) + " " + giorni(dd) + "</span></p></div>" +
-      '<nav class="um-gal" aria-label="Le otto Corti">' + seasons.map(mirror).join("") +
-      '<a class="um-mir um-mir-c" href="#um-citta" style="--c:' + CITTA.col + ";--img:url('" + CITY.alta + "')\"><span class=\"um-mir-n\"><small>la città tra le montagne</small>Valcorona</span>" +
-      '<span class="um-mir-f"><i class="um-mir-img"></i><i class="um-mir-sh"></i></span></a>' +
-      suns.map(mirror).join("") + "</nav>" +
-      '<a class="um-enter" href="#um-alm">Entra' + icon("down") + "</a></section>";
+    /* l'ingresso */
+    var intro = "Otto Corti, un Trono e una città che non dorme mai. Le storie, qui, le scrivete voi.";
+    var hero = '<section class="um-hero" id="um-s0"><div class="um-hero-img" style="--img:url(\'' + CITY.ali + '\')"></div><div class="um-hero-t">' +
+      '<p class="um-k"><b>■</b> Prythian <i>·</i> gioco di ruolo <i>·</i> play by forum</p>' +
+      "<h1><small>La corte di</small>Prythian</h1>" +
+      '<p class="um-hero-box"><em>Anno ' + anno + " del Patto.</em> " + intro + "</p>" +
+      '<div class="um-hero-b"><a class="um-btn um-btn-o" href="#um-s1" data-um-go>Entra a Valcorona</a>' +
+      '<a class="um-btn" href="' + fHref("cerimoniale") + '" data-um-book="">Il Cerimoniale</a>' +
+      '<a class="um-btn" href="' + fHref("attesa") + '">Scrivi la scheda</a></div></div>' +
+      '<a class="um-scorri" href="#um-s1" data-um-go>Scorri<i></i></a></section>';
 
-    /* --- l'almanacco --- */
-    var nextBell = ORE[(ORE.indexOf(ora) + 1) % ORE.length], sky = cielo(now, host), moon = luna(now);
-    var endSeason = { inverno: "fine febbraio", primavera: "fine maggio", estate: "fine agosto", autunno: "fine novembre" }[host.k];
-    var alm = '<section class="um-alm" id="um-alm">' +
-      '<div class="um-alm-c um-alm-now"><small class="um-k">Oggi a Valcorona</small><b><span data-um-now>' + hhmm(now) + "</span> · " + now.getDate() + " " + MESI[now.getMonth()] + "</b><span>" + icon(sky.ic) + esc(sky.n) + ", " + sky.t + "° · " + moon.n.toLowerCase() + "</span></div>" +
-      '<a class="um-alm-c" href="' + fHref(host.k) + '" style="--c:' + host.col + '"><small class="um-k">La Stagione</small><b>' + esc(host.n) + "</b><span>ospita la corte fino a " + endSeason + "</span></a>" +
-      '<a class="um-alm-c" href="' + fHref(ora.k) + '" style="--c:' + CK[ora.k].col + '"><small class="um-k">Le campane</small><b>' + esc(ora.n.replace(/^l'ora /, "L'ora ")) + "</b><span>le lanterne sono " + ora.luce + " · " + esc(nextBell.n.replace("l'ora ", "")) + " alle " + (nextBell.da % 24) + "</span></a>" +
-      '<' + (festa.href ? 'a href="' + esc(festa.href) + '"' : "div") + ' class="um-alm-c"' + (festa.c ? ' style="--c:' + festa.c.col + '"' : "") + '><small class="um-k">Il prossimo ballo</small><b>' + esc(festa.n) + "</b><span>" + giorni(dd) + (festa.c ? ", ospita " + esc(festa.c.n.replace("Corte ", "la Corte ").replace("la Corte della", "la Corte della")) : "") + "</span></" + (festa.href ? "a" : "div") + ">" +
+    /* la striscia */
+    var news = C.news.slice(0, 2), voci = C.voci.slice(), seed = seeded(String(now.toDateString()));
+    for (var i = voci.length - 1; i > 0; i--) { var j = Math.floor(seed() * (i + 1)); var tmp = voci[i]; voci[i] = voci[j]; voci[j] = tmp; }
+    var online = ST.online.length;
+    var strip = '<section class="um-strip">' +
+      '<div class="um-sc-c"><p class="um-k"><b>■</b> A Valcorona</p><b class="um-big">' + esc(host.b) + '</b><p class="um-it">Ospita la ' + esc(host.n) + " fino a " + ({ inverno: "fine febbraio", primavera: "fine maggio", estate: "fine agosto", autunno: "fine novembre" }[host.k]) + ".</p></div>" +
+      '<div class="um-sc-c"><p class="um-k"><b>■</b> Il prossimo ballo</p><b class="um-mid">' + (festa.href ? '<a href="' + esc(festa.href) + '">' + esc(festa.n) + "</a>" : esc(festa.n)) + '</b><span class="um-tag">' + giorni(dd) + "</span></div>" +
+      '<div class="um-sc-c"><p class="um-k"><b>■</b> Le campane</p><b class="um-big" data-um-now>' + hhmm(now) + '</b><p class="um-it">' + esc(ora.n.charAt(0).toUpperCase() + ora.n.slice(1)) + ". " + icon(sky.ic) + esc(sky.n) + ", " + sky.t + "°, " + moon.n.toLowerCase() + ".</p></div>" +
+      '<div class="um-sc-c um-sc-n"><p class="um-k"><b>■</b> In città ora</p>' +
+      '<div class="um-sc-g"><span><b>' + online + "</b>" + (online === 1 ? "ospite" : "ospiti") + "</span><span><b>" + esc(numOf(ST, /utent|iscritt/i)) + "</b>iscritti</span><span><b>" + esc(numOf(ST, /discuss/i)) + "</b>discussioni</span><span><b>" + esc(numOf(ST, /messag/i)) + "</b>messaggi</span></div>" +
+      (online ? '<p class="um-sc-o">' + ST.online.slice(0, 6).map(function (u) { return '<a href="' + esc(u.href) + '"><i class="um-live"></i>' + esc(u.n) + "</a>"; }).join("") + "</p>" : "") + "</div>" +
+      '<div class="um-sc-c"><p class="um-k"><b>■</b> Si mormora</p>' + (voci.length ? '<blockquote class="um-q"><p>' + voci[0].html + "</p>" + (voci[0].da ? "<cite>" + esc(voci[0].da) + "</cite>" : "") + "</blockquote>" : '<p class="um-it">Per ora, nessuno sussurra.</p>') + "</div>" +
       "</section>";
 
-    /* --- la gazzetta --- */
-    var all = Object.keys(F).map(function (k) { return F[k]; });
-    var latest = all.filter(function (o) { return o.last; }).sort(function (a, b) { return parseWhen(b.last.when) - parseWhen(a.last.when); }).slice(0, 6);
-    var news = (C.news.length ? C.news : [{ date: "", title: "Il Trono tace", href: fHref("bacheca"), html: "I decreti dello staff arriveranno qui." }]).slice(0, 3);
-    var voci = C.voci.slice();
-    var seed = seeded(String(now.toDateString()));
-    for (var i = voci.length - 1; i > 0; i--) { var j = Math.floor(seed() * (i + 1)); var tmp = voci[i]; voci[i] = voci[j]; voci[j] = tmp; }
-    voci = voci.slice(0, 3);
-    var gaz = '<section class="um-gaz"><header class="um-gaz-h"><span class="um-k">numero del ' + now.getDate() + " " + MESI[now.getMonth()] + "</span><h2>La Gazzetta di Velluto</h2><span class=\"um-k\">si legge dietro il ventaglio</span></header>" +
-      '<div class="um-gaz-c"><h3>' + icon("crown") + "Dal Trono</h3>" + (C.intro ? '<div class="um-gaz-intro">' + C.intro + "</div>" : "") +
-      news.map(function (n) { return '<article class="um-news"><small>' + esc(n.date) + "</small>" + (n.href ? '<a href="' + esc(n.href) + '">' + esc(n.title) + "</a>" : "<b>" + esc(n.title) + "</b>") + "<p>" + n.html + "</p></article>"; }).join("") + "</div>" +
-      '<div class="um-gaz-c um-gaz-v"><h3>' + icon("mask") + "Si mormora</h3>" +
-      (voci.length ? voci.map(function (v) { return '<blockquote class="um-voce"><p>' + v.html + "</p>" + (v.da ? "<cite>" + esc(v.da) + "</cite>" : "") + "</blockquote>"; }).join("") : '<p class="um-empty">Stanotte, stranamente, nessuno parla.</p>') + "</div>" +
-      '<div class="um-gaz-c"><h3>' + icon("feather") + "Ultimi sussurri</h3>" +
-      (latest.length ? '<ol class="um-lat">' + latest.map(function (o) {
-        var s = secOf(o.id);
-        return '<li style="--c:' + (s && s.col ? s.col : "var(--or)") + ";--img:url('" + esc(s ? s.img : CITTA.img) + "')\"><i class=\"um-lat-i\"></i><a class=\"um-lat-t\" href=\"" + esc(o.last.href) + '">' + esc(o.last.t) + '</a><span><a href="' + o.href + '">' + esc(s ? s.n : o.n) + "</a> · " + esc(o.last.who) + " · " + esc(short(o.last.when)) + "</span></li>";
-      }).join("") + "</ol>" : '<p class="um-empty">La sala è ancora silenziosa.</p>') + "</div></section>";
+    /* dal Trono e ultime giocate */
+    var latest = Object.keys(F).map(function (k) { return F[k]; }).filter(function (o) { return o.last; }).sort(function (a, b) { return parseWhen(b.last.when) - parseWhen(a.last.when); });
+    var game = latest.filter(function (o) { return isGame(o.id); }).slice(0, 4), off = latest.filter(function (o) { return !isGame(o.id); }).slice(0, 4);
+    function lrow(o, i) { var s = secOf(o.id); return '<li><em>' + ("0" + (i + 1)).slice(-2) + '</em><span><a href="' + esc(o.last.href) + '">' + esc(o.last.t) + "</a><small>" + esc(o.last.who || "") + " · " + esc(s ? s.n : o.n) + " · " + esc(short(o.last.when)) + "</small></span></li>"; }
+    var news2 = '<section class="um-news2"><div><p class="um-k"><b>■</b> Dal Trono</p>' +
+      (news.length ? news.map(function (n) { return '<article><time>' + esc(n.date) + "</time><div>" + (n.href ? '<a href="' + esc(n.href) + '">' + esc(n.title) + "</a>" : "<b>" + esc(n.title) + "</b>") + "<p>" + n.html + "</p></div></article>"; }).join("") : '<p class="um-it">Il Trono tace.</p>') + "</div>" +
+      '<div><p class="um-k"><b>■</b> Ultime giocate</p>' + (game.length ? "<ol>" + game.map(lrow).join("") + "</ol>" : '<p class="um-it">Nessuna giocata, per ora.</p>') + "</div>" +
+      '<div><p class="um-k"><b>■</b> Fuori dal gioco</p>' + (off.length ? "<ol>" + off.map(lrow).join("") + "</ol>" : '<p class="um-it">Silenzio, per ora.</p>') + "</div></section>";
 
-    /* --- la Precedenza --- */
-    var prec = C.prec && C.prec.length ? C.prec.slice() : [];
-    CORTI.forEach(function (c) { if (!prec.some(function (x) { return x.c === c; })) prec.push({ c: c, a: 0 }); });
-    var precH = '<section class="um-prec">' + rule("La Precedenza", "l'ordine in cui le Corti entrano nella Sala del Trono") +
-      '<ol class="um-prec-l">' + prec.map(function (p, i) {
-        return '<li style="--c:' + p.c.col + ";--img:url('" + p.c.img + "')\"><a href=\"" + fHref(p.c.k) + '"><span class="um-prec-n">' + ROMAN[i + 1] + '</span><span class="um-med"><i></i>' + clockSVG(p.a, 12) + "</span><b>" + esc(p.c.b) + "</b><small>Ascesa " + p.a + "/12</small></a></li>";
-      }).join("") + "</ol><p class=\"um-prec-note\">A fine Stagione la Corte che riempie l'orologio dell'Ascesa sale di un posto. Gli incarichi riusciti lo fanno avanzare.</p></section>";
-
-    /* --- le sale --- */
-    function row(k) {
-      var s = SEC[k], o = F[s.id];
-      return '<article class="um-row' + (o.fresh ? " um-fresh" : "") + '"><a class="um-row-i" href="' + o.href + '" style="--img:url(\'' + s.img + '\')">' + icon(s.ic) + "</a>" +
-        '<div class="um-row-b"><h4><a href="' + o.href + '">' + esc(s.n) + "</a></h4><p>" + esc(o.desc || s.s) + "</p>" + lastLine(o.last) + "</div>" + counts(o) + "</article>";
-    }
-    function pic(k, big) {
-      var s = SEC[k], o = F[s.id];
-      return '<article class="um-pic' + (big ? " um-pic-big" : "") + (o.fresh ? " um-fresh" : "") + '" style="--img:url(\'' + s.img + '\')"><a class="um-pic-img" href="' + o.href + '"><i></i></a>' +
-        '<div class="um-pic-t"><h4><a href="' + o.href + '">' + esc(s.n) + "</a></h4><p>" + esc(o.desc || s.s) + "</p>" + counts(o) + lastLine(o.last) + "</div></article>";
-    }
-    function portrait(k) {
-      var s = SEC[k], o = F[s.id], c = s.corte;
-      return '<article class="um-por' + (o.fresh ? " um-fresh" : "") + (c === host ? " um-host" : "") + (c.k === ora.k ? " um-now" : "") + '" style="--c:' + c.col + ";--img:url('" + c.img + "')\">" +
-        '<a class="um-por-f" href="' + o.href + '"><i class="um-por-img"></i><i class="um-mir-sh"></i>' +
-        (c === host ? '<em class="um-flag">ospite della Stagione</em>' : c.k === ora.k ? '<em class="um-flag">' + esc(ora.n) + "</em>" : "") + "</a>" +
-        '<div class="um-por-b"><small class="um-k">' + esc(c.forza) + " · " + esc(c.ft) + '</small><h4><a href="' + o.href + '">' + esc(c.n) + '</a></h4><p class="um-por-s">' + esc(c.sig) + "</p>" +
-        counts(o) + lastLine(o.last) + "</div></article>";
-    }
-    function has(k) { return SEC[k] && SEC[k].id && F[SEC[k].id]; }
-    var blocks = "";
+    /* capitolo I: il Vestibolo */
     var vis = CATS.map(function (c) { return c.ids.filter(has); });
-    if (vis[0].length || vis[1].length) {
-      blocks += '<section class="um-cat um-cat-duo">' +
-        (vis[0].length ? '<div>' + rule(CATS[0].n, CATS[0].sub, "I") + vis[0].map(row).join("") + "</div>" : "") +
-        (vis[1].length ? '<div>' + rule(CATS[1].n, CATS[1].sub, "II") + vis[1].map(row).join("") + "</div>" : "") + "</section>";
+    var n = 0, ROM = ["I", "II", "III", "IV", "V", "VI", "VII"], out = "";
+    function card(k, i) {
+      var s = SEC[k], o = F[s.id];
+      return '<article class="um-cd' + (o.fresh ? " um-fresh" : "") + '"><a class="um-cd-img" href="' + o.href + '" style="--img:url(\'' + s.img + '\')"><em class="um-no">' + ("0" + i).slice(-2) + '</em><em class="um-ct">' + o.topics + " discussioni · " + o.replies + " risposte</em></a>" +
+        '<div class="um-cd-b"><h3><a href="' + o.href + '">' + esc(s.n) + "</a></h3><p>" + esc(o.desc || s.s) + '</p></div><div class="um-cd-f">' + lastFoot(o) + "</div></article>";
     }
-    if (vis[2].length) blocks += '<section class="um-cat um-cat-mount" id="um-citta">' + rule(CATS[2].n, CATS[2].sub, "III") + '<div class="um-pics">' + vis[2].map(function (k, i) { return pic(k, i === 0); }).join("") + "</div></section>";
-    if (vis[3].length) blocks += '<section class="um-cat um-cat-corti">' + rule(CATS[3].n, CATS[3].sub, "IV") + '<div class="um-pors">' + vis[3].map(portrait).join("") + "</div></section>";
-    if (vis[4].length) blocks += '<section class="um-cat um-cat-oltre">' + rule(CATS[4].n, CATS[4].sub, "V") + '<div class="um-pics um-pics-3">' + vis[4].map(function (k) { return pic(k); }).join("") + "</div></section>";
-    if (vis[5].length) blocks += '<section class="um-cat um-cat-fuori">' + rule(CATS[5].n, CATS[5].sub, "VI") + '<div class="um-rows3">' + vis[5].map(row).join("") + "</div></section>";
-    if (!vis[2].length && !vis[3].length) blocks += '<section class="um-closed">' + emblem() + "<h3>Le sale sono chiuse</h3><p>La città si sta preparando. Le porte di Valcorona si apriranno presto: torna a trovarci.</p></section>";
+    var ix = 0;
+    if (vis[0].length) {
+      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[0].n, CATS[0].sub, statLine(vis[0], F)) +
+        '<div class="um-cards um-cards-' + Math.min(4, vis[0].length) + '">' + vis[0].map(function (k) { return card(k, ++ix); }).join("") + "</div></section>";
+    }
+    /* capitolo II: il Libro d'Oro, come uno schedario */
+    if (vis[1].length) {
+      var lib = SEC.libro, lo = has("libro") ? F[SEC.libro.id] : null, WAIT = has("attesa") ? F[SEC.attesa.id].topics : 0;
+      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[1].n, CATS[1].sub, statLine(vis[1], F)) +
+        '<div class="um-sch"><div class="um-sch-l"><a class="um-sch-img" href="' + fHref("libro") + '" style="--img:url(\'' + CITY.angelo + '\')"><span class="um-stamp">Archivio<br>del Trono</span><b>Il Libro d\'Oro</b><small>Schede, volti e legami</small></a>' +
+        "<p>Ogni nome che entra a Valcorona passa da qui: l'Archivista lo legge, lo sigilla e lo scrive in oro.</p>" +
+        '<ol class="um-sch-list">' + vis[1].map(function (k) { var s = SEC[k], o = F[s.id]; return '<li><a href="' + o.href + '"><em>' + ("0" + (++ix)).slice(-2) + "</em><b>" + esc(s.n) + "</b><span>" + (o.topics ? o.topics : "") + "</span>" + icon("right") + "</a></li>"; }).join("") + "</ol>" +
+        '<p class="um-k um-sch-how"><b>■</b> Come si entra a corte</p><ol class="um-steps"><li><b>I</b><span>Leggi il Cerimoniale<small>il mondo, le regole, il sistema</small></span></li><li><b>II</b><span>Prenota un volto<small>nei Ritratti</small></span></li><li><b>III</b><span>Scrivi la scheda<small>il Trono la legge e la sigilla</small></span></li></ol></div>' +
+        '<div class="um-sch-r"><p class="um-k"><b>■</b> Il registro del Trono</p><h3>Chi vive a Valcorona</h3><p class="um-sch-st" data-um-reg data-wait="' + WAIT + '">' +
+        "<b>" + (lo ? lo.topics : 0) + "</b> personaggi sigillati / <b>…</b> Corti abitate / <b>" + WAIT + "</b> in attesa</p>" +
+        '<div class="um-sch-h"><p class="um-k"><b>■</b> I volti della corte</p><span data-um-volti></span></div><div class="um-wall" data-um-wall>' + [0, 1, 2, 3].map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>scelto dal Trono</small></span>'; }).join("") + "</div>" +
+        '<div class="um-cg">' + CORTI.map(function (c) { return '<a class="um-cgi" href="' + fHref(c.k) + '" data-ck="' + c.k + '" style="--c:' + c.col + '"><b>' + esc(c.b.charAt(0)) + "</b>" + icon("star") + "<span>" + esc(c.n.replace(/^Corte /, "")) + "</span><i></i></a>"; }).join("") + "</div>" +
+        '<p class="um-sch-f"><a href="' + fHref("libro") + '">Tutte le schede ' + icon("right") + '</a><a href="' + fHref("ritratti") + '">Prenota un volto ' + icon("right") + "</a></p></div></div></section>";
+    }
+    /* capitolo III: Valcorona, a mosaico */
+    function tile(k, i, cls, sub) {
+      var s = SEC[k], o = F[s.id];
+      return '<article class="um-tl ' + (cls || "") + (o.fresh ? " um-fresh" : "") + '" style="--img:url(\'' + s.img + '\')' + (s.col ? ";--c:" + s.col : "") + '"><a class="um-tl-a" href="' + o.href + '"><span class="um-tl-i"></span>' +
+        '<em class="um-no">' + ("0" + i).slice(-2) + '</em><em class="um-ct">' + o.topics + " " + (o.topics === 1 ? "giocata" : "giocate") + "</em>" +
+        '<span class="um-tl-t"><b>' + esc(s.n) + "</b>" + (sub ? '<small class="um-k">' + sub + "</small>" : "") + "<i>" + esc(o.desc || s.s) + "</i></span></a>" +
+        '<div class="um-tl-f">' + lastFoot(o) + icon("right") + "</div></article>";
+    }
+    if (vis[2].length) {
+      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[2].n, CATS[2].sub, statLine(vis[2], F)) +
+        '<div class="um-mos um-mos-3">' + vis[2].map(function (k, i) { return tile(k, ++ix, i === 0 ? "um-tl-big" : "", ["sopra la città", "sulle terrazze", "lungo il fiume"][i] || ""); }).join("") + "</div></section>";
+    }
+    /* capitolo IV: le otto Corti, in ordine di Precedenza */
+    if (vis[3].length) {
+      var prec = C.prec && C.prec.length ? C.prec.slice() : [];
+      CORTI.forEach(function (c) { if (!prec.some(function (x) { return x.c === c; })) prec.push({ c: c, a: 0 }); });
+      var order = prec.filter(function (p) { return has(p.c.k); });
+      var big = order.filter(function (p) { return p.c === host; })[0] || order[0];
+      order = [big].concat(order.filter(function (p) { return p !== big; }));
+      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[3].n, CATS[3].sub, statLine(vis[3], F)) +
+        '<div class="um-mos um-mos-8">' + order.map(function (p, i) {
+          var c = p.c, s = SEC[c.k], o = F[s.id], rank = prec.indexOf(p) + 1;
+          var flag = c === host ? "ospite della Stagione" : c.k === ora.k ? ora.n : "";
+          return '<article class="um-tl um-tl-c' + (i === 0 ? " um-tl-big" : "") + (o.fresh ? " um-fresh" : "") + '" style="--img:url(\'' + c.img + "');--c:" + c.col + '"><a class="um-tl-a" href="' + o.href + '"><span class="um-tl-i"></span>' +
+            '<em class="um-no">' + ROMAN[rank] + '</em><em class="um-ct">' + (flag ? esc(flag) : o.topics + " " + (o.topics === 1 ? "giocata" : "giocate")) + "</em>" +
+            '<span class="um-tl-t"><small class="um-k">' + esc(c.forza) + " · " + esc(c.ft) + "</small><b><em>Corte</em>" + esc(c.n.replace(/^Corte /, "")) + "</b><i>" + esc(c.sig) + "</i>" +
+            '<span class="um-asc"><span>Ascesa ' + p.a + '/12</span><i style="--p:' + Math.round(p.a / 12 * 100) + '%"></i></span></span></a>' +
+            '<div class="um-tl-f">' + lastFoot(o) + icon("right") + "</div></article>";
+        }).join("") + "</div>" +
+        '<p class="um-prec-note">Le Corti sono in ordine di Precedenza: entra per prima nella Sala del Trono chi ha l\'Ascesa più alta. Gli incarichi riusciti la fanno salire.</p></section>';
+    }
+    /* capitolo V e VI */
+    if (vis[4].length) {
+      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[4].n, CATS[4].sub, statLine(vis[4], F)) +
+        '<div class="um-mos um-mos-row">' + vis[4].map(function (k) { return tile(k, ++ix, "", ""); }).join("") + "</div></section>";
+    }
+    if (vis[5].length) {
+      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[5].n, CATS[5].sub, statLine(vis[5], F)) +
+        '<div class="um-cards um-cards-' + Math.min(4, vis[5].length) + '">' + vis[5].map(function (k) { return card(k, ++ix); }).join("") + "</div></section>";
+    }
+    if (!vis[2].length && !vis[3].length) out += '<section class="um-closed"><h3>Le porte sono chiuse</h3><p>La città si sta preparando. Le porte di Valcorona si apriranno presto.</p></section>';
 
-    /* --- gli ospiti --- */
-    var nums = ST.nums.map(function (x) { return '<div class="um-num"><b>' + esc(x[1]) + "</b><span>" + esc(x[0]) + "</span></div>"; }).join("");
-    var osp = '<section class="um-osp">' + rule("Gli ospiti", "chi è a Valcorona stanotte") + '<div class="um-osp-g">' +
-      '<div class="um-osp-c um-osp-n">' + (nums || '<p class="um-empty">I registri sono chiusi.</p>') + "</div>" +
-      '<div class="um-osp-c um-osp-o"><h3>' + icon("candle") + "Al ballo, adesso</h3>" +
-      (ST.online.length ? '<p class="um-guests">' + ST.online.map(function (u) { return '<a href="' + esc(u.href) + '"><i class="um-live"></i>' + esc(u.n) + "</a>"; }).join("") + "</p>" : '<p class="um-empty">Nessun nome sul carnet.</p>') +
-      (ST.legend.length ? '<p class="um-legend">' + ST.legend.map(function (l) { return "<b>" + esc(l[0]) + "</b> " + esc(l[1]); }).join(" · ") + "</p>" : "") + "</div>" +
-      '<div class="um-osp-c"><h3>' + icon("seal") + "Ultimi presentati a corte</h3><div class=\"um-arr-l\"><p class=\"um-empty\">Apro il Libro d'Oro…</p></div>" +
-      '<a class="um-btn" href="/?act=Online">' + icon("eye") + "Tutti gli ospiti</a></div></div></section>";
-
-    home.innerHTML = hero + '<div class="um-col">' + alm + gaz + precH + blocks + osp + "</div>";
+    home.innerHTML = hero + '<div class="um-col">' + strip + news2 + out + "</div>";
     var cont = $(".container");
     cont.insertBefore(home, cont.firstChild);
     var tag = $(".container > div.tag");
-    if (tag) { var slot = el("section", "um-tagslot", rule("Il Salotto delle voci", "la chiacchiera di sala")); slot.appendChild(tag); $(".um-col", home).insertBefore(slot, $(".um-osp", home)); }
-    $(".um-enter", home).addEventListener("click", function (e) { e.preventDefault(); $("#um-alm").scrollIntoView({ behavior: "smooth" }); });
-    var cm = $(".um-mir-c", home);
-    if (cm) cm.addEventListener("click", function (e) { var t = $("#um-citta"); if (t) { e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 80, behavior: "smooth" }); } });
+    if (tag) { var slot = el("section", "um-cap um-tagslot", chapter("✦", "Il Salotto", "la chiacchiera di sala", "")); slot.appendChild(tag); $(".um-col", home).appendChild(slot); }
+
     var clk = $("[data-um-now]", home);
     if (clk) setInterval(function () { clk.textContent = hhmm(new Date()); }, 20000);
-    /* gli ultimi presentati a corte, con il ritratto (dal Libro d'Oro) */
-    registry().then(function (reg) {
-      var last = reg.list.slice().sort(function (a, b) { return +b.tid - +a.tid; }).slice(0, 3), box = $(".um-arr-l", home);
-      if (!box) return;
-      if (!last.length) { box.innerHTML = '<p class="um-empty">Nessuno, per ora.</p>'; return; }
+    home.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-um-go]"); if (!a) return;
+      var t = d.getElementById(a.getAttribute("href").slice(1)); if (!t) return;
+      e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 60, behavior: "smooth" });
+    });
+    dots(home);
+    /* il registro: volti e Corti abitate, dal Libro d'Oro */
+    if ($("[data-um-wall]", home)) registry().then(function (reg) {
+      var cnt = {};
+      reg.list.forEach(function (x) { var t = norm(x.desc + " " + x.title), c = CORTI.filter(function (k) { return t.indexOf(k.k) >= 0; })[0]; if (c) cnt[c.k] = (cnt[c.k] || 0) + 1; });
+      var abit = Object.keys(cnt).length, st = $("[data-um-reg]", home);
+      if (st) st.innerHTML = "<b>" + reg.list.length + "</b> " + (reg.list.length === 1 ? "personaggio sigillato" : "personaggi sigillati") + " / <b>" + abit + "</b> " + (abit === 1 ? "Corte abitata" : "Corti abitate") + " / <b>" + (st.getAttribute("data-wait") || 0) + "</b> in attesa";
+      $$(".um-cgi", home).forEach(function (a) { var v = cnt[a.getAttribute("data-ck")]; if (v) { a.classList.add("on"); $("i", a).textContent = v; } });
+      var last = reg.list.slice().sort(function (a, b) { return +b.tid - +a.tid; }).slice(0, 4);
+      var vv = $("[data-um-volti]", home); if (vv) vv.textContent = reg.list.length + (reg.list.length === 1 ? " volto" : " volti");
       return Promise.all(last.map(function (x) { return sheet(x.tid); })).then(function (cs) {
-        box.innerHTML = cs.map(function (c, i) {
-          var x = last[i], v = c ? VK[c.vk] : null;
-          return '<a class="um-arr-p" href="/?t=' + x.tid + '"' + (c ? ' style="--c:' + charCol(c) + '"' : "") + '><span class="um-arr-pic">' + (c && c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "") + "</span>" +
-            "<span><b>" + esc(c ? c.nome : x.title) + "</b><small>" + esc(c ? corteName(c) + (v ? " · " + v.n : "") : x.desc) + "</small></span></a>";
+        var wall = $("[data-um-wall]", home), html = cs.map(function (c, i) {
+          if (!c) return "";
+          return '<a class="um-face" href="/?t=' + c.tid + '" style="--c:' + charCol(c) + '"><i>' + (c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "") + "<em>" + esc(CK[c.ck] ? CK[c.ck].b.charAt(0) : "T") + "</em></i><b>" + esc(c.nome) + "</b><small>" + esc(c.titolo || corteName(c)) + "</small></a>";
         }).join("");
+        var k = cs.filter(Boolean).length;
+        wall.innerHTML = html + [0, 1, 2, 3].slice(k).map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>scelto dal Trono</small></span>'; }).join("");
       });
-    }).catch(function () { var b = $(".um-arr-l", home); if (b) b.innerHTML = '<p class="um-empty">Nessuno, per ora.</p>'; });
+    }).catch(function () {});
+  }
+
+  /* i puntini a destra: un salto per ogni capitolo */
+  function dots(home) {
+    var parts = $$("section[id^=um-s]", home);
+    if (parts.length < 2) return;
+    var r = el("nav", "", parts.map(function (p) { var h = $("h2, h1", p); return '<a href="#' + p.id + '" title="' + esc(h ? h.textContent.replace(/\s+/g, " ").trim() : "") + '"></a>'; }).join(""));
+    r.id = "um-dots";
+    d.body.appendChild(r);
+    r.addEventListener("click", function (e) {
+      var a = e.target.closest("a"); if (!a) return;
+      e.preventDefault();
+      var t = d.getElementById(a.getAttribute("href").slice(1));
+      if (t) scrollTo({ top: t.id === "um-s0" ? 0 : t.getBoundingClientRect().top + scrollY - 60, behavior: "smooth" });
+    });
+    var links = $$("a", r);
+    onScroll(function () {
+      var cur = 0;
+      parts.forEach(function (p, i) { if (p.getBoundingClientRect().top < innerHeight * .42) cur = i; });
+      links.forEach(function (a, i) { a.classList.toggle("on", i === cur); });
+    });
   }
 
   /* ======================================================================
@@ -885,19 +952,20 @@
   function proscenio(id, title, desc, small) {
     var s = secOf(id), c = s ? s.corte : null, cat = s ? CATOF[s.k] : null;
     var img = s ? s.img : CITTA.img, col = s && s.col ? s.col : "";
-    var crumbs = ["Prythian"];
-    if (cat) crumbs.push(cat.n);
+    title = title || (s ? s.n : "");
+    var crumbs = '<p class="um-crumbs"><a href="/">Prythian</a>' + (cat ? "<i>◆</i><span>" + esc(cat.n) + "</span>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>";
     var info = "";
-    if (c) {
-      info = '<p class="um-pros-m">« ' + esc(c.motto) + " »</p>" +
-        '<dl class="um-pros-d"><div><dt>Chi regna</dt><dd>' + esc(c.sig) + "</dd></div><div><dt>Forza</dt><dd>" + esc(c.forza) + " · " + esc(c.ft) + "</dd></div>" +
-        "<div><dt>La terra</dt><dd>" + esc(c.terra) + "</dd></div><div><dt>A Valcorona</dt><dd>" + esc(c.ala) + "</dd></div>" +
-        "<div><dt>Che cosa vuole</dt><dd>" + esc(c.vuole) + "</dd></div><div><dt>La magia</dt><dd>" + esc(c.magia) + "</dd></div></dl>";
+    if (c && !small) {
+      info = '<section class="um-info" style="--c:' + col + '"><header><b>■ ' + esc(c.n) + '</b><span class="um-k">' + esc(c.tipo === "sole" ? "Corte solare" : "Corte stagionale") + "</span></header>" +
+        '<div class="um-info-b"><div class="um-info-x"><p>' + esc(c.terra) + "</p><p>" + esc(c.magia) + "</p></div>" +
+        '<dl><div><dt>Chi regna</dt><dd>' + esc(c.sig) + "</dd></div><div><dt>Forza</dt><dd>" + esc(c.forza) + " · " + esc(c.ft) + "</dd></div>" +
+        "<div><dt>A Valcorona</dt><dd>" + esc(c.ala) + "</dd></div><div><dt>Che cosa vuole</dt><dd>" + esc(c.vuole) + "</dd></div></dl></div></section>";
     }
     return '<section class="um-pros' + (small ? " um-pros-s" : "") + (c ? " um-pros-corte" : "") + '"' + (col ? ' style="--c:' + col + '"' : "") + ">" +
-      '<div class="um-pros-img" style="--img:url(\'' + img + '\')"><i></i></div>' +
-      '<div class="um-pros-t"><p class="um-k">' + crumbs.map(esc).join(" <i>✦</i> ") + "</p><h1>" + esc(title || (s ? s.n : "")) + "</h1>" +
-      ((desc || (s && s.s)) ? '<p class="um-pros-p">' + esc(desc || s.s) + "</p>" : "") + info + "</div></section>";
+      '<div class="um-pros-img" style="--img:url(\'' + img + '\')"></div>' +
+      '<div class="um-pros-t">' + crumbs + "<h1>" + esc(title) + "</h1>" +
+      ((desc || (s && s.s)) ? '<p class="um-pros-p">' + esc(desc || s.s) + "</p>" : "") +
+      (c ? '<p class="um-pros-l">' + esc(c.forza) + " ◆ " + esc(c.ft) + "</p>" + '<p class="um-pros-q">« ' + esc(c.motto) + " »</p>" : "") + "</div></section>" + info;
   }
   function forumPage() {
     var fo = $(".forum");
@@ -909,8 +977,9 @@
     var cont = $(".container"), nav = $(".container > ul.nav");
     var t = $(".mback_center h1, .mtitle h1, .mback .mtitle", fo) || $("h1");
     var title = s ? s.n : t ? t.textContent.trim() : d.title;
-    var hero = el("div", "", proscenio(f, title, "", false)).firstChild;
-    cont.insertBefore(hero, nav ? nav.nextSibling : cont.firstChild);
+    var wrap = el("div", "", proscenio(f, title, "", false)), hero = wrap.firstChild, ref = nav ? nav.nextSibling : cont.firstChild;
+    while (wrap.firstChild) cont.insertBefore(wrap.firstChild, ref);
+    if (nav) nav.classList.add("um-nav-ff");
     $$("ol.big_list > li", fo).forEach(function (li, i) {
       var aa = $(".aa", li);
       if (aa) aa.setAttribute("data-n", ROMAN[i + 1] || String(i + 1));
@@ -1371,8 +1440,15 @@
         '<span class="um-pa-crest" title="' + esc(corteName(c)) + '">' + (ck ? icon("star") : emblem()) + "</span></a>" +
       '<div class="um-pa-n"><a href="/?t=' + c.tid + '">' + esc(c.nome) + "</a><small>" + esc(corteName(c)) + (v ? " · " + esc(v.n) : "") + "</small></div>" +
       (c.titolo ? '<p class="um-pa-ti">' + esc(c.titolo) + "</p>" : "") +
-      '<div class="um-pa-at">' + ATTR.map(function (a) { return "<div><b>" + (c.attr[a.k] || 0) + "</b><small>" + a.n + "</small></div>"; }).join("") + "</div>" +
-      '<div class="um-pa-tn"><span>Tensione</span><b>' + tens + "/9</b>" + tensBar(tens) + "</div>" + hurt +
+      '<div class="um-pa-st">' + ATTR.map(function (a) {
+        return "<div><b>" + a.n + " <em>" + (c.attr[a.k] || 0) + "</em></b>" + a.acts.map(function (x) {
+          var v = c.act[x[0]] || 0, q = "";
+          for (var k = 0; k < 4; k++) q += '<i class="' + (k < v ? "on" : "") + '"></i>';
+          return '<span class="' + (v ? "has" : "") + '"><small>' + x[1] + "</small><span>" + q + "</span></span>";
+        }).join("") + "</div>";
+      }).join("") + "</div>" +
+      '<div class="um-pa-tn"><span>Tensione</span>' + tensBar(tens) + "<b>" + tens + "/9</b></div>" + hurt +
+      (v ? '<p class="um-pa-ab">' + (v.firma || []).map(function (f) { return f[0]; }).concat(c.ab || []).filter(function (x, i, A) { return x && A.indexOf(x) === i; }).slice(0, 3).map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</p>" : "") +
       (p && (p.scandali.length || num(c.scandali && c.sc ? c.sc.length : 0)) ? '<p class="um-pa-sc">' + icon("mask") + (c.sc.length + p.scandali.length) + " Scandal" + (c.sc.length + p.scandali.length === 1 ? "o" : "i") + "</p>" : "") +
       accLine(post)
       :
@@ -1446,8 +1522,8 @@
     var title = h1 ? h1.textContent.trim() : d.title;
     var ds = $(".mback_center .desc, .mtitle .desc, .mback_center h2", t);
     var s = secOf(sec), cat = s ? CATOF[s.k] : null;
-    var hd = el("header", "um-th", '<div class="um-th-img" style="--img:url(\'' + (s ? s.img : CITTA.img) + '\')"><span class="um-k">' + esc(cat ? cat.n : "Prythian") + "</span></div>" +
-      '<div class="um-th-t"><a class="um-th-s" href="' + (s ? fHref(s.k) : "/") + '">' + (s && s.corte ? '<i class="um-dot"></i>' : icon(s ? s.ic : "home")) + esc(s ? s.n : "Prythian") + "</a>" +
+    var hd = el("header", "um-th", '<div class="um-th-img" style="--img:url(\'' + (s ? s.img : CITTA.img) + '\')"></div>' +
+      '<div class="um-th-t"><p class="um-crumbs"><a href="/">Prythian</a>' + (s ? '<i>◆</i><a href="' + fHref(s.k) + '">' + esc(s.n) + "</a>" : "") + "<i>◆</i><b>" + esc(title) + "</b></p>" +
       "<h1>" + esc(title) + "</h1>" + (ds && ds.textContent.trim() ? "<p>" + esc(ds.textContent.trim()) + "</p>" : "") + "</div>");
     if (s && s.col) hd.style.setProperty("--c", s.col);
     t.insertBefore(hd, t.firstChild);

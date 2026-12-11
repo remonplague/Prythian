@@ -14,20 +14,21 @@ grande come una città, dove le Corti non si fanno la guerra, si fanno la corte.
 Otto Corti: Primavera, Estate, Autunno, Inverno (le stagioni) e Alba, Giorno, Crepuscolo, Notte (il sole).
 Sistema: *Court of Blades* (Forged in the Dark) adattato, con le vocazioni avanzate riscritte come **High-Made** e **Cauldron-Made**.
 
-## L'identità: notte calda e lanterne
+## L'identità: nero, avorio e un filo di rosa
 
-Valcorona di notte: bruni caldi, oro morbido, un rosso brace per quello che è vivo (nuovi messaggi, chi è online, i riepiloghi).
-Tema scuro "Ossidiana" e tema chiaro "Candele". Dietro la pagina la foto della valle e il parquet a losanghe della Reggia.
-Il colore dell'ora cambia con l'ora vera (rosa all'alba, oro di giorno, ambra al crepuscolo, argento di notte),
-la Corte ospite con la stagione vera. Caratteri: Monsieur La Doulaise (calligrafia), Bodoni Moda (titoli),
-Newsreader (lettura), Tenor Sans (etichette). Lo stemma (una stella sopra la città tra due montagne) è disegnato nel codice.
+Impaginazione da rivista notturna, sulla stessa linea di *Oltre la Foschia* e *Cronache dei Sette Regni*:
+binario di icone a sinistra, barra piatta, copertina a tutto schermo, capitoli con grandi numeri romani,
+mosaici di foto in bianco e nero, testate delle sale con un pannello informativo, giocate con il ritratto incorniciato.
+Fondo nero, testo avorio, un rosa antico (#e0738d) per quello che è vivo; ogni Corte porta il suo colore solo nei dettagli.
+Tema scuro "Ossidiana" e tema chiaro "Candele". Caratteri: Playfair Display (titoli), Source Serif 4 (lettura),
+IBM Plex Mono (etichette), Source Sans 3. Lo stemma (una stella sopra la città tra due montagne) è disegnato nel codice.
 
 ## I file
 
 | File | Che cosa fa |
 | --- | --- |
 | `um-boot.js` | Si carica per primo: tema, ora di Valcorona, porte chiuse per chi non ha un account. |
-| `um.js` | Il motore: barra, Carnet e ricerca (Ctrl K), prima pagina (almanacco, bollettino, ultime attività, chi è in città, ultimi arrivi, le otto Corti in ordine di Precedenza, la città), testate delle sale, Libro d'Oro e schede, giocate con dadi, Tensione, ferite e orologi, il riepilogo della scena, il Ventaglio dei tag, il Cerimoniale. |
+| `um.js` | Il motore: barra, Carnet e ricerca (Ctrl K), binario di icone, prima pagina (copertina, striscia della città, Dal Trono e ultime giocate, i capitoli: Vestibolo, Libro d'Oro con i volti, Valcorona, le otto Corti in ordine di Precedenza, Oltre Prythian), testate delle sale, Libro d'Oro e schede, giocate con dadi, Tensione, ferite e orologi, il riepilogo della scena, il Ventaglio dei tag, il Cerimoniale. |
 | `um.css` | La grafica, anche delle pagine di ForumFree (profilo, messenger, editor, utenti, ricerca). |
 | `src/` | I sorgenti: `tools/build.py` li unisce in `um.js` e `um.css`. |
 | `content/cerimoniale.md` | Il manuale, in italiano: lo script lo trasforma nel libro. |
