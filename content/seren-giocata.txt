@@ -1,0 +1,17 @@
+La Galleria degli Specchi, a quell'ora, apparteneva soltanto a lei.
+
+I lampadari erano già scesi all'argento della Notte e i trecento specchi di vetro scuro davano alla sala l'aria di un lago fermo. Seren Valmont aveva sistemato il cavalletto davanti al centoundicesimo, come ogni sera da tre settimane: era l'unico in cui il ritratto della Regina sembrava respirare.
+
+Intinse il pennello nel nero d'avorio, poi si fermò. Nel riflesso, dietro la sua spalla, qualcuno stava guardando la tela. Una figura alta, con un mantello del colore del mare in tempesta, e nessun volto.
+
+Non si voltò. Gli umani si voltano; lei aveva smesso di farlo il giorno in cui otto Alti Signori le avevano messo una scintilla ciascuno sotto la pelle. Lasciò invece che quella della Notte le salisse agli occhi, fredda come una moneta sulla lingua, e guardò meglio.
+
+[scintilla Notte]
+[tiro Scrutare rischiosa normale]
+
+«Se siete venuti per il ritratto» disse piano, senza smettere di dipingere, «la Regina non l'ha ancora visto. E voi non lo vedrete prima di lei.»
+
+Nello specchio, la figura inclinò la testa. In fondo alla Galleria un vetro si incrinò, con un suono sottile come un respiro trattenuto. Seren sentì il cuore saltare un battito e lo costrinse a tornare al suo posto.
+
+[tensione +1]
+[orologio La Galleria si sveglia 1/6]
