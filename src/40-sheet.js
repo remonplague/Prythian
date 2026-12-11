@@ -32,9 +32,9 @@
     return null;
   }
   function findVoc(t) {
-    var n = norm(t).replace(/\s/g, "");
+    var n = norm(t).replace(/[\s-]/g, "");
     if (!n) return null;
-    if (/highmade|plasmat|dono degli otto/.test(n)) return VK.highmade;
+    if (/highmade|plasmat|donodegliotto/.test(n)) return VK.highmade;
     if (/cauldron|calderone/.test(n)) return VK.cauldronmade;
     for (var i = 0; i < VOC.length; i++) { var k = VOC[i].k; if (n.indexOf(k) >= 0 || n.indexOf(norm(VOC[i].cob)) >= 0) return VOC[i]; }
     return null;
@@ -92,7 +92,7 @@
   var regP = null;
   function registry(force) {
     if (!S.libro) return Promise.resolve({ byUser: {}, byNick: {}, list: [] });
-    if (!force) { var r = store.get("reg", 6e5); if (r) return Promise.resolve(r); }
+    if (!force) { var r = store.get("reg2", 6e5); if (r) return Promise.resolve(r); }
     if (regP && !force) return regP;
     regP = getDoc("/?f=" + S.libro).then(function (doc) {
       var reg = { byUser: {}, byNick: {}, list: [] };
@@ -108,19 +108,19 @@
       var steps = [];
       $$('a[href*="st="]', doc).forEach(function (a) { var s = +param("st", a.getAttribute("href")); if (s && steps.indexOf(s) < 0) steps.push(s); });
       return Promise.all(steps.slice(0, 8).map(function (s) { return getDoc("/?f=" + S.libro + "&st=" + s).catch(function () { return null; }); }))
-        .then(function (docs) { docs.forEach(function (x) { if (x) add(topicRows(x)); }); store.set("reg", reg); return reg; });
+        .then(function (docs) { docs.forEach(function (x) { if (x) add(topicRows(x)); }); store.set("reg2", reg); return reg; });
     }).catch(function () { return { byUser: {}, byNick: {}, list: [] }; });
     return regP;
   }
   var shP = {};
   function sheet(tid, force) {
-    if (!force) { var s = store.get("sh:" + tid, 6e5); if (s) return Promise.resolve(s); }
+    if (!force) { var s = store.get("s2:" + tid, 6e5); if (s) return Promise.resolve(s); }
     if (shP[tid] && !force) return shP[tid];
     shP[tid] = getDoc("/?t=" + tid).then(function (doc) {
       var p = $("li.post", doc), h1 = $(".mback_center h1", doc) || $(".mtitle h1", doc);
       var c = p ? parseSheet(postBody(p), h1 ? h1.textContent.trim() : "") : finish({ nome: "?", act: {}, text: {} });
       c.tid = tid;
-      store.set("sh:" + tid, c);
+      store.set("s2:" + tid, c);
       return c;
     }).catch(function () { return null; });
     return shP[tid];

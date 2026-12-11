@@ -25,6 +25,6 @@
   UM.registry = registry;
   UM.sheet = sheet;
   UM.openBook = openBook;
-  UM.refresh = function () { store.wipe("sh:"); store.del("reg"); location.reload(); };
+  UM.refresh = function () { store.wipe("s2:"); store.del("reg2"); location.reload(); };
   ready(start);
 })();

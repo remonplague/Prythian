@@ -278,7 +278,7 @@
           var h1 = $(".mback_center h1", t) || $(".mtitle h1", t);
           var c = parseSheet(p.td, h1 ? h1.textContent.trim() : "");
           c.tid = param("t");
-          if (sec === S.libro) store.set("sh:" + c.tid, c);
+          if (sec === S.libro) store.set("s2:" + c.tid, c);
           var raw = el("div", "um-raw");
           raw.hidden = true;
           while (p.td.firstChild) raw.appendChild(p.td.firstChild);
