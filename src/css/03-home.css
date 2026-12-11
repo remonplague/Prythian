@@ -13,7 +13,7 @@ html.um-candele .um-hero{background:#0b0b0b;color:#efe9df;--hd:#f4eee5;--tx:#d8d
 .um-hero .um-k{color:var(--or);letter-spacing:.14em}
 .um-hero .um-k b{margin-right:6px}
 .um-hero .um-k i{margin:0 .5em;opacity:.7;font-style:normal}
-.um-hero h1{margin:26px 0 40px;white-space:nowrap;font:900 clamp(62px,8.2vw,136px)/.88 var(--f-ti);letter-spacing:-.01em;text-transform:uppercase;color:var(--hd);text-shadow:var(--sh)}
+html.um-on .um-hero h1{margin:22px 0 34px;white-space:nowrap;font:900 clamp(62px,8.2vw,136px)/.88 var(--f-ti);letter-spacing:-.01em;text-transform:uppercase;color:var(--hd);text-shadow:var(--sh)}
 .um-hero h1 small{display:block;margin-bottom:10px;font-size:.42em;line-height:1;letter-spacing:0}
 .um-hero-box{max-width:470px;margin:0;padding:14px 16px;border:1px solid var(--ln3);font:500 12px/1.6 var(--f-ui);letter-spacing:.04em;text-transform:uppercase;color:var(--hd)}
 .um-hero-box em{font-style:normal;color:var(--or)}
