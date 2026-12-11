@@ -7,7 +7,7 @@ html.um-p-home #um-cfg{display:none!important}
 
 /* --- la Galleria degli Specchi --- */
 .um-hero{position:relative;box-sizing:border-box;height:calc(100vh - var(--bar));min-height:620px;max-height:1100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;padding:0 20px 96px;isolation:isolate}
-.um-hero-bg{position:absolute;inset:0;z-index:-3;background:var(--img) center 62%/cover;filter:saturate(.7) brightness(.85) contrast(1.05);opacity:.62}
+.um-hero-bg{position:absolute;inset:0;z-index:-3;background:var(--img) center 62%/cover;filter:grayscale(1) brightness(.95) contrast(1.1);opacity:.6}
 html.um-candele .um-hero-bg{opacity:.3}
 .um-hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:
   radial-gradient(60% 46% at 50% 16%,color-mix(in srgb,var(--ora) 22%,transparent),transparent 70%),
@@ -50,7 +50,7 @@ html.um-candele .um-mir-f{-webkit-box-reflect:below 3px linear-gradient(transpar
 .um-mir:nth-child(3),.um-mir:nth-child(7){--s:.94;animation-delay:.3s}
 .um-mir:nth-child(4),.um-mir:nth-child(6){--s:1;animation-delay:.2s}
 .um-mir::before{content:"";order:-2;width:16px;height:16px;margin-bottom:6px;background:var(--c);opacity:.75;-webkit-mask:var(--k-star) center/contain no-repeat;mask:var(--k-star) center/contain no-repeat;transition:opacity .4s,transform .6s var(--ease)}
-.um-mir-f{position:relative;display:block;width:100%;aspect-ratio:1/2.25;padding:0;border:1px solid color-mix(in srgb,var(--c) 45%,var(--ln2));border-radius:2px;overflow:hidden;background:var(--bg2);box-shadow:0 18px 40px rgba(0,0,0,.5);transition:box-shadow .5s,transform .6s var(--ease),border-color .5s}
+.um-mir-f{position:relative;display:block;width:100%;aspect-ratio:1/2.25;padding:0;border:1px solid color-mix(in srgb,var(--c) 45%,var(--ln2));border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--bg2);box-shadow:0 18px 40px rgba(0,0,0,.5);transition:box-shadow .5s,transform .6s var(--ease),border-color .5s}
 html.um-candele .um-mir-f{box-shadow:0 14px 30px rgba(84,62,24,.25)}
 .um-mir-f::before{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 22px rgba(0,0,0,.5);pointer-events:none}
 .um-mir:hover .um-mir-f{border-color:var(--c)}
@@ -174,7 +174,7 @@ a.um-alm-c:hover b{color:var(--c)}
 .um-pics{display:grid;grid-template-columns:1.35fr 1fr;gap:22px}
 .um-pic{display:grid;grid-template-columns:44% minmax(0,1fr);gap:20px;align-items:start}
 .um-pic.um-pic-big{grid-row:span 2;grid-template-columns:1fr;gap:16px}
-.um-pic-img{position:relative;display:block;aspect-ratio:4/3;padding:0;border:1px solid var(--ln2);border-radius:2px;overflow:hidden;background:var(--bg2);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.um-pic-img{position:relative;display:block;aspect-ratio:4/3;padding:0;border:1px solid var(--ln2);border-radius:var(--rad);overflow:hidden;background:var(--bg2);box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .um-pic.um-pic-big .um-pic-img{aspect-ratio:16/9.4}
 .um-pic-img i{position:absolute;inset:0;overflow:hidden;background:#111}
 .um-pic-img i::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;filter:var(--img-f);transition:transform 1.4s var(--ease),filter .6s}
@@ -193,7 +193,7 @@ a.um-alm-c:hover b{color:var(--c)}
 /* ritratti: le otto Corti */
 .um-pors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px}
 .um-por{display:flex;flex-direction:column}
-.um-por-f{position:relative;display:block;aspect-ratio:4/5;padding:0;border:1px solid color-mix(in srgb,var(--c) 40%,var(--ln2));border-radius:2px;overflow:hidden;background:var(--bg2);box-shadow:0 18px 40px rgba(0,0,0,.4);transition:transform .6s var(--ease),box-shadow .6s,border-color .6s}
+.um-por-f{position:relative;display:block;aspect-ratio:4/5;padding:0;border:1px solid color-mix(in srgb,var(--c) 40%,var(--ln2));border-radius:999px 999px 8px 8px;overflow:hidden;background:var(--bg2);box-shadow:0 18px 40px rgba(0,0,0,.4);transition:transform .6s var(--ease),box-shadow .6s,border-color .6s}
 .um-por-f::before{content:"";position:absolute;inset:0;z-index:2;box-shadow:inset 0 0 26px rgba(0,0,0,.45);pointer-events:none}
 .um-por:hover .um-por-f{border-color:var(--c)}
 .um-por-img{position:absolute;inset:0;overflow:hidden;background:#111}
@@ -254,3 +254,11 @@ a.um-alm-c:hover b{color:var(--c)}
 .um-arr-p small{font:400 8.5px/1.3 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--c,var(--or))}
 .um-alm-now b span{font:inherit!important;letter-spacing:inherit!important;text-transform:none!important;color:inherit!important}
 .um-col > section:not(.um-alm):not(.um-gaz):not(.um-osp){position:relative}
+
+/* nero, bianco e un'ombra di colore: ogni Corte accende appena la sua cornice */
+.um-mir-f, .um-por-f{box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 26px color-mix(in srgb,var(--c) 16%,transparent)}
+.um-mir:hover .um-mir-f, .um-por:hover .um-por-f{box-shadow:0 26px 60px rgba(0,0,0,.6),0 0 46px color-mix(in srgb,var(--c) 40%,transparent)}
+.um-mir-img, .um-mir-sh{border-radius:inherit}
+.um-por-img, .um-por-f .um-mir-sh{border-radius:inherit}
+html.um-ossidiana .um-hero h1 b{filter:drop-shadow(0 0 22px rgba(255,255,255,.22))}
+html.um-ossidiana .um-hero h1 .um-sc{text-shadow:0 0 18px rgba(255,255,255,.35)}

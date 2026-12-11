@@ -16,7 +16,7 @@ html.um-on .menuwrap.um-mw > ul.left > li > a.um-ffi:hover{border-color:var(--ln
 html.um-on .menuwrap.um-mw .um-ffi .um-fft{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 html.um-on .menuwrap.um-mw .um-ffi .um-i{width:18px;height:18px;color:var(--tx2);transition:color .25s}
 html.um-on .menuwrap.um-mw .um-ffi:hover .um-i{color:var(--hd)}
-html.um-on .menuwrap.um-mw .um-ffi em, html.um-on .menuwrap.um-mw .um-ffi b:not(.um-fft){position:absolute;top:3px;right:1px;min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:var(--vivo)!important;color:#fff!important;font:600 9px/15px var(--f-ui)!important;letter-spacing:0!important;text-align:center;font-style:normal}
+html.um-on .menuwrap.um-mw .um-ffi em, html.um-on .menuwrap.um-mw .um-ffi b:not(.um-fft){position:absolute;top:3px;right:1px;min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:var(--vivo)!important;color:var(--on-vivo)!important;font:600 9px/15px var(--f-ui)!important;letter-spacing:0!important;text-align:center;font-style:normal}
 /* chi gioca: la pillola con il ritratto */
 html.um-on .menuwrap.um-mw > ul.left > li.um-li-me > a{gap:10px;height:40px;padding:0 14px 0 4px!important;border:1px solid var(--ln2)!important;border-radius:22px!important;background:color-mix(in srgb,var(--pan2) 70%,transparent)!important;letter-spacing:0!important;text-transform:none}
 html.um-on .menuwrap.um-mw > ul.left > li.um-li-me > a:hover{border-color:var(--ln3)!important}
